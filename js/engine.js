@@ -26,6 +26,11 @@ function initRenderer(canvas) {
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.2; R.autoClear = false; R.info.autoReset = false;
   scene = new T.Scene(); scene.background = new T.Color(0x050607); cam = new T.PerspectiveCamera(62, 1, .03, 30); cam.rotation.order = 'YXZ'; scene.add(cam);
 }
+/* A phone may take the graphics away while the page is in the background. three.js loads the rest again by itself; the reflection map has to be drawn again. */
+function keepContext(canvas) {
+  let wait; canvas.addEventListener('webglcontextlost', () => { clearTimeout(wait); wait = setTimeout(() => { $('#load').innerHTML = '<p>The 3D view stopped. Reload the page to start it again.</p><p><a href="mailto:osama.al.jamil.ipe@gmail.com">osama.al.jamil.ipe@gmail.com</a></p>'; $('#load').classList.remove('gone'); }, 4000); });
+  canvas.addEventListener('webglcontextrestored', () => { clearTimeout(wait); if (view.ready) $('#load').classList.add('gone'); const old = ENV; if (!old) return; buildEnv(); [scene, HS2].forEach(s => s && s.traverse(o => { if (o.material && o.material.envMap === old) o.material.envMap = ENV; })); });
+}
 async function loadLight() {
   const [a, b, raw] = await Promise.all([picture('d-lm0'), picture('d-lm1'), gunzip('d-probes')]);
   const lm = i => { const t = new T.Texture(i); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t; };
