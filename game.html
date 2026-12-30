@@ -16,6 +16,8 @@
       --emerald: #10b981;
       --emerald-soft: #34d399;
       --emerald-dim: rgba(16, 185, 129, 0.16);
+      --go: #d5dbe0;
+      --gr: linear-gradient(135deg, #fbfbfc, #b4bbc2);
       --coral: #f43f5e;
       --coral-soft: #fb7185;
       --coral-dim: rgba(244, 63, 94, 0.18);
@@ -361,8 +363,8 @@
     }
 
     .hud-btn:hover {
-      border-color: var(--amber-soft);
-      background: rgba(28, 25, 20, 0.94);
+      border-color: var(--go);
+      background: rgba(48, 52, 56, 0.94);
     }
 
     .hud-btn:active { transform: scale(0.96); }
@@ -374,9 +376,9 @@
     }
 
     .hud-btn.active-amber {
-      border-color: var(--amber);
-      background: rgba(42, 30, 14, 0.92);
-      color: var(--amber-soft);
+      border-color: var(--go);
+      background: rgba(52, 57, 61, 0.92);
+      color: var(--go);
     }
 
     .hud-btn.locked-coral {
@@ -470,7 +472,7 @@
       cursor: pointer;
     }
 
-    .close-btn:hover { color: var(--text-main); border-color: var(--amber); }
+    .close-btn:hover { color: var(--text-main); border-color: var(--go); }
 
     .upgrade-list { display: flex; flex-direction: column; gap: 10px; }
 
@@ -515,9 +517,9 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 12px;
-      border: 1px solid var(--amber);
-      background: var(--amber);
-      color: #0d0f13;
+      border: 0;
+      background: var(--gr);
+      color: #17191b;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -580,18 +582,18 @@
     #mainMenu.open { display: block; }
     #menuHome { position: absolute; left: clamp(22px, 7vw, 110px); top: 50%; transform: translateY(-50%); width: min(380px, calc(100vw - 44px)); max-height: 100%; overflow-y: auto; padding: 12px 4px; }
     #menuHome h1 { font-size: clamp(44px, 7vw, 78px); line-height: .95; font-weight: 900; letter-spacing: -.03em; color: #fff; }
-    #menuHome .sub { font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--amber-soft); margin: 10px 0 26px; }
+    #menuHome .sub { font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--go); margin: 10px 0 26px; }
     .menu-btn { display: block; width: 100%; min-height: 54px; margin-bottom: 10px; padding: 8px 20px; text-align: left; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(13,15,19,.82); color: var(--text-main); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
     .menu-btn small { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
-    .menu-btn:hover, .menu-btn:focus-visible { border-color: var(--amber); outline: none; background: rgba(42,30,14,.94); }
-    .menu-btn.main { background: var(--amber); border-color: var(--amber); color: #14110a; } .menu-btn.main small { color: rgba(20,17,10,.78); } .menu-btn.main:hover, .menu-btn.main:focus-visible { background: var(--amber-soft); }
+    .menu-btn:hover, .menu-btn:focus-visible { border-color: var(--go); outline: none; background: rgba(52,57,61,.94); }
+    .menu-btn.main { background: var(--gr) border-box; border-color: transparent; color: #17191b; } .menu-btn.main small { color: rgba(23,25,27,.8); } .menu-btn.main:hover, .menu-btn.main:focus-visible { background: var(--gr) border-box; border-color: #fff; }
     .menu-btn.sure { border-color: var(--coral); } .menu-btn.sure small { color: var(--coral-soft); }
     #menuBest { margin-top: 14px; font-size: 14px; color: #cbd5e1; min-height: 20px; }
     #menuAbout { position: absolute; inset: 0; display: none; background: #060c10; overflow-y: auto; -webkit-overflow-scrolling: touch; } #menuAbout.open { display: block; }
     #menuAbout .in { max-width: 820px; margin: 0 auto; padding: 22px 20px 60px; }
     #menuAbout .top { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 -20px 20px; padding: 14px 20px; background: #060c10; border-bottom: 1px solid var(--border-subtle); }
-    #menuAbout .tab { min-height: 42px; padding: 6px 15px; border-radius: 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: var(--text-main); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; } #menuAbout .tab:hover, #menuAbout .tab:focus-visible { border-color: var(--amber); outline: none; } #menuAbout .tab.on { background: var(--amber); border-color: var(--amber); color: #14110a; } #menuAbout .back { margin-left: auto; }
-    #menuAbout h2 { font-size: 28px; font-weight: 800; margin: 4px 0 10px; color: #fff; } #menuAbout h3 { font-size: 18px; font-weight: 700; margin: 22px 0 6px; color: var(--amber-soft); }
+    #menuAbout .tab { min-height: 42px; padding: 6px 15px; border-radius: 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: var(--text-main); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; } #menuAbout .tab:hover, #menuAbout .tab:focus-visible { border-color: var(--go); outline: none; } #menuAbout .tab.on { background: var(--gr) border-box; border-color: transparent; color: #17191b; } #menuAbout .back { margin-left: auto; }
+    #menuAbout h2 { font-size: 28px; font-weight: 800; margin: 4px 0 10px; color: #fff; } #menuAbout h3 { font-size: 18px; font-weight: 700; margin: 22px 0 6px; color: var(--go); }
     #menuAbout p, #menuAbout li { font-size: 16px; line-height: 1.55; color: #d6dade; } #menuAbout p { margin-bottom: 12px; } #menuAbout ol, #menuAbout ul { padding-left: 22px; margin-bottom: 12px; } #menuAbout li { margin-bottom: 6px; }
     #menuAbout dl { margin: 0; } #menuAbout dl > div { display: grid; grid-template-columns: 210px 1fr; gap: 4px 18px; padding: 12px 0; border-top: 1px solid var(--border-subtle); } #menuAbout dt { font-size: 16px; font-weight: 700; color: #fff; } #menuAbout dd { margin: 0; font-size: 16px; line-height: 1.5; color: #d6dade; } #menuAbout dd b { color: var(--emerald-soft); font-weight: 700; } #menuAbout kbd { display: inline-block; min-width: 24px; padding: 1px 7px; margin-right: 4px; text-align: center; border-radius: 6px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); font: 700 13px/1.5 inherit; font-family: inherit; }
     #menuAbout section { display: none; } #menuAbout section.on { display: block; }
