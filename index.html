@@ -6,6 +6,13 @@
 <meta name="claude:search" content="Portfolio of S. M. Osama Al Jamil as a small 3D machine shop you walk through in first person. A 5-axis CNC mill machines a truck wheel hub, a PC plays SolidWorks project animations, a whiteboard and a canvas board show projects and AutoCAD drawings, an oil skimmer floats in a test tank beside an arcade cabinet that runs its mini game, a TV shuffles photos and clips from an industrial attachment, a bench shows thesis work, and a phone in the hand opens a scrolling summary. Works with mouse, keyboard and touch.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="S. M. Osama Al Jamil, industrial and production engineering student in Dhaka. Walk through his lab.">
+<!-- the first files the lab needs, asked for before the scripts have run. Raise ?v= on the js files below with every release -->
+<link rel="preload" href="assets/lm0.webp" as="image">
+<link rel="preload" href="assets/lm1.webp" as="image">
+<link rel="preload" href="assets/photo.webp" as="image">
+<link rel="preload" href="assets/atlas.webp" as="image">
+<link rel="preload" href="assets/probes.bin" as="fetch" crossorigin>
+<link rel="preload" href="assets/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Patrick Hand";src:url(assets/patrick-hand.woff2) format("woff2")}
 :root{color-scheme:dark;--ink:#f3f0e8;--dim:rgba(243,240,232,.72);--glass:rgba(24,28,27,.62);--line:rgba(255,255,255,.16);--go:#f0b429;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sr:env(safe-area-inset-right,0px);--sl:env(safe-area-inset-left,0px)}
@@ -72,11 +79,11 @@ dl{margin:0 0 14px}dl div{padding:10px 0;border-top:1px solid rgba(255,255,255,.
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>if(!window.THREE||!window.gsap)document.getElementById('load').innerHTML='<p>The 3D library could not load. Check the connection and reload the page.</p><p><a href="mailto:osama.al.jamil.ipe@gmail.com">osama.al.jamil.ipe@gmail.com</a></p>';</script>
-<script src="js/room.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/boards.js"></script>
-<script src="js/scene.js"></script>
-<script src="js/phone.js"></script>
-<script src="js/lab.js"></script>
+<script src="js/room.js?v=1"></script>
+<script src="js/engine.js?v=1"></script>
+<script src="js/boards.js?v=1"></script>
+<script src="js/scene.js?v=1"></script>
+<script src="js/phone.js?v=1"></script>
+<script src="js/lab.js?v=1"></script>
 </body>
 </html>

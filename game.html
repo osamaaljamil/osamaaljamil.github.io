@@ -6033,6 +6033,7 @@
         state.paused = document.getElementById('shopModal').classList.contains('open') || document.getElementById('scoreModal').classList.contains('open') || menuOpen();
         if (state.paused) { tickClock(dt); updateContinuousAudio(); }
         else updateSimulation(dt);
+        if (menuOpen() && menuAbout.classList.contains('open')) return;   // the About pages cover the whole sea, so nothing behind them needs drawing
         updateVisuals(dt);
         tuneQuality(frameMs);
       } catch (err) {
@@ -6047,9 +6048,11 @@
       const sync = () => {
         const awake = onScreen && !document.hidden;
         if (!awake) releaseInput();
+        if (document.hidden) writeSave();
         if (audioCtx && audioUnlocked) (awake ? audioCtx.resume() : audioCtx.suspend()).catch(() => {});
       };
       document.addEventListener('visibilitychange', sync);
+      window.addEventListener('pagehide', writeSave);   // also runs when the lab closes the game frame
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; sync(); }).observe(document.getElementById('gameContainer'));
       }
@@ -6481,7 +6484,7 @@
 
 
     // ---- main menu: Start, New game, About, Exit ----
-    const mainMenu = document.getElementById('mainMenu');
+    const mainMenu = document.getElementById('mainMenu'), menuAbout = document.getElementById('menuAbout');
     let menuPlayed = false, menuSure = 0;
     function menuOpen() { return mainMenu.classList.contains('open'); }
     function openMenu() {

@@ -5,12 +5,16 @@ const $ = s => document.querySelector(s), clamp = (x, a = 0, b = 1) => Math.max(
 const T = THREE;
 /* media lives in assets/ next to this page; 'd-photo' means assets/photo.webp */
 const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp'); };
-const load = async url => { const r = await fetch(url); if (!r.ok) throw new Error('missing ' + url); return r; };
-const bytes = async id => new Uint8Array(await (await load(asset(id))).arrayBuffer());
+/* the ?v= of this script, passed on to the phone page files so a new release never mixes with cached old ones */
+const REL = (document.currentScript.src.match(/\?.*/) || [''])[0];
+/* every file is asked for once and shared, so boot can start the downloads long before a stage needs them. One retry if a request fails. */
+const got = {}, once = (url, f) => { if (!got[url]) { got[url] = f().catch(() => new Promise(r => setTimeout(r, 700)).then(f)); got[url].catch(() => delete got[url]); } return got[url]; };
+const load = (url, as) => once(url, async () => { const r = await fetch(url); if (!r.ok) throw new Error('missing ' + url); return r[as](); });
+const bytes = async id => new Uint8Array(await load(asset(id), 'arrayBuffer'));
 const addScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 async function gunzip(id) { const u = await bytes(id); if (window.DecompressionStream) return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); if (!window.pako) await addScript('https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js'); return pako.ungzip(u); }
 const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-const picture = id => image(asset(id));
+const picture = id => { const u = asset(id); return once(u, () => image(u)); };
 
 let R, scene, cam, U, ENV;
 /* uMain and uAcc fade the two baked light layers: room lights, and neon plus screens */
