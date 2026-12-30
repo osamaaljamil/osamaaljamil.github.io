@@ -53,6 +53,7 @@ dl{margin:0 0 14px}dl div{padding:10px 0;border-top:1px solid rgba(255,255,255,.
 @media(pointer:coarse) and (min-height:481px){#joy{top:calc(100% - 176px - var(--sb))}#look{bottom:calc(150px + var(--sb))}}
 @media(pointer:coarse) and (max-height:480px){#look{right:auto;left:50%;transform:translateX(-50%);bottom:calc(26px + var(--sb))}}
 #more{display:none}@media(pointer:coarse),(max-width:559px){#more{display:flex;align-items:center;gap:10px;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);min-height:48px;padding:0 18px 0 22px;border-radius:24px;background:var(--go);color:#1a1405;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.45);transition:opacity .3s,visibility .3s}#more svg{animation:nudge 1.5s ease-in-out infinite}.did-tour #more,.stop #more{opacity:0;visibility:hidden}}@media(pointer:coarse) and (max-height:480px){#more{left:auto;right:calc(14px + var(--sr));bottom:calc(16px + var(--sb));transform:none}}@keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(max-height:480px){#sheetimg,#sheetvid{max-height:calc(106vh - 122px - 2*var(--sb))}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
@@ -83,6 +84,7 @@ dl{margin:0 0 14px}dl div{padding:10px 0;border-top:1px solid rgba(255,255,255,.
 <script src="js/engine.js?v=1"></script>
 <script src="js/boards.js?v=1"></script>
 <script src="js/scene.js?v=1"></script>
+<script src="js/laptop.js?v=1"></script>
 <script src="js/phone.js?v=1"></script>
 <script src="js/lab.js?v=1"></script>
 </body>
