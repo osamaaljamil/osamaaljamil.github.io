@@ -43,7 +43,7 @@ function sheetInput() { const a = $('#sheeta'); a.onpointerdown = e => { if (e.t
 function closeSheet() { view.sheet = false; if (!view.on && !view.phone && mouse.want) mouse.lock(); $('#sheetvid').pause(); $('#sheet').hidden = true; $('#ui').inert = $('#phone').inert = false; if (sheetFrom && sheetFrom.focus) sheetFrom.focus({ preventScroll: true }); }
 
 /* the mini game runs in its own frame; the lab stops drawing while it is open */
-function openGame() { if ($('#game iframe')) return; mouse.off(); const f = document.createElement('iframe'); f.title = 'PETROTH Shallow Shore Skimmer game'; f.allow = 'autoplay; fullscreen'; f.src = 'game.html'; f.onload = () => { try { f.contentWindow.focus(); } catch (_) {} }; $('#game').hidden = false; $('#game').appendChild(f); $('#gamex').focus(); }
+function openGame() { if ($('#game iframe')) return; mouse.off(); const f = document.createElement('iframe'); f.title = 'PETROTH Shallow Shore Skimmer game'; f.allow = 'autoplay; fullscreen'; f.src = 'game.html' + REL; f.onload = () => { try { f.contentWindow.focus(); } catch (_) {} }; $('#game').hidden = false; $('#game').appendChild(f); $('#gamex').focus(); }
 addEventListener('message', e => { const f = $('#game iframe'); if (f && e.source === f.contentWindow && e.data && e.data.petroth === 'exit') closeGame(); });
 function closeGame() { const f = $('#game iframe'); if (f) f.remove(); $('#game').hidden = true; const p = $('#play'); p && p.focus(); }
 

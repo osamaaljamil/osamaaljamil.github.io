@@ -127,10 +127,17 @@ function makeHub() {
   });
 }
 
+/* the left hull is a mirror copy of the right one, so its name came out backwards. The outer strip of the hull runs its full length: turn that strip end for end and the name reads the right way, everything else stays */
+function readName(g) {
+  const A = ['position', 'normal', 'color'].map(k => g.attributes[k]), p = A[0].array, I = g.index.array; g.computeBoundingBox(); const b = g.boundingBox, x0 = b.min.x, x1 = b.max.x, lim = b.max.z - .012, add = [], out = Array.from(I), N = A[0].count, to = {};
+  for (let t = 0; t < I.length; t += 3) { const v = [I[t], I[t + 1], I[t + 2]]; if (v.some(i => p[i * 3 + 2] < lim) || v.every(i => p[i * 3] < x0 + .004) || v.every(i => p[i * 3] > x1 - .004)) continue; [v[0], v[2], v[1]].forEach((i, k) => { if (!(i in to)) { to[i] = N + add.length; add.push(i); } out[t + k] = to[i]; }); }
+  A.forEach((a, k) => { const n = new a.array.constructor((N + add.length) * 3); n.set(a.array); add.forEach((i, j) => { for (let q = 0; q < 3; q++) n[(N + j) * 3 + q] = q || k === 2 ? a.array[i * 3 + q] : k ? -a.array[i * 3] : x0 + x1 - p[i * 3]; }); g.setAttribute(['position', 'normal', 'color'][k], new T.BufferAttribute(n, 3, a.normalized)); });
+  g.setIndex(new T.BufferAttribute(new Uint16Array(out), 1));
+}
 async function makeSkimmer() {
   const M = await loadModel('petroth'), S = 3.35, g = new T.Group(), body = new T.Group(), lines = {}; g.position.set(P.tank[0] - .02, .3, P.tank[2]); g.rotation.y = .32; g.add(body); body.scale.setScalar(S);
   const mt = labMat({ roughness: .42, metalness: .08, side: T.DoubleSide }, { data: false, key: 'cad', gain: '.92' }), RC = [-.1496, .1228], TY = .036773, ZL = .058009, ZR = -.059991, piv = {};
-  for (const k in M.parts) { const m = new T.Mesh(M.parts[k], mt), p = new T.Group(), c = k === 'roller' ? [RC[0], RC[1], 0] : k === 'rotor_left' ? [0, TY, ZL] : k === 'rotor_right' ? [0, TY, ZR] : [0, 0, 0]; p.position.set(...c); m.position.set(-c[0], -c[1], -c[2]); p.add(m); p.userData.c = c; body.add(p); piv[k] = p; }
+  readName(M.parts.pontoon_left); for (const k in M.parts) { const m = new T.Mesh(M.parts[k], mt), p = new T.Group(), c = k === 'roller' ? [RC[0], RC[1], 0] : k === 'rotor_left' ? [0, TY, ZL] : k === 'rotor_right' ? [0, TY, ZR] : [0, 0, 0]; p.position.set(...c); m.position.set(-c[0], -c[1], -c[2]); p.add(m); p.userData.c = c; body.add(p); piv[k] = p; }
   scene.add(g); const wl = .074;
   // water with an oil film that the roller eats into
   const water = new T.Mesh(new T.PlaneGeometry(1.95, 1.5, 1, 1).rotateX(-Math.PI / 2), labMat({ color: 0x06282c, roughness: .07, metalness: 0, transparent: true, opacity: .93 }, { noVC: 1, data: false, key: 'water', uniforms: { uB: { value: new T.Vector4(g.position.x, g.position.z, Math.cos(g.rotation.y), Math.sin(g.rotation.y)) } },

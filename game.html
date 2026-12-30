@@ -567,6 +567,15 @@
       .hud-btn { padding: 7px 8px; font-size: 10.5px; gap: 4px; }
     }
 
+    /* phone held sideways: the compact score panel and radar, so they do not overlap */
+    @media (max-height: 480px) {
+      #topRightHud { top: 8px; right: 8px; padding: 8px 9px; gap: 6px; }
+      #topRightHud .stat-num { font-size: 14px; }
+      #minimapWrap { right: 8px; bottom: 8px; width: 160px; }
+      #minimapCanvas { width: 144px; height: 88px; }
+      .minimap-label { font-size: 8px; letter-spacing: 0; flex-wrap: wrap; row-gap: 2px; }
+    }
+
     #mainMenu { position: fixed; inset: 0; z-index: 60; display: none; background: linear-gradient(90deg, rgba(5,12,16,.93) 0%, rgba(5,12,16,.8) 34%, rgba(5,12,16,.28) 72%, rgba(5,12,16,.12) 100%); }
     #mainMenu.open { display: block; }
     #menuHome { position: absolute; left: clamp(22px, 7vw, 110px); top: 50%; transform: translateY(-50%); width: min(380px, calc(100vw - 44px)); max-height: 100%; overflow-y: auto; padding: 12px 4px; }
