@@ -1016,8 +1016,9 @@
     // =========================================================================
     // FULL WEB AUDIO API SOUND ENGINE
     // =========================================================================
-    let audioCtx = null, masterGain = null, surfGain = null, motorOsc = null, motorGain = null;
+    let audioCtx = null, masterGain = null, surfGain = null, motorOsc = null, motorGain = null, propFilter = null;
     let audioUnlocked = false, audioMuted = false;
+    try { audioMuted = localStorage.getItem('lab-sound') === 'off'; } catch (e) {}
     let ambWaveGain = null, ambHissGain = null, ambWindGain = null, ambWindFilter = null, nextGullAt = 6;
     let lastSkimSfx = 0, lastWinchSfx = 0;
 
@@ -1066,18 +1067,14 @@
         surfGain.connect(masterGain);
         surfSrc.start();
 
-        motorOsc = audioCtx.createOscillator();
-        motorOsc.type = 'sawtooth';
-        motorOsc.frequency.value = 50;
-        const motorFilter = audioCtx.createBiquadFilter();
-        motorFilter.type = 'lowpass';
-        motorFilter.frequency.value = 170;
-        motorGain = audioCtx.createGain();
-        motorGain.gain.value = 0;
-        motorOsc.connect(motorFilter);
-        motorFilter.connect(motorGain);
-        motorGain.connect(masterGain);
-        motorOsc.start();
+        // PETROTH is electric: no engine, only the propeller blades beating the water. motorOsc is the beat of the blades
+        const propSrc = audioCtx.createBufferSource(); propSrc.buffer = noiseBuf; propSrc.loop = true; propSrc.playbackRate.value = 1.7;
+        propFilter = audioCtx.createBiquadFilter(); propFilter.type = 'bandpass'; propFilter.frequency.value = 300; propFilter.Q.value = 0.7;
+        const beat = audioCtx.createGain(); beat.gain.value = 0.6;
+        motorOsc = audioCtx.createOscillator(); motorOsc.type = 'sine'; motorOsc.frequency.value = 12;
+        const beatDepth = audioCtx.createGain(); beatDepth.gain.value = 0.38; motorOsc.connect(beatDepth); beatDepth.connect(beat.gain); motorOsc.start();
+        motorGain = audioCtx.createGain(); motorGain.gain.value = 0;
+        propSrc.connect(propFilter); propFilter.connect(beat); beat.connect(motorGain); motorGain.connect(masterGain); propSrc.start();
 
         // ---- ambience: rolling waves, shore hiss, wind ----
         const wn = audioCtx.createBuffer(1, audioCtx.sampleRate * 6, audioCtx.sampleRate);
@@ -1175,8 +1172,9 @@
         if (!active) { motorGain.gain.setTargetAtTime(0, now, 0.08); return; }
         const propDmg = craft.damagedParts.includes('leftProp') || craft.damagedParts.includes('rightProp');
         const sputter = propDmg && Math.sin(state.time * 26) > 0.3 ? 0.35 : 1.0;
-        const freq = 46 + (spd / 260) * 72 + (craft.isBoosting ? 28 : 0);
-        const vol = (0.012 + (spd / 260) * 0.042 + (craft.isBoosting ? 0.018 : 0)) * sputter;
+        const run = Math.min(1, spd / 260), freq = 8 + run * 16 + (craft.isBoosting ? 7 : 0);
+        const vol = (Math.pow(run, 1.3) * 0.9 + (craft.isBoosting ? 0.9 * 0.35 : 0)) * sputter;
+        propFilter.frequency.setTargetAtTime(230 + run * 320 + (craft.isBoosting ? 120 : 0), now, 0.1);
         motorOsc.frequency.setTargetAtTime(freq, now, 0.06);
         motorGain.gain.setTargetAtTime(vol, now, 0.06);
         if (surfGain) surfGain.gain.setTargetAtTime(0.04 + Math.sin(state.time * 0.6) * 0.014, now, 0.2);
@@ -5055,6 +5053,7 @@
       document.getElementById('btnCam').onclick = () => { ensureAudio(); toggleCamMode(); };
       document.getElementById('btnNewMap').onclick = () => { ensureAudio(); generateNewRandomMap(); };
       document.getElementById('btnMute').onclick = () => { ensureAudio(); toggleMute(); };
+      if (audioMuted) document.getElementById('btnMuteTxt').textContent = 'SFX: OFF';
       document.getElementById('btnScores').onclick = () => { ensureAudio(); openScores(); };
       document.getElementById('btnZoomIn').onclick = () => setZoom(state.zoom + 0.12);
       document.getElementById('btnZoomOut').onclick = () => setZoom(state.zoom - 0.12);
