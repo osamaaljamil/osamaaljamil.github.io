@@ -1,12 +1,13 @@
 /* ---------- Visits and the leaderboard of the game, kept in Osama's own Firestore database. Without a project below nothing is sent and nothing about it is shown. The address and the key of a Firebase project are not secret; what may be written or read is decided by the rules of the database. ---------- */
 const DATA = (() => {
-  const PROJECT = '', KEY = '', on = !!PROJECT, ROOT = `projects/${PROJECT}/databases/(default)/documents`, URL0 = 'https://firestore.googleapis.com/v1/' + ROOT;
+  const PROJECT = 'osama-portfolio-2c309', KEY = 'AIzaSyCrHQz_xlQqCYZfbK0Yzs43Rq5aiUMhd4c', on = !!PROJECT, ROOT = `projects/${PROJECT}/databases/(default)/documents`, URL0 = 'https://firestore.googleapis.com/v1/' + ROOT;
   const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (_) { return null; } };
   const id = () => Array.from(crypto.getRandomValues(new Uint8Array(20)), b => 'abcdefghijklmnopqrstuvwxyz234567'[b & 31]).join('');
   const put = v => typeof v === 'string' ? { stringValue: v } : typeof v === 'boolean' ? { booleanValue: v } : Array.isArray(v) ? { arrayValue: { values: v.map(put) } } : { integerValue: String(Math.round(v)) };
   const post = (act, body, last) => fetch(`${URL0}:${act}?key=${KEY}`, { method: 'POST', keepalive: !!last, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }).then(r => r.ok ? r.json() : Promise.reject(new Error('database ' + r.status)));
   // writes the named fields; the time comes from the database, not from the visitor's clock
-  const save = (path, data, time, last) => post('commit', { writes: [{ update: { name: ROOT + '/' + path, fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, put(v)])) }, updateMask: { fieldPaths: Object.keys(data) }, updateTransforms: [{ fieldPath: time, setToServerValue: 'REQUEST_TIME' }] }] }, last);
+  const write = (path, data, time) => ({ update: { name: ROOT + '/' + path, fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, put(v)])) }, updateMask: { fieldPaths: Object.keys(data) }, updateTransforms: [{ fieldPath: time, setToServerValue: 'REQUEST_TIME' }] });
+  const save = (path, data, time, last) => post('commit', { writes: [write(path, data, time)] }, last);
 
   /* one record for each visit: no name, no address, only the time zone, the kind of device, the places opened and the minutes */
   const visit = () => {
@@ -31,9 +32,9 @@ const DATA = (() => {
   const mine = () => { try { return JSON.parse(keep('petroth-board')) || {}; } catch (_) { return {}; } };
   const board = {
     get name() { return mine().name || ''; },
-    // another name is another line on the board
-    set name(v) { v = clean(v); const m = mine(); if (v !== m.name) keep('petroth-board', JSON.stringify({ name: v, id: id(), best: 0 })); }, wrong,
-    score: (score, wave, last) => { const m = mine(); score = Math.floor(score); if (!on || !m.name || !(score > m.best)) return Promise.resolve(false); return save('scores/' + m.id, { name: m.name, score, wave: Math.max(1, wave | 0) }, 't', last).then(() => { const n = mine(); if (n.id === m.id && score > n.best) { n.best = score; keep('petroth-board', JSON.stringify(n)); } return true; }); },
+    // another name is another line on the board. k is the secret that lets only this browser raise the score later
+    set name(v) { v = clean(v); const m = mine(); if (v !== m.name) keep('petroth-board', JSON.stringify({ name: v, id: id(), k: id(), best: 0 })); }, wrong,
+    score: (score, wave, last) => { const m = mine(); score = Math.floor(score); if (!on || !m.name || !(score > m.best)) return Promise.resolve(false); return post('commit', { writes: [write('keys/' + m.id, { k: m.k }, 't'), write('scores/' + m.id, { name: m.name, score, wave: Math.max(1, wave | 0) }, 't')] }, last).then(() => { const n = mine(); if (n.id === m.id && score > n.best) { n.best = score; keep('petroth-board', JSON.stringify(n)); } return true; }); },
     top: () => post('runQuery', { structuredQuery: { from: [{ collectionId: 'scores' }], orderBy: [{ field: { fieldPath: 'score' }, direction: 'DESCENDING' }], limit: 10 } }).then(l => { const m = mine(); return l.filter(r => r.document).map(({ document: d }) => ({ name: d.fields.name.stringValue, score: +d.fields.score.integerValue, wave: +d.fields.wave.integerValue, me: d.name.endsWith('/' + m.id) })); })
   };
   return { on, visit, board, PROJECT, KEY, ROOT };

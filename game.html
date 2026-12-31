@@ -8,13 +8,13 @@
     :root {
       --bg-obs: rgba(13, 15, 19, 0.91);
       --bg-obs-solid: #0d0f13;
-      --border-obs: rgba(245, 158, 11, 0.26);
+      --border-obs: rgba(238, 242, 241, 0.2);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --amber: #f59e0b;
-      --amber-soft: #fbbf24;
-      --amber-dim: rgba(245, 158, 11, 0.16);
-      --emerald: #10b981;
-      --emerald-soft: #34d399;
+      --amber: #ff8f5e;
+      --amber-soft: #7fe0d2;
+      --amber-dim: rgba(127, 224, 210, 0.16);
+      --emerald: #35c9a5;
+      --emerald-soft: #7fe0d2;
       --emerald-dim: rgba(16, 185, 129, 0.16);
       --go: #d5dbe0;
       --gr: linear-gradient(135deg, #fbfbfc, #b4bbc2);
@@ -63,7 +63,7 @@
       position: absolute;
       transform: translate(-50%, -100%);
       background: rgba(13, 15, 19, 0.94);
-      border: 1px solid rgba(245, 158, 11, 0.65);
+      border: 1px solid rgba(127, 224, 210, 0.8);
       color: var(--text-main);
       font-size: 11px;
       font-weight: 600;
@@ -83,8 +83,8 @@
       width: 8px;
       height: 8px;
       background: rgba(13, 15, 19, 0.94);
-      border-right: 1px solid rgba(245, 158, 11, 0.65);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.65);
+      border-right: 1px solid rgba(127, 224, 210, 0.8);
+      border-bottom: 1px solid rgba(127, 224, 210, 0.8);
     }
 
     .world-popup {
@@ -605,6 +605,51 @@
     body.menu .glass-panel, body.menu #bottomControls, body.menu #alertStack, body.menu #overlayLayer { visibility: hidden; }
     @media (max-width: 760px) { .hud-btn { min-height: 36px; } #mainMenu { background: rgba(5,12,16,.8); } #menuHome { left: 22px; } #menuHome .sub { margin-bottom: 18px; } #menuAbout dl > div { grid-template-columns: 1fr; } #menuAbout h2 { font-size: 24px; } #menuAbout .back { margin-left: 0; } }
     @media (max-height: 480px) { #menuHome { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; width: min(620px, calc(100vw - 44px)); } #menuHome h1, #menuHome .sub, #menuBest { grid-column: 1 / -1; margin: 0; } #menuHome h1 { font-size: 40px; } .menu-btn { margin: 0; min-height: 48px; } }
+
+    /* ---- 8-bit look: sea colours, stepped frames, block letters ---- */
+    @font-face { font-family: "Pixelify"; src: url(assets/pixelify.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+    :root { --pix: "Pixelify", "Inter", system-ui, sans-serif; --sea: #0b1f2b; --mint: #7fe0d2; --foam: #eef2f1; --hot: #ff6b4a; }
+    .brand-title, .modal-title, #menuHome h1, #menuHome .sub, .menu-btn, #meet, #mSay, #goTitle, #menuAbout h2, #menuAbout h3, .wave-pill, .speech-bubble.pet, #menuAbout .tab, .primary-cta, .upgrade-info h4 { font-family: var(--pix); letter-spacing: 0; font-variant-ligatures: none; }
+    .glass-panel, .hud-btn, .modal-card, .menu-btn, .alert-banner, #floodBarWrap, #meet .box, #mSay { border: 0; border-radius: 0; box-shadow: 0 -3px 0 var(--fr), 0 3px 0 var(--fr), -3px 0 0 var(--fr), 3px 0 0 var(--fr); --fr: rgba(127,224,210,.42); }
+    .glass-panel { background: linear-gradient(180deg, rgba(20,60,73,.93), rgba(11,31,43,.95)); }
+    .brand-title { font-size: 19px; font-weight: 600; color: var(--foam); } .brand-title svg { color: var(--mint); } .wave-pill { font-size: 14px; font-weight: 600; border: 0; border-radius: 0; padding: 2px 9px; }
+    .meter-header { font-size: 12px; } #drainTag { font-size: 11px !important; }
+    .bar-track { height: 10px; border-radius: 0; background: rgba(0,0,0,.42); -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px); mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px); } .bar-fill { border-radius: 0; box-shadow: inset 0 3px 0 rgba(255,255,255,.28); } .target-tick { width: 6px; margin-left: -1px; background: var(--foam); box-shadow: none; }
+    .part-chip { border: 0; border-radius: 0; font-size: 11px; font-weight: 600; } .stat-label { font-size: 12px; text-transform: none; letter-spacing: 0; } .stat-num { font-size: 19px; font-weight: 800; } .stat-num.cash { color: var(--mint); } .stat-num.streak { color: #ffb09c; }
+    #zoneTag { border: 0; border-radius: 0; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--foam); background: rgba(255,255,255,.07); } #topRightHud > div:last-child { font-size: 12px !important; } .minimap-label { letter-spacing: 0; font-size: 11px; color: var(--foam); } #minimapCanvas { border-radius: 0; border: 0; }
+    .hud-btn { background: linear-gradient(180deg, #1d4f5c, #123442); min-height: 36px; font-weight: 600; transition: transform .1s, filter .15s; } .hud-btn:hover { background: linear-gradient(180deg, #2a6b78, #194656); --fr: var(--mint); } .hud-btn:active { transform: translateY(2px); } #bottomControls { gap: 10px; bottom: 17px; left: 17px; max-width: calc(100vw - 292px); } .hud-btn { padding: 7px 9px; } #topLeftHud { top: 17px; left: 17px; } #topRightHud { top: 17px; right: 17px; } #minimapWrap { bottom: 17px; right: 17px; }
+    .hud-btn.active-emerald, .hud-btn.active-amber { background: linear-gradient(180deg, #7fe0d2, #3fb3a6); color: #06222a; --fr: #eafff9; } .hud-btn.locked-coral { --fr: var(--hot); } .hud-btn.go, #btnAuto:not(.active-emerald):not(.locked-coral) { background: linear-gradient(180deg, #ff8a6b, #e4512f); color: #1c0803; --fr: #ffd0c2; } .hud-btn.go:hover, #btnAuto:not(.active-emerald):not(.locked-coral):hover { background: linear-gradient(180deg, #ffa58b, #f0623f); }
+    .key { display: inline-block; font: 600 11px/18px 'Inter', system-ui, sans-serif; min-width: 18px; padding: 0 5px; text-align: center; background: rgba(0,0,0,.3); color: inherit; } @media (pointer: coarse) { .key { display: none; } }
+    .alert-banner { font-size: 14px; letter-spacing: 0; } .alert-amber, .alert-emerald { background: rgba(11,31,43,.95); color: var(--foam); } .alert-coral { --fr: var(--hot); }
+    .speech-bubble.pet { background: var(--foam); color: #10141a; border: 0; border-radius: 0; font-size: 17px; font-weight: 500; padding: 5px 12px; box-shadow: 0 -3px 0 var(--foam), 0 3px 0 var(--foam), -3px 0 0 var(--foam), 3px 0 0 var(--foam); z-index: 3; } .speech-bubble.pet::after { background: var(--foam); border: 0; width: 9px; height: 9px; bottom: -7px; transform: translateX(-50%); }
+    .modal-backdrop { background: rgba(5,16,22,.78); } .modal-card { background: linear-gradient(180deg, #143c49, #0b1f2b 60%); } .modal-title { font-size: 26px; font-weight: 600; color: var(--foam); } #shopCash { font-size: 20px !important; } .close-btn { border: 0; border-radius: 0; min-height: 36px; padding: 5px 14px; font-size: 14px; color: var(--foam); background: rgba(255,255,255,.12); } .close-btn:hover { background: rgba(255,255,255,.24); }
+    .upgrade-item { border: 0; border-radius: 0; background: rgba(127,224,210,.09); } .upgrade-info h4 { font-size: 18px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .upgrade-info p { font-size: 14px; color: #c4d2d3; } .pips { display: inline-flex; gap: 3px; } .pips i { width: 11px; height: 9px; background: rgba(255,255,255,.16); } .pips i.on { background: var(--mint); }
+    .buy-btn { border: 0; border-radius: 0; font-size: 16px; font-weight: 800; min-height: 44px; background: linear-gradient(180deg, #7fe0d2, #3fb3a6); color: #06222a; } .buy-btn:hover:not(:disabled) { background: #a9f0e5; } .primary-cta { border-radius: 0; font-size: 18px; font-weight: 600; min-height: 48px; background: linear-gradient(180deg, #ff8a6b, #e4512f); color: #1c0803; } #secondLifeBox, #gameOverModal [style*="border-radius"], #scoreModal [style*="border-radius"] { border-radius: 0 !important; } #gameOverModal .modal-card div[style*="font-size:1"]:not([id]), #scoreModal .modal-card div[style*="font-size:10px"], #scoreModal .modal-card div[style*="font-size:11px"] { font-size: 13px !important; letter-spacing: 0 !important; } #goScore, #goCash, #recBestScore, #recBestStreak, #recRecovered { font-size: 22px !important; } #goTitle { font-size: 28px !important; font-weight: 600 !important; } #goDesc { font-size: 15px !important; }
+
+    #mainMenu { background: linear-gradient(90deg, rgba(8,24,33,.94) 0%, rgba(8,24,33,.8) 36%, rgba(8,24,33,.3) 74%, rgba(8,24,33,.16) 100%); }
+    #menuHome { padding: 12px 6px; width: min(392px, calc(100vw - 40px)); } #menuHome h1 { font-size: clamp(50px, 7.4vw, 88px); line-height: .9; font-weight: 700; letter-spacing: 0; color: var(--foam); text-shadow: 0 4px 0 var(--hot), 0 8px 0 #04141a; } #menuHome .sub { font-size: clamp(17px, 2vw, 22px); font-weight: 500; color: var(--mint); margin: 18px 0 22px; }
+    .menu-btn { min-height: 52px; margin-bottom: 14px; font-size: 22px; font-weight: 600; padding: 6px 18px 7px 40px; position: relative; background: linear-gradient(180deg, rgba(29,79,92,.94), rgba(18,52,66,.94)); } .menu-btn small { font: 500 13px/1.35 'Inter', system-ui, sans-serif; color: #bfd0d2; }
+    .menu-btn::before { content: ''; position: absolute; left: 15px; top: 50%; width: 4px; height: 16px; margin-top: -8px; opacity: 0; background: currentColor; box-shadow: 4px 0 0 -2px currentColor; clip-path: none; } .menu-btn:hover, .menu-btn:focus-visible { --fr: var(--foam); background: linear-gradient(180deg, #2a6b78, #194656); } .menu-btn:hover::before, .menu-btn:focus::before { opacity: 1; animation: pick .7s steps(2, jump-none) infinite; } @keyframes pick { to { transform: translateX(5px); } }
+    .menu-btn.main, .menu-btn.main:hover, .menu-btn.main:focus-visible { background: linear-gradient(180deg, #ff8a6b, #e4512f); color: #1c0803; --fr: #ffd0c2; } .menu-btn.main small { color: #2c0f07; } .menu-btn.main:hover, .menu-btn.main:focus-visible { --fr: #fff; } .menu-btn.sure { --fr: var(--hot); }
+    canvas.pet { image-rendering: pixelated; display: block; } #mPetS { display: none; } #mPetB { position: absolute; right: 7vw; bottom: 9vh; width: 300px; } #mPet { width: 300px; height: 264px; } #mSay { --fr: var(--foam); width: fit-content; max-width: 300px; margin: 0 auto 16px; padding: 7px 14px; background: var(--foam); color: #10141a; font-size: 21px; font-weight: 500; text-align: center; position: relative; } #mSay::after { content: ''; position: absolute; left: 50%; bottom: -11px; width: 9px; height: 9px; background: var(--foam); }
+    #mName input { border-radius: 0; background: rgba(8,24,33,.9); } #menuAbout { background: linear-gradient(180deg, #0f2c39, #0b1f2b 420px); } #menuAbout .top { background: #0f2c39; } #menuAbout h2 { font-size: 34px; font-weight: 600; } #menuAbout h3 { font-size: 22px; font-weight: 600; color: var(--mint); } #menuAbout .tab { border: 0; border-radius: 0; font-size: 17px; font-weight: 500; background: rgba(127,224,210,.13); } #menuAbout .tab:hover, #menuAbout .tab:focus-visible { background: rgba(127,224,210,.3); } #menuAbout .tab.on { background: linear-gradient(180deg, #7fe0d2, #3fb3a6); color: #06222a; }
+
+    #meet { position: fixed; inset: 0; z-index: 58; display: grid; align-items: end; justify-items: center; padding: 0 18px max(22px, 4vh); background: linear-gradient(180deg, rgba(8,24,33,0) 30%, rgba(8,24,33,.7)); } #meet[hidden] { display: none; } .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #meet .box { --fr: var(--mint); position: relative; width: min(820px, 100%); display: grid; grid-template-columns: 200px 1fr; gap: 0 24px; padding: 20px 22px 18px; background: linear-gradient(180deg, #143c49, #0b1f2b); animation: meetin .35s steps(6) both; } @keyframes meetin { from { transform: translateY(60px); opacity: 0; } }
+    #petC { width: 200px; height: 176px; grid-row: span 2; background: linear-gradient(180deg, #1b505c, #2a8a8b); cursor: pointer; } #meet b { font-size: 20px; font-weight: 600; color: #ff9b82; } #petT { font-size: 24px; line-height: 1.28; font-weight: 500; color: var(--foam); min-height: 3.9em; margin-top: 4px; cursor: pointer; }
+    #petK { min-height: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; opacity: 0; } #petK.on { opacity: 1; transition: opacity .2s; } #petK kbd { font: 600 20px/36px var(--pix); min-width: 36px; padding: 0 9px; text-align: center; background: var(--foam); color: #10141a; box-shadow: 0 4px 0 #8fa0a4; } #petK kbd.wide { font-size: 18px; } #petK span { font-size: 17px; color: #bfd0d2; margin-left: 4px; }
+    #meet .act { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 10px; } #petP { display: flex; gap: 5px; margin-right: auto; } #petP i { width: 12px; height: 8px; background: rgba(255,255,255,.18); } #petP i.on { background: var(--mint); } #meet .hud-btn { font-family: var(--pix); font-size: 19px; font-weight: 600; min-height: 44px; padding: 6px 18px; } #meet .hud-btn[hidden] { display: none; } #meet .hud-btn:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+    #meet #mName { display: none; margin: 0; } #meet.ask #mName { display: block; } #meet.ask #petK { display: none; } #meet.ask #petT { min-height: 0; margin-bottom: 10px; } #meet #mName label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #meet #mName input { font-family: var(--pix); font-variant-ligatures: none; font-size: 22px; min-height: 48px; border: 3px solid var(--mint); } #meet #mName input:focus { outline: 0; border-color: #fff; } #meet #mNameE { font: 500 14px/1.4 'Inter', system-ui, sans-serif; color: #c4d2d3; } #meet #mNameE.bad { color: #ff9b82; }
+    body.meet .glass-panel, body.meet #bottomControls, body.meet #alertStack, body.meet #overlayLayer { visibility: hidden; }
+    @media (max-height: 760px) { #menuHome h1 { font-size: 58px; } #menuHome .sub { margin: 14px 0 14px; } .menu-btn { min-height: 46px; margin-bottom: 10px; font-size: 20px; padding-top: 3px; padding-bottom: 4px; } .menu-btn small { font-size: 12.5px; } #menuBest { margin-top: 6px; min-height: 0; } }
+    @media (max-width: 900px) { #mPetB { display: none; } }
+    @media (max-width: 760px) { .brand-title { font-size: 14px; } .wave-pill { font-size: 11px; } .meter-header { font-size: 10px; } .part-chip { font-size: 8.5px; } .stat-label { font-size: 10px; } .stat-num { font-size: 15px; } #zoneTag { font-size: 10.5px; } #topRightHud > div:last-child { font-size: 10px !important; } .minimap-label { font-size: 9px; } #bottomControls { left: 11px; bottom: 11px; gap: 8px; max-width: calc(100vw - 186px); } .hud-btn { font-size: 11.5px; padding: 6px 7px; } #bottomControls svg { display: none; } #btnScores { order: 1; } #btnZoomIn, #btnZoomOut { display: none; } #topLeftHud { top: 11px; left: 11px; width: calc(50vw - 17px); } #topRightHud { top: 11px; right: 11px; width: calc(50vw - 17px); } #minimapWrap { right: 11px; bottom: 11px; }
+      #mPetS { display: block; position: absolute; right: 6px; top: 8px; width: 100px; height: 88px; } #menuHome .sub { margin: 26px 0 18px; } .menu-btn { min-height: 50px; margin-bottom: 13px; } #menuHome h1 { font-size: min(50px, 14vw); padding-top: 14px; }
+      #meet { padding: 0 14px 18px; } #meet .box { grid-template-columns: 100px 1fr; gap: 0 14px; padding: 16px 14px 14px; } #petC { width: 100px; height: 88px; grid-row: auto; } #petT { font-size: 19px; min-height: 7.7em; } #petK { min-height: 36px; } #meet .act { grid-column: 1 / -1; margin-top: 12px; } #meet .hud-btn { font-size: 17px; padding: 6px 13px; } }
+    @media (max-height: 560px) { #topLeftHud { padding: 7px 10px; gap: 5px; width: 210px; } #topLeftHud .brand-row { padding-bottom: 3px; } #topLeftHud .parts-grid, #topRightHud .meter-block, #topRightHud > div:last-child { display: none; } .meter-block { gap: 2px; } .bar-track { height: 7px; } #bottomControls { gap: 8px; max-width: calc(100vw - 196px); } .hud-btn { min-height: 34px; padding: 5px 8px; font-size: 11.5px; } #bottomControls svg, #btnZoomIn, #btnZoomOut { display: none; } }
+    @media (max-height: 560px) and (max-width: 500px) { #topLeftHud { width: calc(50vw - 17px); } #btnScores, #btnNewMap, #btnML { display: none; } }
+    @media (max-height: 480px) { #mPetS { display: none; } #menuHome { gap: 11px 14px; width: min(640px, calc(100vw - 44px)); } #menuHome h1 { font-size: 36px; padding: 0; text-shadow: 0 3px 0 var(--hot); } #menuHome .sub { font-size: 16px; } .menu-btn { margin: 0; min-height: 46px; font-size: 18px; padding-top: 3px; padding-bottom: 4px; } .menu-btn small { font-size: 12px; } #meet { padding-bottom: 12px; } #meet .box { grid-template-columns: 118px 1fr; padding: 12px 16px; } #petC { width: 118px; height: 104px; } #petT { font-size: 18px; min-height: 2.6em; } #petK { min-height: 34px; } #petK kbd { line-height: 28px; min-width: 28px; font-size: 16px; } #meet .act { margin-top: 4px; } #meet .hud-btn { min-height: 38px; } }
+    @media (prefers-reduced-motion: reduce) { #meet .box, .menu-btn::before { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -621,14 +666,14 @@
             <path d="M5 13l2-6h10l2 6"/>
             <circle cx="12" cy="10" r="1.5" fill="currentColor"/>
           </svg>
-          PETROTH SKIMMER
+          PETROTH
         </div>
-        <span id="waveBadge" class="wave-pill">WAVE 1</span>
+        <span id="waveBadge" class="wave-pill">Wave 1</span>
       </div>
 
       <div class="meter-block">
         <div class="meter-header">
-          <span>OIL STORAGE</span>
+          <span>Oil in the tank</span>
           <span id="oilVal" class="meter-val">0.0 / 50L</span>
         </div>
         <div class="bar-track">
@@ -638,7 +683,7 @@
 
       <div class="meter-block">
         <div class="meter-header">
-          <span>LI-ION BATTERY <span id="drainTag" style="color:var(--amber-soft);font-size:10px;"></span></span>
+          <span>Battery <span id="drainTag" style="color:var(--amber-soft);font-size:10px;"></span></span>
           <span id="batVal" class="meter-val">100%</span>
         </div>
         <div class="bar-track">
@@ -648,7 +693,7 @@
 
       <div class="meter-block">
         <div class="meter-header">
-          <span>SEA CLEANUP (80% TARGET)</span>
+          <span>Sea cleaned, goal 80%</span>
           <span id="cleanVal" class="meter-val">0%</span>
         </div>
         <div class="bar-track">
@@ -659,18 +704,18 @@
 
       <div class="meter-block">
         <div class="meter-header">
-          <span>HULL &amp; PARTS INTEGRITY</span>
+          <span>Boat condition</span>
           <span id="intVal" class="meter-val">100%</span>
         </div>
         <div class="bar-track">
           <div id="intBar" class="bar-fill" style="width:100%; background: var(--emerald);"></div>
         </div>
         <div class="parts-grid">
-          <div id="chip-roller" class="part-chip">ROLL</div>
-          <div id="chip-leftProp" class="part-chip">L-PR</div>
-          <div id="chip-rightProp" class="part-chip">R-PR</div>
-          <div id="chip-battery" class="part-chip">BATT</div>
-          <div id="chip-hull" class="part-chip">HULL</div>
+          <div id="chip-roller" class="part-chip">Roller</div>
+          <div id="chip-leftProp" class="part-chip">Left</div>
+          <div id="chip-rightProp" class="part-chip">Right</div>
+          <div id="chip-battery" class="part-chip">Power</div>
+          <div id="chip-hull" class="part-chip">Hull</div>
         </div>
       </div>
     </div>
@@ -679,31 +724,31 @@
     <div id="topRightHud" class="glass-panel">
       <div class="stats-row">
         <div class="stat-box">
-          <span class="stat-label">CASH</span>
+          <span class="stat-label">Cash</span>
           <span id="cashVal" class="stat-num cash">$0</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">SCORE</span>
+          <span class="stat-label">Score</span>
           <span id="scoreVal" class="stat-num">0</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">STREAK</span>
+          <span class="stat-label">Streak</span>
           <span id="streakVal" class="stat-num streak">x1</span>
         </div>
       </div>
       <div class="meter-block">
         <div class="meter-header">
-          <span>NEXT $10 FUEL PAYOUT (50L)</span>
+          <span>Next $10, every 50 L</span>
           <span id="payoutVal" class="meter-val">0 / 50L</span>
         </div>
         <div class="bar-track">
           <div id="payoutBar" class="bar-fill" style="width:0%; background: var(--emerald);"></div>
         </div>
       </div>
-      <div id="zoneTag">SHALLOW SURF &amp; SANDBAR ZONE</div>
+      <div id="zoneTag">Shallow water</div>
       <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);">
-        <span>SWARM: <strong id="swarmCountTxt" style="color:var(--amber-soft);">0 / 5</strong></span>
-        <span>BEST: <strong id="bestVal" style="color:var(--text-main);">0</strong></span>
+        <span>Drones: <strong id="swarmCountTxt" style="color:var(--amber-soft);">0 / 5</strong></span>
+        <span>Best: <strong id="bestVal" style="color:var(--text-main);">0</strong></span>
       </div>
     </div>
 
@@ -726,31 +771,31 @@
     <div id="bottomControls">
       <button id="btnMenu" class="hud-btn" title="Main menu (Esc)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        Menu
+        Menu<kbd class="key">Esc</kbd>
       </button>
       <button id="btnAuto" class="hud-btn" title="Toggle Autopilot (P / T)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        <span id="btnAutoTxt">Autopilot: OFF (P)</span>
+        <span id="btnAutoTxt">Autopilot off</span><kbd class="key">P</kbd>
       </button>
       <button id="btnShop" class="hud-btn" title="Upgrade Bay (U)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        Upgrades (U)
+        Upgrades<kbd class="key">U</kbd>
       </button>
       <button id="btnML" class="hud-btn" title="Toggle AI/ML Costmap & Paths (V)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-        <span id="btnMLTxt">AI/ML (V)</span>
+        <span id="btnMLTxt">AI/ML</span><kbd class="key">V</kbd>
       </button>
       <button id="btnCam" class="hud-btn active-emerald" title="Toggle Follow / Overview Camera (C)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <span id="btnCamTxt">Cam: Follow (C)</span>
+        <span id="btnCamTxt">Follow</span><kbd class="key">C</kbd>
       </button>
       <button id="btnNewMap" class="hud-btn" title="Generate New Random Map">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        New Map
+        New map
       </button>
       <button id="btnMute" class="hud-btn" title="Mute / Unmute Audio (M)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span id="btnMuteTxt">SFX: ON</span>
+        <span id="btnMuteTxt">Sound on</span><kbd class="key">M</kbd>
       </button>
       <button id="btnScores" class="hud-btn" title="Scoreboard & Save">Scores</button>
       <button id="btnZoomOut" class="hud-btn" title="Zoom Out">−</button>
@@ -760,14 +805,14 @@
     <!-- Tactical Radar Minimap -->
     <div id="minimapWrap" class="glass-panel">
       <div class="minimap-label">
-        <span>TACTICAL RADAR (4600×2800)</span>
+        <span>Radar</span>
         <span id="mlHazCount" style="color:var(--emerald-soft);">ML: 0</span>
       </div>
       <canvas id="minimapCanvas" width="210" height="128"></canvas>
       <div class="minimap-label" style="justify-content:flex-start;align-items:center;gap:9px;font-weight:600;">
-        <span title="Ocean current: oil drifts with it"><span id="currentArrow" style="display:inline-block;color:#7dd3fc;transition:transform .6s;">&#10148;</span> <span id="currentVal" style="color:#bae6fd;">CURRENT</span></span>
+        <span title="Ocean current: oil drifts with it"><span id="currentArrow" style="display:inline-block;color:#7dd3fc;transition:transform .6s;">&#10148;</span> <span id="currentVal" style="color:#bae6fd;">Current</span></span>
         <span style="color:#67e8f9;" title="Light sheen: fast to skim, pays less">&#9679; Sheen</span>
-        <span style="color:#f59e0b;" title="Crude oil: standard">&#9679; Crude</span>
+        <span style="color:#ff8f5e;" title="Crude oil: standard">&#9679; Crude</span>
         <span style="color:#ea580c;" title="Heavy tar: slow to skim, pays double">&#9679; Tar</span>
       </div>
       <button id="stationBtn" style="display:none;margin-top:2px;padding:5px 8px;font-size:10px;font-weight:700;letter-spacing:.05em;color:#fed7aa;background:rgba(234,88,12,.25);border:1px solid rgba(251,146,60,.6);border-radius:7px;cursor:pointer;font-family:inherit;">DEPLOY STATION [B]</button>
@@ -777,15 +822,16 @@
   <!-- Main menu -->
   <div id="mainMenu" class="open" role="dialog" aria-label="Main menu">
     <div id="menuHome">
-      <h1>PETROTH</h1><p class="sub">Shallow Shore Skimmer</p>
-      <form id="mName" autocomplete="off"><label for="mNameI">Say your name</label><p id="mNameE" role="status"></p></form>
+      <canvas class="pet" id="mPetS" width="50" height="44" aria-hidden="true"></canvas><h1>PETROTH</h1><p class="sub">Shallow Shore Skimmer</p>
       <button type="button" class="menu-btn main" id="mStart">Start game<small id="mStartS"></small></button>
       <button type="button" class="menu-btn" id="mNew">New game<small id="mNewS"></small></button>
       <button type="button" class="menu-btn" id="mTop">Leaderboard<small>The ten best scores</small></button>
+      <button type="button" class="menu-btn" id="mMeet">Meet PETROTH<small>Who I am, how you drive me, your name</small></button>
       <button type="button" class="menu-btn" id="mAbout">About<small>How to play, upgrades, buttons and the AI/ML</small></button>
       <button type="button" class="menu-btn" id="mExit">Exit<small id="mExitS">Leave the game</small></button>
       <p id="menuBest"></p>
     </div>
+    <div id="mPetB" aria-hidden="true"><p id="mSay"></p><canvas class="pet" id="mPet" width="50" height="44"></canvas></div>
     <div id="menuAbout"><div class="in">
       <div class="top"><button type="button" class="tab on" data-t="play">How it works</button><button type="button" class="tab" data-t="keys">Buttons</button><button type="button" class="tab" data-t="up">Upgrades</button><button type="button" class="tab" data-t="ml">AI and ML</button><button type="button" class="tab back" id="mBack">Back</button></div>
       <section class="on" data-s="play"><h2>How the game works</h2>
@@ -794,7 +840,7 @@
         <h3>Three kinds of oil</h3><dl><div><dt>Sheen</dt><dd>Thin and quick to collect, but pays less.</dd></div><div><dt>Crude</dt><dd>The normal oil at the normal price.</dd></div><div><dt>Tar</dt><dd>Heavy and slow to collect, but pays double. Broken tankers in deep water leak it.</dd></div></dl>
         <h3>What can go wrong</h3><ul><li>The battery drains faster when you go fast, boost or carry a full tank. At zero you stop at sea. You can buy an emergency battery or get towed back and start over.</li><li>Rocks, debris and tankers damage the roller, propellers, battery and hull. A jammed roller floods if you push it into oil.</li><li>The ocean current moves the oil and the floating debris. The arrow under the radar shows its direction.</li></ul></section>
       <section data-s="top"><h2>Leaderboard</h2><p id="topNote" role="status"></p><ol id="topList" class="ranks"></ol></section>
-      <section data-s="keys"><h2>Every button</h2><dl><div><dt>Steer</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. With a mouse or a finger, hold and drag on the water, or press a spot on the radar.</dd></div><div><dt>Boost</dt><dd>Hold <kbd>Space</kbd> or <kbd>Shift</kbd>. Faster, but it uses more battery.</dd></div><div><dt>Autopilot</dt><dd><kbd>P</kbd> PETROTH drives itself: it finds oil, avoids obstacles and goes back to the dock when it needs to.</dd></div><div><dt>Upgrades</dt><dd><kbd>U</kbd> Opens the upgrade bay. The game waits while it is open.</dd></div><div><dt>AI/ML</dt><dd><kbd>V</kbd> Shows what the boat has learned: the risky spots and the path it plans.</dd></div><div><dt>Cam</dt><dd><kbd>C</kbd> Switches between following the boat and seeing the whole coast.</dd></div><div><dt>New Map</dt><dd>Makes a new coastline, new oil and new obstacles. The learned risky spots are cleared too.</dd></div><div><dt>SFX</dt><dd><kbd>M</kbd> Sound on or off.</dd></div><div><dt>Scores</dt><dd>Your best score, best streak, total oil recovered and recent runs. You can also erase the save there.</dd></div><div><dt>+ and &minus;</dt><dd>Zoom in and out. The mouse wheel does the same.</dd></div><div><dt>Station</dt><dd><kbd>B</kbd> Moves your mid-sea station to where the boat is, once you own one.</dd></div><div><dt>Graphics</dt><dd><kbd>G</kbd> Turns the extra light effects on or off.</dd></div><div><dt>Menu</dt><dd><kbd>Esc</kbd> Pauses the game and opens this menu.</dd></div></dl></section>
+      <section data-s="keys"><h2>Every button</h2><dl><div><dt>Steer</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. With a mouse or a finger, hold and drag on the water, or press a spot on the radar.</dd></div><div><dt>Boost</dt><dd>Hold <kbd>Space</kbd> or <kbd>Shift</kbd>. Faster, but it uses more battery.</dd></div><div><dt>Autopilot</dt><dd><kbd>P</kbd> PETROTH drives itself: it finds oil, avoids obstacles and goes back to the dock when it needs to.</dd></div><div><dt>Upgrades</dt><dd><kbd>U</kbd> Opens the upgrade bay. The game waits while it is open.</dd></div><div><dt>AI/ML</dt><dd><kbd>V</kbd> Shows what the boat has learned: the risky spots and the path it plans.</dd></div><div><dt>Follow</dt><dd><kbd>C</kbd> Switches between following the boat and seeing the whole coast.</dd></div><div><dt>New Map</dt><dd>Makes a new coastline, new oil and new obstacles. The learned risky spots are cleared too.</dd></div><div><dt>Sound</dt><dd><kbd>M</kbd> Sound on or off.</dd></div><div><dt>Scores</dt><dd>Your best score, best streak, total oil recovered and recent runs. You can also erase the save there.</dd></div><div><dt>+ and &minus;</dt><dd>Zoom in and out. The mouse wheel does the same.</dd></div><div><dt>Station</dt><dd><kbd>B</kbd> Moves your mid-sea station to where the boat is, once you own one.</dd></div><div><dt>Graphics</dt><dd><kbd>G</kbd> Turns the extra light effects on or off.</dd></div><div><dt>Menu</dt><dd><kbd>Esc</kbd> Pauses the game and opens this menu.</dd></div></dl></section>
       <section data-s="up"><h2>What each upgrade does</h2><dl><div><dt>Extra Storage</dt><dd>Carry more oil on each trip, from 50 litres up to 150. From level 2 the boat tows a tank behind it. <b>6 levels, $20 to $140</b></dd></div><div><dt>Better Skimming</dt><dd>The front roller collects faster. Levels 4 and 5 add a side boom on each side, which can break in a crash and is repaired at the dock. <b>5 levels, $25 to $180</b></dd></div><div><dt>Swarm Drone</dt><dd>A small helper that collects oil near you and brings it to the dock for cash. More drones search a wider area, from 10 metres to 55. <b>Up to 5 drones, $20 to $320</b></dd></div><div><dt>Swarm Storage</dt><dd>Each drone carries more, from 20 litres up to 50. <b>4 levels, $25 to $95</b></dd></div><div><dt>Solar Charge and Battery</dt><dd>Charges faster at the dock and uses less battery at sea. <b>5 levels, $25 to $120</b></dd></div><div><dt>Mid-Sea Station</dt><dd>A floating platform far from the beach where PETROTH can unload, charge and repair. It pays 60% of the dock price, but saves the long trip. <b>$200, once</b></dd></div></dl></section>
       <section data-s="ml"><h2>How the AI and machine learning work</h2>
         <p>PETROTH uses machine learning to avoid obstacles. It learns while you play, from its own crashes.</p>
@@ -806,14 +852,21 @@
     </div></div>
   </div>
 
+  <!-- PETROTH introduces itself before the first game -->
+  <div id="meet" role="dialog" aria-modal="true" aria-label="Meet PETROTH" hidden><div class="box">
+    <canvas class="pet" id="petC" width="50" height="44" aria-hidden="true"></canvas>
+    <div class="say"><b>PETROTH</b><p id="petT" aria-hidden="true"></p><p id="petL" class="hid" aria-live="polite"></p><div id="petK" aria-hidden="true"></div><form id="mName" autocomplete="off"><label for="mNameI">Your name</label><p id="mNameE" role="status"></p></form></div>
+    <div class="act"><span id="petP" aria-hidden="true"></span><button type="button" class="hud-btn" id="petS">Skip</button><button type="button" class="hud-btn" id="petA" hidden>Open About</button><button type="button" class="hud-btn go" id="petN">Next</button></div>
+  </div></div>
+
   <!-- Upgrade Bay Modal -->
   <div id="shopModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">PETROTH UPGRADE BAY</div>
+        <div class="modal-title">Upgrades</div>
         <div style="display:flex;align-items:center;gap:12px;">
           <span id="shopCash" style="font-weight:800;color:var(--emerald-soft);font-size:15px;">$0</span>
-          <button id="closeShop" class="close-btn">ESC</button>
+          <button id="closeShop" class="close-btn">Close</button>
         </div>
       </div>
       <div id="upgradeList" class="upgrade-list"></div>
@@ -823,24 +876,24 @@
   <!-- Game Over Modal -->
   <div id="gameOverModal" class="modal-backdrop">
     <div class="modal-card" style="max-width:430px;text-align:center;">
-      <div style="color:var(--coral-soft);font-size:12px;font-weight:800;letter-spacing:0.1em;margin-bottom:6px;">MISSION INTERRUPTED</div>
+      <div style="color:var(--coral-soft);font-size:12px;font-weight:800;letter-spacing:0.1em;margin-bottom:6px;">Game over</div>
       <h2 id="goTitle" style="font-size:22px;font-weight:800;color:var(--text-main);margin-bottom:8px;">Power Lost at Sea</h2>
       <p id="goDesc" style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:16px;">
         PETROTH's Li-Ion battery depleted offshore. Activate the shore pier winch to reel the craft back into the rectangular docking bay.
       </p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
         <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;">
-          <div style="font-size:10px;color:var(--text-muted);">RUN SCORE</div>
+          <div style="font-size:10px;color:var(--text-muted);">Score</div>
           <div id="goScore" style="font-size:18px;font-weight:800;color:var(--amber-soft);">0</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;">
-          <div style="font-size:10px;color:var(--text-muted);">CASH SAVED</div>
+          <div style="font-size:10px;color:var(--text-muted);">Cash saved</div>
           <div id="goCash" style="font-size:18px;font-weight:800;color:var(--emerald-soft);">$0</div>
         </div>
       </div>
       <p id="goRank" role="status" style="font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:12px;" hidden></p>
       <div id="secondLifeBox" style="display:none;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);text-align:left;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:var(--emerald-soft);margin-bottom:8px;text-align:center;">SECOND LIFE — DROP EMERGENCY BATTERY PACK</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:var(--emerald-soft);margin-bottom:8px;text-align:center;">Go on with an emergency battery</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button id="btnBuyBat10" class="buy-btn" style="width:100%;padding:10px 8px;line-height:1.25;">
             +50% Battery<br><span style="font-size:11px;opacity:0.9;">$10</span>
@@ -850,7 +903,7 @@
           </button>
         </div>
       </div>
-      <button id="btnTowBack" class="primary-cta">Start Over (Tow Back + New Map)</button>
+      <button id="btnTowBack" class="primary-cta">Start over on a new map</button>
     </div>
   </div>
 
@@ -858,24 +911,24 @@
   <div id="scoreModal" class="modal-backdrop">
     <div class="modal-card" style="max-width:460px;">
       <div class="modal-header">
-        <div class="modal-title">RECOVERY RECORDS</div>
-        <button id="closeScore" class="close-btn">CLOSE</button>
+        <div class="modal-title">Your records</div>
+        <button id="closeScore" class="close-btn">Close</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;text-align:center;">
         <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;">
-          <div style="font-size:10px;color:var(--text-muted);">BEST SCORE</div>
+          <div style="font-size:10px;color:var(--text-muted);">Best score</div>
           <div id="recBestScore" style="font-size:17px;font-weight:800;color:var(--amber-soft);">0</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;">
-          <div style="font-size:10px;color:var(--text-muted);">BEST STREAK</div>
+          <div style="font-size:10px;color:var(--text-muted);">Best streak</div>
           <div id="recBestStreak" style="font-size:17px;font-weight:800;color:var(--emerald-soft);">x1</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;">
-          <div style="font-size:10px;color:var(--text-muted);">TOTAL RECOVERED</div>
+          <div style="font-size:10px;color:var(--text-muted);">Oil collected</div>
           <div id="recRecovered" style="font-size:17px;font-weight:800;color:var(--emerald-soft);">0L</div>
         </div>
       </div>
-      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">RECENT RUNS</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">Last games</div>
       <div id="recentRunsList" style="margin-bottom:14px;"></div>
       <div style="display:flex;justify-content:flex-end;">
         <button id="btnResetSave" class="danger-btn">Reset Save Data</button>
@@ -883,7 +936,8 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=7"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/petro.js?v=8"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
   (() => {
@@ -1026,9 +1080,8 @@
     // =========================================================================
     // FULL WEB AUDIO API SOUND ENGINE
     // =========================================================================
-    let audioCtx = null, masterGain = null, surfGain = null, motorOsc = null, motorGain = null, propFilter = null;
+    let audioCtx = null, masterGain = null, surfGain = null, motorOsc = null, motorGain = null;
     let audioUnlocked = false, audioMuted = false;
-    try { audioMuted = localStorage.getItem('lab-sound') === 'off'; } catch (e) {}
     let ambWaveGain = null, ambHissGain = null, ambWindGain = null, ambWindFilter = null, nextGullAt = 6;
     let lastSkimSfx = 0, lastWinchSfx = 0;
 
@@ -1077,14 +1130,18 @@
         surfGain.connect(masterGain);
         surfSrc.start();
 
-        // PETROTH is electric: no engine, only the propeller blades beating the water. motorOsc is the beat of the blades
-        const propSrc = audioCtx.createBufferSource(); propSrc.buffer = noiseBuf; propSrc.loop = true; propSrc.playbackRate.value = 1.7;
-        propFilter = audioCtx.createBiquadFilter(); propFilter.type = 'bandpass'; propFilter.frequency.value = 300; propFilter.Q.value = 0.7;
-        const beat = audioCtx.createGain(); beat.gain.value = 0.6;
-        motorOsc = audioCtx.createOscillator(); motorOsc.type = 'sine'; motorOsc.frequency.value = 12;
-        const beatDepth = audioCtx.createGain(); beatDepth.gain.value = 0.38; motorOsc.connect(beatDepth); beatDepth.connect(beat.gain); motorOsc.start();
-        motorGain = audioCtx.createGain(); motorGain.gain.value = 0;
-        propSrc.connect(propFilter); propFilter.connect(beat); beat.connect(motorGain); motorGain.connect(masterGain); propSrc.start();
+        motorOsc = audioCtx.createOscillator();
+        motorOsc.type = 'sawtooth';
+        motorOsc.frequency.value = 50;
+        const motorFilter = audioCtx.createBiquadFilter();
+        motorFilter.type = 'lowpass';
+        motorFilter.frequency.value = 170;
+        motorGain = audioCtx.createGain();
+        motorGain.gain.value = 0;
+        motorOsc.connect(motorFilter);
+        motorFilter.connect(motorGain);
+        motorGain.connect(masterGain);
+        motorOsc.start();
 
         // ---- ambience: rolling waves, shore hiss, wind ----
         const wn = audioCtx.createBuffer(1, audioCtx.sampleRate * 6, audioCtx.sampleRate);
@@ -1182,9 +1239,8 @@
         if (!active) { motorGain.gain.setTargetAtTime(0, now, 0.08); return; }
         const propDmg = craft.damagedParts.includes('leftProp') || craft.damagedParts.includes('rightProp');
         const sputter = propDmg && Math.sin(state.time * 26) > 0.3 ? 0.35 : 1.0;
-        const run = Math.min(1, spd / 260), freq = 8 + run * 16 + (craft.isBoosting ? 7 : 0);
-        const vol = (Math.pow(run, 1.3) * 0.9 + (craft.isBoosting ? 0.9 * 0.35 : 0)) * sputter;
-        propFilter.frequency.setTargetAtTime(230 + run * 320 + (craft.isBoosting ? 120 : 0), now, 0.1);
+        const freq = 46 + (spd / 260) * 72 + (craft.isBoosting ? 28 : 0);
+        const vol = (0.012 + (spd / 260) * 0.042 + (craft.isBoosting ? 0.018 : 0)) * sputter;
         motorOsc.frequency.setTargetAtTime(freq, now, 0.06);
         motorGain.gain.setTargetAtTime(vol, now, 0.06);
         if (surfGain) surfGain.gain.setTargetAtTime(0.04 + Math.sin(state.time * 0.6) * 0.014, now, 0.2);
@@ -4014,7 +4070,7 @@
       syncMLVisuals();
       rebuildRandomizedEnvironment3D();
       spawnOilWave();
-      showToast(`NEW RANDOM MAP GENERATED (#${mapParams.seed})`, 2.6, 'emerald');
+      showToast(`New coast, map ${mapParams.seed}`, 2.6, 'emerald');
     }
 
     function nearCraft(x, y) { return dist(x, y, craft.x, craft.y) < 170; }
@@ -4081,7 +4137,7 @@
         spawnMidSeaStation(STATION_DEFAULT_X, STATION_DEFAULT_Z, { silent: true });
       }
       rebuildLearnedCostmap();
-      document.getElementById('waveBadge').textContent = `WAVE ${state.wave}`;
+      document.getElementById('waveBadge').textContent = `Wave ${state.wave}`;
     }
 
     function spawnBrokenTanker() {
@@ -5065,7 +5121,6 @@
       document.getElementById('btnCam').onclick = () => { ensureAudio(); toggleCamMode(); };
       document.getElementById('btnNewMap').onclick = () => { ensureAudio(); generateNewRandomMap(); };
       document.getElementById('btnMute').onclick = () => { ensureAudio(); toggleMute(); };
-      if (audioMuted) document.getElementById('btnMuteTxt').textContent = 'SFX: OFF';
       document.getElementById('btnScores').onclick = () => { ensureAudio(); openScores(); };
       document.getElementById('btnZoomIn').onclick = () => setZoom(state.zoom + 0.12);
       document.getElementById('btnZoomOut').onclick = () => setZoom(state.zoom - 0.12);
@@ -5096,11 +5151,11 @@
       const txt = document.getElementById('btnCamTxt');
       if (state.camMode === 'follow') {
         btn.classList.remove('active-amber'); btn.classList.add('active-emerald');
-        txt.textContent = 'Cam: Follow (C)';
+        txt.textContent = 'Follow';
         state.zoom = 1.0;
       } else {
         btn.classList.remove('active-emerald'); btn.classList.add('active-amber');
-        txt.textContent = 'Cam: Overview (C)';
+        txt.textContent = 'Overview';
         state.zoom = 1.0;
       }
       updateCameraFrustum();
@@ -5115,9 +5170,9 @@
       if (state.autopilot) {
         rollAutopilotThresholds();
         craft.path = [];
-        showToast('SMART AUTOPILOT ENGAGED', 2.2, 'emerald');
+        showToast('Autopilot on', 2.2, 'emerald');
       } else {
-        showToast('MANUAL CONTROL ENGAGED', 1.8, 'amber');
+        showToast('You are steering', 1.8, 'amber');
       }
     }
 
@@ -5130,7 +5185,7 @@
     function toggleMute() {
       audioMuted = !audioMuted;
       if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(audioMuted ? 0 : 0.85, audioCtx.currentTime, 0.05);
-      document.getElementById('btnMuteTxt').textContent = audioMuted ? 'SFX: OFF' : 'SFX: ON';
+      document.getElementById('btnMuteTxt').textContent = audioMuted ? 'Sound off' : 'Sound on';
     }
 
     function toggleShop() {
@@ -5146,43 +5201,43 @@
 
       const items = [
         {
-          title: `Extra Storage (Towed Tanker) — Lv ${save.upgrades.storageLv}/6`,
-          desc: `Current: ${getMaxOilCap()}L. Internal bay stays 50L; Lv 2–6 attach a larger articulated 3D towed rear tanker (up to 150L).`,
+          title: 'Extra storage', lv: save.upgrades.storageLv, of: 6,
+          desc: `I carry ${getMaxOilCap()} litres now. The next levels tow a tank behind me, up to 150.`,
           maxed: save.upgrades.storageLv >= 6,
           cost: EXTRA_STORAGE_COSTS[save.upgrades.storageLv] || 0,
           buy: () => { save.upgrades.storageLv++; }
         },
         {
-          title: `Better Skimming — Lv ${save.upgrades.skimLv}/5`,
-          desc: `Lv 1–3 upgrade front white roller. Lv 4 ($90) & Lv 5 ($180) add destructible 3D Outrigger Skimmer Booms.`,
+          title: 'Better skimming', lv: save.upgrades.skimLv, of: 5,
+          desc: 'My roller collects faster. Levels 4 and 5 add a boom on each side.',
           maxed: save.upgrades.skimLv >= 5,
           cost: SKIM_COSTS[save.upgrades.skimLv] || 0,
           buy: () => { save.upgrades.skimLv++; craft.outboardStarboardAlive = true; craft.outboardPortAlive = true; }
         },
         {
-          title: `Buy Swarm Drone (${swarms.filter(q => !q.super).length}/5 Active)`,
-          desc: `Prioritizes nearest oil around PETROTH (10–55m area), offloads at the main dock for cash & follows in formation. ${swarms.filter(q => !q.super).length < 5 ? `Next radius: ${getSwarmRadiusMeters(swarms.filter(q => !q.super).length + 1)}m.` : 'Max 55m sweep active.'}`,
+          title: 'Swarm drone', lv: swarms.filter(q => !q.super).length, of: 5,
+          desc: swarms.filter(q => !q.super).length < 5 ? `A small helper that collects oil near me. The next one searches ${getSwarmRadiusMeters(swarms.filter(q => !q.super).length + 1)} metres around.` : 'All five search 55 metres around me.',
           maxed: swarms.filter(q => !q.super).length >= 5,
           cost: SWARM_DRONE_COSTS[swarms.filter(q => !q.super).length] || 320,
           buy: () => { spawnSwarmDrone(); }
         },
         {
-          title: `Swarm Storage — Lv ${save.upgrades.swarmStorageLv}/4`,
-          desc: `Current: ${getSwarmMaxCap()}L per drone (Max 50L).`,
+          title: 'Drone storage', lv: save.upgrades.swarmStorageLv, of: 4,
+          desc: `Each drone carries ${getSwarmMaxCap()} litres now, up to 50.`,
           maxed: save.upgrades.swarmStorageLv >= 4,
           cost: SWARM_STORAGE_COSTS[save.upgrades.swarmStorageLv] || 0,
           buy: () => { save.upgrades.swarmStorageLv++; }
         },
         {
-          title: `Solar Charge & Battery — Lv ${save.upgrades.chargeLv}/5`,
-          desc: `Faster solar recharging at the rectangular dock and lower ocean battery drain.`,
+          title: 'Solar charge and battery', lv: save.upgrades.chargeLv, of: 5,
+          desc: 'I charge faster at the dock and use less power at sea.',
           maxed: save.upgrades.chargeLv >= 5,
           cost: CHARGE_COSTS[save.upgrades.chargeLv] || 0,
           buy: () => { save.upgrades.chargeLv++; }
         },
         {
-          title: save.upgrades.stationOwned ? 'Mid-Sea Ferry Pontoon: ACTIVE' : 'Mid-Sea Ferry Pontoon Station',
-          desc: `Spawns immediately in the mid-seashore zone as a small ferry-type pontoon (rectangular offloading box on radar): PETROTH can offload/reserve oil (60% pay), recharge battery & repair hull there. Swarm drones always return to shore. Press B in mid/deep sea to relocate.`,
+          title: 'Mid-sea station', lv: save.upgrades.stationOwned ? 1 : 0, of: 1,
+          desc: 'A platform far out where I can unload, charge and get repaired. It pays 60% of the dock price. Press B at sea to move it.',
           maxed: !!save.upgrades.stationOwned,
           cost: STATION_COST,
           buy: () => {
@@ -5199,10 +5254,10 @@
         row.className = 'upgrade-item';
         const info = document.createElement('div');
         info.className = 'upgrade-info';
-        info.innerHTML = `<h4>${it.title}</h4><p>${it.desc}</p>`;
+        info.innerHTML = `<h4>${it.title}<span class="pips" role="img" aria-label="${it.lv} of ${it.of}">${'<i class="on"></i>'.repeat(it.lv)}${'<i></i>'.repeat(Math.max(0, it.of - it.lv))}</span></h4><p>${it.desc}</p>`;
         const btn = document.createElement('button');
         btn.className = 'buy-btn';
-        if (it.maxed) { btn.textContent = 'MAXED'; btn.disabled = true; }
+        if (it.maxed) { btn.textContent = 'Full'; btn.disabled = true; }
         else {
           btn.textContent = `$${it.cost}`;
           btn.disabled = save.cash < it.cost;
@@ -5601,7 +5656,7 @@
         const bonus = 400 * state.streak;
         addScore(bonus);
         playSfx('wave');
-        showToast(`WAVE CLEARED! STREAK x${state.streak} (+${bonus} PTS)`, 3.2, 'emerald');
+        showToast(`Wave cleared! Streak x${state.streak}, +${bonus} points`, 3.2, 'emerald');
         triggerSpectatorBubble('wave');
         spawnOilWave();
       }
@@ -5830,6 +5885,8 @@
         }
       }
 
+      petTalk(dt, proj);
+
       for (let i = popups.length - 1; i >= 0; i--) {
         const pop = popups[i];
         pop.life += dt; pop.wy += dt * 26;
@@ -5972,7 +6029,7 @@
       const arrow = document.getElementById('currentArrow'), val = document.getElementById('currentVal');
       if (!arrow || !val) return;
       arrow.style.transform = `rotate(${Math.atan2(c.z, c.x)}rad)`;
-      val.textContent = `CURRENT ${(Math.hypot(c.x, c.z) * 0.3).toFixed(1)} kn`;
+      val.textContent = `Current ${(Math.hypot(c.x, c.z) * 0.3).toFixed(1)} kn`;
       const sb = document.getElementById('stationBtn');
       if (sb) {
         if (!save.upgrades.stationOwned) sb.style.display = 'none';
@@ -5996,7 +6053,7 @@
       const batBar = document.getElementById('batBar');
       batBar.style.width = `${batPct}%`;
       batBar.style.background = batPct < 25 ? 'var(--coral)' : (batPct < 55 ? 'var(--amber)' : 'var(--emerald)');
-      document.getElementById('drainTag').textContent = craft.isCharging ? 'CHARGING' : (oilPct > 92 ? '2.4x LOAD' : '');
+      document.getElementById('drainTag').textContent = craft.isCharging ? 'charging' : (oilPct > 92 ? 'heavy load' : '');
 
       const cleanPct = Math.round(clamp((1 - state.remainingWaveOil / Math.max(1, state.totalWaveOil)) * 100, 0, 100));
       document.getElementById('cleanVal').textContent = `${cleanPct}%`;
@@ -6021,7 +6078,7 @@
         ? `${activeSwHud} / 5 (${getSwarmRadiusMeters(activeSwHud)}m)`
         : '0 / 5';
 
-      const zoneTxt = craft.x < 1450 ? 'SHALLOW SURF & SANDBAR ZONE' : (craft.x < 3000 ? 'MID-SEA DRIFT ZONE' : 'DEEP TANKER CHANNEL');
+      const zoneTxt = craft.x < 1450 ? 'Shallow water' : (craft.x < 3000 ? 'Middle of the sea' : 'Deep water, tankers here');
       document.getElementById('zoneTag').textContent = zoneTxt;
 
       document.getElementById('payoutVal').textContent = `${Math.floor(save.payoutProgress)} / 50L`;
@@ -6032,12 +6089,12 @@
       btnAuto.classList.remove('active-emerald', 'locked-coral');
       if (craft.integrity < 60) {
         btnAuto.classList.add('locked-coral');
-        btnAutoTxt.textContent = 'Autopilot: OFFLINE';
+        btnAutoTxt.textContent = 'Autopilot broken';
       } else if (state.autopilot) {
         btnAuto.classList.add('active-emerald');
-        btnAutoTxt.textContent = 'Autopilot: ON (P)';
+        btnAutoTxt.textContent = 'Autopilot on';
       } else {
-        btnAutoTxt.textContent = 'Autopilot: OFF (P)';
+        btnAutoTxt.textContent = 'Autopilot off';
       }
     }
 
@@ -6052,7 +6109,7 @@
       lastTime = now;
       if (!onScreen) return;
       try {
-        state.paused = document.getElementById('shopModal').classList.contains('open') || document.getElementById('scoreModal').classList.contains('open') || menuOpen();
+        state.paused = document.getElementById('shopModal').classList.contains('open') || document.getElementById('scoreModal').classList.contains('open') || menuOpen() || MEET.on;
         if (state.paused) { tickClock(dt); updateContinuousAudio(); }
         else updateSimulation(dt);
         if (menuOpen() && menuAbout.classList.contains('open')) return;   // the About pages cover the whole sea, so nothing behind them needs drawing
@@ -6505,16 +6562,57 @@
     }
 
 
+    // ---- PETROTH talks: it introduces itself before the first game, and says a few words during the game. No sound is made here. ----
+    const MEET = (() => {
+      const $m = (id) => document.getElementById(id), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, K = (...l) => l.map(c => `<kbd>${c}</kbd>`).join('');
+      const ALL = [
+        { mood: 'hi', t: "Hi, I'm PETROTH! I'm an autonomous oil skimmer." },
+        { mood: 'calm', t: "I look for leaked oil that harms the environment, and I clean it up before it spreads. The oil is a little scared of me." },
+        touch ? { mood: 'calm', t: 'You can drive me. Hold a finger on the water and I go there. Roll me over the oil, then take me back to the dock to empty my tank.' }
+          : { mood: 'calm', t: 'You can drive me with these keys. Roll me over the oil, then take me back to the dock to empty my tank.', k: K('W', 'A', 'S', 'D') + '<span>or the arrow keys</span>' },
+        { mood: 'scan', t: touch ? 'I can also work on my own. Tap Autopilot and I find the oil by myself. Tap it again to take over.' : 'I can also work on my own. Press P and I find the oil by myself. Press P again to take over.', k: touch ? '<kbd class="wide">Autopilot</kbd>' : K('P') + '<span>Autopilot</span>' },
+        { mood: 'happy', t: 'Do you want to know more about me and my AI? It is all under About in the menu.', about: 1 },
+        { mood: 'hi', t: 'One last thing: what is your name? You do not need an account.', name: 1 }];
+      let LINES = ALL;
+      let i = 0, n = 0, t0 = 0, tick = 0, about = null; const line = () => LINES[i], full = () => n >= line().t.length;
+      const show = (k) => { i = k; n = calm ? 999 : 0; t0 = performance.now(); $m('petL').textContent = line().t; $m('petK').innerHTML = line().k || ''; $m('petK').classList.remove('on'); $m('petP').innerHTML = LINES.map((_, q) => `<i${q <= i ? ' class="on"' : ''}></i>`).join(''); const end = i === LINES.length - 1, ask = !!line().name; $m('petN').textContent = end ? 'Start playing' : 'Next'; $m('petA').hidden = !line().about; $m('petS').hidden = end && !ask; $m('petS').textContent = ask ? 'Play without a name' : 'Skip'; $m('meet').classList.toggle('ask', ask); if (ask) { $m('mNameI').value = BOARD.name; $m('mNameE').textContent = 'At least 3 letters. It is shown with your best score.'; $m('mNameE').classList.remove('bad'); if (!touch) $m('mNameI').focus({ preventScroll: true }); } type(); };
+      const type = () => { $m('petT').textContent = line().t.slice(0, n); if (full()) $m('petK').classList.add('on'); };
+      const draw = () => { const g = $m('petC').getContext('2d'); g.clearRect(0, 0, 50, 44); PETRO.face(g, 0, 0, calm ? 1 : performance.now() / 1000, line().mood, !full()); };
+      const M = {
+        on: false, met: () => { try { return !!localStorage.getItem('petroth-met'); } catch (e) { return M.seen; } }, seen: false,
+        open() { LINES = ALL.filter(l => !l.name || BOARD.on); M.on = true; releaseInput(); document.body.classList.add('meet'); $m('meet').hidden = false; show(0); draw(); $m('petN').focus({ preventScroll: true }); clearInterval(tick); tick = setInterval(() => { if (!full()) { n = Math.floor((performance.now() - t0) / 22); type(); } draw(); }, 45); },
+        close(auto) { M.on = false; M.seen = true; try { localStorage.setItem('petroth-met', '1'); } catch (e) {} clearInterval(tick); document.body.classList.remove('meet'); $m('meet').hidden = true; lastTime = performance.now(); if (document.activeElement) document.activeElement.blur(); if (auto && !state.autopilot) toggleAutopilot(); else if (!state.autopilot) petSay("Let's go! The oil is waiting.", 3.5); },
+        next() { if (!full()) { n = 999; type(); } else if (i < LINES.length - 1) show(i + 1); else if (!line().name || nameOk()) M.close(); },
+        key(e) { const c = e.code; e.stopImmediatePropagation(); if (e.target.id === 'mNameI') { if (c === 'Escape') M.close(); return; } if (e.repeat) { if (c === 'Space') e.preventDefault(); return; } if (c === 'Escape') M.close(); else if (c === 'KeyP' && i >= 3) M.close(true); else if (c === 'ArrowLeft' && i) show(i - 1); else if (c === 'ArrowRight') M.next(); else if ((c === 'Enter' || c === 'Space') && e.target.tagName !== 'BUTTON') { e.preventDefault(); M.next(); } },
+        init(f) { about = f; $m('petN').onclick = () => { if (line().name) n = 999; M.next(); }; $m('petS').onclick = () => M.close(); $m('petA').onclick = () => { M.close(); about(); }; $m('petC').onclick = $m('petT').onclick = M.next; menuPet(); }
+      };
+      // the face in the main menu, with a few words of its own
+      const menuPet = () => { const S = ["Hi, I'm PETROTH!", 'Some oil got loose again.', 'The oil is scared of me.', 'I can work on my own. Press P.'], C = ['mPet', 'mPetS'].map(q => $m(q)); if (touch) S[3] = 'I can work on my own, too.'; let k = -1, t0 = -9;
+        setInterval(() => { if (!menuOpen() || menuAbout.classList.contains('open') || document.hidden) return; const t = performance.now() / 1000; if (t - t0 > 4.5) { t0 = t; k = (k + 1) % S.length; $m('mSay').textContent = S[k]; } for (const c of C) if (c.offsetParent) { const g = c.getContext('2d'); g.clearRect(0, 0, 50, 44); PETRO.face(g, 0, 0, calm ? 1 : t, ['hi', 'calm', 'happy', 'scan'][k], !calm && t - t0 < 1.4); } }, 90); };
+      return M;
+    })();
+    let petEl = null, petLeft = 0, petWait = 0; const petWas = {};
+    function petSay(line, sec = 3.2) { if (!petEl) { petEl = document.createElement('div'); petEl.className = 'speech-bubble pet'; document.getElementById('overlayLayer').appendChild(petEl); } petEl.textContent = line; petLeft = sec; petWait = sec + 2.5; }
+    function petTalk(dt, proj) {
+      const now = { auto: state.autopilot, wave: state.wave, full: craft.oil > getMaxOilCap() * .95, low: craft.battery < 25, oil: craft.oil > 1, hurt: craft.damagedParts.length, dock: !!craft.isCharging }, was = Object.assign({}, petWas); Object.assign(petWas, now); petWait -= dt;
+      if (was.wave !== undefined && !state.paused && !state.gameOver && !craft.isSinking) {
+        if (now.wave > was.wave) petSay('The sea is clean again. Thank you!', 4); else if (now.hurt > was.hurt) petSay(['Ouch!', 'Hey, that hurt!', 'My poor paint!'][Math.floor(Math.random() * 3)], 2.4); else if (now.auto !== was.auto) petSay(now.auto ? 'I will find the oil myself.' : 'You have the wheel.', 2.6);
+        else if (petWait <= 0) { if (now.full && !was.full) petSay('My tank is full. Back to the dock!', 3.6); else if (now.low && !was.low) petSay('I am getting tired. I need the dock.', 3.6); else if (now.oil && !was.oil) petSay('Got you, oil!', 2.4); }
+      }
+      if (!petEl) return; petLeft -= dt; const show = petLeft > 0 && !state.gameOver; petEl.style.opacity = show ? '1' : '0'; if (!show) return;
+      proj.set(craft.x, 46, craft.y).project(camera); petEl.style.left = `${clamp((proj.x * .5 + .5) * innerWidth, 120, innerWidth - 120)}px`; petEl.style.top = `${(-proj.y * .5 + .5) * innerHeight - 14}px`;
+    }
+
     // ---- main menu: Start, New game, About, Exit ----
     const mainMenu = document.getElementById('mainMenu'), menuAbout = document.getElementById('menuAbout');
     let menuPlayed = false, menuSure = 0;
     // the leaderboard lives in Osama's database, see js/data.js. Without it the game is the same, only without names
-    const nameBox = document.createElement('input'); nameBox.id = 'mNameI'; nameBox.type = 'text'; nameBox.maxLength = 16; nameBox.placeholder = 'For the leaderboard, optional'; nameBox.enterKeyHint = 'go'; nameBox.spellcheck = false; document.getElementById('mNameE').before(nameBox);
+    const nameBox = document.createElement('input'); nameBox.id = 'mNameI'; nameBox.type = 'text'; nameBox.maxLength = 16; nameBox.placeholder = 'Type your name'; nameBox.enterKeyHint = 'go'; nameBox.spellcheck = false; document.getElementById('mNameE').before(nameBox);
     const BOARD = typeof DATA !== 'undefined' && DATA.on ? Object.assign(DATA.board, { on: true }) : { on: false };
     function sendScore(last) { return BOARD.on && state.score > 0 ? BOARD.score(state.score, state.wave, last).catch(e => { console.warn(e.message); }) : Promise.resolve(false); }
     function nameOk() {
       if (!BOARD.on) return true;
-      const i = document.getElementById('mNameI'), e = document.getElementById('mNameE'), v = i.value.trim(), bad = v ? BOARD.wrong(v) : '';
+      const i = document.getElementById('mNameI'), e = document.getElementById('mNameE'), v = i.value.trim(), bad = BOARD.wrong(v);
       e.textContent = bad || (v ? 'Shown to everyone with your best score.' : ''); e.classList.toggle('bad', !!bad); if (bad) { i.focus(); return false; }
       if (v !== BOARD.name) BOARD.name = v; return true;
     }
@@ -6537,7 +6635,7 @@
       document.getElementById('mNew').classList.remove('sure'); document.getElementById('mNew').dataset.ask = has ? '1' : '';
       document.getElementById('mNewS').textContent = 'Start from zero on a new map';
       document.getElementById('menuBest').textContent = save.bestScore > 0 ? 'Best score: ' + save.bestScore + ', best streak x' + save.bestStreak : '';
-      if (BOARD.on) { mainMenu.classList.add('online'); document.getElementById('mNameI').value = BOARD.name; document.getElementById('mNameE').textContent = ''; sendScore(); }
+      if (BOARD.on) { mainMenu.classList.add('online'); if (BOARD.name) document.getElementById('menuBest').textContent = 'You play as ' + BOARD.name + '. ' + document.getElementById('menuBest').textContent; sendScore(); }
       mainMenu.classList.add('open'); document.body.classList.add('menu'); document.getElementById('mStart').focus({ preventScroll: true });
     }
     function closeMenu() { mainMenu.classList.remove('open'); document.body.classList.remove('menu'); menuPlayed = true; lastTime = performance.now(); if (document.activeElement) document.activeElement.blur(); }
@@ -6549,22 +6647,24 @@
       Object.assign(state, { wave: 1, score: 0, streak: 1, gameOver: false, gameOverReason: '', autopilot: false, stationOilLevel: 0.25 }); state.tow.active = false;
       Object.assign(craft, { x: DOCK_RECT.cx, y: DOCK_RECT.cz, vx: 0, vy: 0, angle: 0, oil: 0, oilVal: 0, servicing: false, battery: 100, integrity: 100, damagedParts: [], outboardStarboardAlive: true, outboardPortAlive: true, isSinking: false, sinkDepth: 0, floodProgress: 0, hitCooldown: 0, repairTimer: 0, stuckTimer: 0, unstuckTimer: 0, yawRate: 0, surge: 0, path: [], pathTimer: 0 });
       craft.trailer.x = DOCK_RECT.cx - 52; craft.trailer.y = DOCK_RECT.cz; craft.trailer.angle = 0;
-      generateNewRandomMap(); writeSave(); closeMenu();
+      generateNewRandomMap(); writeSave(); closeMenu(); if (!MEET.met()) MEET.open();
     }
     function initMenu() {
       const $m = (id) => document.getElementById(id), about = $m('menuAbout');
       $m('btnMenu').onclick = () => { ensureAudio(); openMenu(); };
-      $m('mStart').onclick = () => { ensureAudio(); if (nameOk()) closeMenu(); };
-      $m('mName').onsubmit = (e) => { e.preventDefault(); $m('mStart').onclick(); }; $m('mNameI').oninput = () => { if ($m('mNameE').classList.contains('bad')) { $m('mNameE').textContent = ''; $m('mNameE').classList.remove('bad'); } };
+      $m('mStart').onclick = () => { ensureAudio(); closeMenu(); if (!MEET.met()) MEET.open(); }; $m('mMeet').onclick = () => { ensureAudio(); closeMenu(); MEET.open(); };
+      $m('mName').onsubmit = (e) => { e.preventDefault(); $m('petN').onclick(); }; $m('mNameI').oninput = () => { if ($m('mNameE').classList.contains('bad')) { $m('mNameE').textContent = ''; $m('mNameE').classList.remove('bad'); } };
       window.addEventListener('pagehide', () => { sendScore(true); });
-      $m('mNew').onclick = () => { ensureAudio(); if (!nameOk()) return; if ($m('mNew').dataset.ask && !menuSure) { menuSure = 1; $m('mNew').classList.add('sure'); $m('mNewS').textContent = 'Press again. Cash and upgrades go back to zero, best score stays'; return; } newGame(); };
+      $m('mNew').onclick = () => { ensureAudio(); if ($m('mNew').dataset.ask && !menuSure) { menuSure = 1; $m('mNew').classList.add('sure'); $m('mNewS').textContent = 'Press again. Cash and upgrades go back to zero, best score stays'; return; } newGame(); };
       const page = (t) => { about.querySelectorAll('[data-t]').forEach(q => q.classList.toggle('on', q.dataset.t === t)); about.querySelectorAll('[data-s]').forEach(q => q.classList.toggle('on', q.dataset.s === t)); };
-      let from = $m('mAbout'); $m('mTop').onclick = () => { if (!nameOk()) return; from = $m('mTop'); page('top'); about.classList.add('open', 'board'); about.scrollTop = 0; $m('mBack').focus({ preventScroll: true }); showBoard(); };
+      let from = $m('mAbout'); $m('mTop').onclick = () => { from = $m('mTop'); page('top'); about.classList.add('open', 'board'); about.scrollTop = 0; $m('mBack').focus({ preventScroll: true }); showBoard(); };
       $m('mAbout').onclick = () => { from = $m('mAbout'); page('play'); about.classList.remove('board'); about.classList.add('open'); about.scrollTop = 0; about.querySelector('.tab').focus({ preventScroll: true }); };
       $m('mBack').onclick = () => { about.classList.remove('open'); from.focus({ preventScroll: true }); };
       $m('mExit').onclick = () => { writeSave(); if (window.parent !== window) window.parent.postMessage({ petroth: 'exit' }, '*'); else $m('mExitS').textContent = 'Saved. You can close this tab now'; };
       about.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { about.querySelectorAll('[data-t]').forEach(q => q.classList.toggle('on', q === b)); about.querySelectorAll('[data-s]').forEach(q => q.classList.toggle('on', q.dataset.s === b.dataset.t)); about.scrollTop = 0; });
+      MEET.init(() => { openMenu(); $m('mAbout').onclick(); });
       window.addEventListener('keydown', (e) => {
+        if (MEET.on) { MEET.key(e); return; }
         if (menuOpen()) {
           if (e.code === 'Escape' && !e.repeat) { if (about.classList.contains('open')) $m('mBack').onclick(); else if (menuPlayed) closeMenu(); }
           else if (/^Arrow(Up|Down)$/.test(e.code) && !about.classList.contains('open')) { const L = [...document.querySelectorAll('.menu-btn')].filter(b => b.offsetParent), i = L.indexOf(document.activeElement); L[(i + (e.code === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); e.preventDefault(); }
