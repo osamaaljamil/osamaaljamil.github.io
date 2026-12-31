@@ -587,6 +587,11 @@
     .menu-btn small { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
     .menu-btn:hover, .menu-btn:focus-visible { border-color: var(--go); outline: none; background: rgba(52,57,61,.94); }
     .menu-btn.main { background: var(--gr) border-box; border-color: transparent; color: #17191b; } .menu-btn.main small { color: rgba(23,25,27,.8); } .menu-btn.main:hover, .menu-btn.main:focus-visible { background: var(--gr) border-box; border-color: #fff; }
+    #mName { display: none; margin-bottom: 12px; } .online #mName { display: block; } #mName label { display: block; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    #mName input { width: 100%; min-height: 48px; padding: 8px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,.3); background: rgba(13,15,19,.82); color: #fff; font: inherit; font-size: 17px; font-weight: 600; } #mName input:focus { outline: 2px solid var(--go); outline-offset: 1px; } #mName input::placeholder { color: rgba(255,255,255,.55); font-weight: 500; }
+    #mNameE { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; min-height: 18px; } #mNameE.bad { color: var(--coral-soft); font-weight: 700; }
+    #mTop { display: none; } .online #mTop { display: block; } #menuAbout.board .tab:not(.back) { display: none; }
+    #menuAbout ol.ranks { list-style: none; padding: 0; } #menuAbout .ranks li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: baseline; margin: 0; padding: 11px 12px; border-top: 1px solid var(--border-subtle); font-size: 17px; font-variant-numeric: tabular-nums; } #menuAbout .ranks li.me { background: rgba(69,176,220,.16); border-radius: 10px; } #menuAbout .ranks b { color: #fff; overflow-wrap: anywhere; } #menuAbout .ranks small { font-size: 13px; color: var(--text-muted); font-weight: 500; }
     .menu-btn.sure { border-color: var(--coral); } .menu-btn.sure small { color: var(--coral-soft); }
     #menuBest { margin-top: 14px; font-size: 14px; color: #cbd5e1; min-height: 20px; }
     #menuAbout { position: absolute; inset: 0; display: none; background: #060c10; overflow-y: auto; -webkit-overflow-scrolling: touch; } #menuAbout.open { display: block; }
@@ -773,8 +778,10 @@
   <div id="mainMenu" class="open" role="dialog" aria-label="Main menu">
     <div id="menuHome">
       <h1>PETROTH</h1><p class="sub">Shallow Shore Skimmer</p>
+      <form id="mName" autocomplete="off"><label for="mNameI">Say your name</label><p id="mNameE" role="status"></p></form>
       <button type="button" class="menu-btn main" id="mStart">Start game<small id="mStartS"></small></button>
       <button type="button" class="menu-btn" id="mNew">New game<small id="mNewS"></small></button>
+      <button type="button" class="menu-btn" id="mTop">Leaderboard<small>The ten best scores</small></button>
       <button type="button" class="menu-btn" id="mAbout">About<small>How to play, upgrades, buttons and the AI/ML</small></button>
       <button type="button" class="menu-btn" id="mExit">Exit<small id="mExitS">Leave the game</small></button>
       <p id="menuBest"></p>
@@ -786,6 +793,7 @@
         <ol><li>Drive the front roller into an oil patch and stay there while the tank fills.</li><li>Go back to the dock on the beach. It empties the tank, charges the battery and repairs damage.</li><li>Every 50 litres you deliver pays $10. Spend it in Upgrades.</li><li>Clean 80% of the oil to finish the wave. Each cleared wave raises your streak, and the streak multiplies your score.</li></ol>
         <h3>Three kinds of oil</h3><dl><div><dt>Sheen</dt><dd>Thin and quick to collect, but pays less.</dd></div><div><dt>Crude</dt><dd>The normal oil at the normal price.</dd></div><div><dt>Tar</dt><dd>Heavy and slow to collect, but pays double. Broken tankers in deep water leak it.</dd></div></dl>
         <h3>What can go wrong</h3><ul><li>The battery drains faster when you go fast, boost or carry a full tank. At zero you stop at sea. You can buy an emergency battery or get towed back and start over.</li><li>Rocks, debris and tankers damage the roller, propellers, battery and hull. A jammed roller floods if you push it into oil.</li><li>The ocean current moves the oil and the floating debris. The arrow under the radar shows its direction.</li></ul></section>
+      <section data-s="top"><h2>Leaderboard</h2><p id="topNote" role="status"></p><ol id="topList" class="ranks"></ol></section>
       <section data-s="keys"><h2>Every button</h2><dl><div><dt>Steer</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. With a mouse or a finger, hold and drag on the water, or press a spot on the radar.</dd></div><div><dt>Boost</dt><dd>Hold <kbd>Space</kbd> or <kbd>Shift</kbd>. Faster, but it uses more battery.</dd></div><div><dt>Autopilot</dt><dd><kbd>P</kbd> PETROTH drives itself: it finds oil, avoids obstacles and goes back to the dock when it needs to.</dd></div><div><dt>Upgrades</dt><dd><kbd>U</kbd> Opens the upgrade bay. The game waits while it is open.</dd></div><div><dt>AI/ML</dt><dd><kbd>V</kbd> Shows what the boat has learned: the risky spots and the path it plans.</dd></div><div><dt>Cam</dt><dd><kbd>C</kbd> Switches between following the boat and seeing the whole coast.</dd></div><div><dt>New Map</dt><dd>Makes a new coastline, new oil and new obstacles. The learned risky spots are cleared too.</dd></div><div><dt>SFX</dt><dd><kbd>M</kbd> Sound on or off.</dd></div><div><dt>Scores</dt><dd>Your best score, best streak, total oil recovered and recent runs. You can also erase the save there.</dd></div><div><dt>+ and &minus;</dt><dd>Zoom in and out. The mouse wheel does the same.</dd></div><div><dt>Station</dt><dd><kbd>B</kbd> Moves your mid-sea station to where the boat is, once you own one.</dd></div><div><dt>Graphics</dt><dd><kbd>G</kbd> Turns the extra light effects on or off.</dd></div><div><dt>Menu</dt><dd><kbd>Esc</kbd> Pauses the game and opens this menu.</dd></div></dl></section>
       <section data-s="up"><h2>What each upgrade does</h2><dl><div><dt>Extra Storage</dt><dd>Carry more oil on each trip, from 50 litres up to 150. From level 2 the boat tows a tank behind it. <b>6 levels, $20 to $140</b></dd></div><div><dt>Better Skimming</dt><dd>The front roller collects faster. Levels 4 and 5 add a side boom on each side, which can break in a crash and is repaired at the dock. <b>5 levels, $25 to $180</b></dd></div><div><dt>Swarm Drone</dt><dd>A small helper that collects oil near you and brings it to the dock for cash. More drones search a wider area, from 10 metres to 55. <b>Up to 5 drones, $20 to $320</b></dd></div><div><dt>Swarm Storage</dt><dd>Each drone carries more, from 20 litres up to 50. <b>4 levels, $25 to $95</b></dd></div><div><dt>Solar Charge and Battery</dt><dd>Charges faster at the dock and uses less battery at sea. <b>5 levels, $25 to $120</b></dd></div><div><dt>Mid-Sea Station</dt><dd>A floating platform far from the beach where PETROTH can unload, charge and repair. It pays 60% of the dock price, but saves the long trip. <b>$200, once</b></dd></div></dl></section>
       <section data-s="ml"><h2>How the AI and machine learning work</h2>
@@ -830,6 +838,7 @@
           <div id="goCash" style="font-size:18px;font-weight:800;color:var(--emerald-soft);">$0</div>
         </div>
       </div>
+      <p id="goRank" role="status" style="font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:12px;" hidden></p>
       <div id="secondLifeBox" style="display:none;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);text-align:left;">
         <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:var(--emerald-soft);margin-bottom:8px;text-align:center;">SECOND LIFE — DROP EMERGENCY BATTERY PACK</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -874,6 +883,7 @@
     </div>
   </div>
 
+  <script src="js/data.js?v=7"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
   (() => {
@@ -4283,6 +4293,8 @@
         slBox.style.display = 'none';
       }
       document.getElementById('gameOverModal').classList.add('open');
+      const rank = document.getElementById('goRank'); rank.hidden = true;
+      if (BOARD.on && BOARD.name) sendScore().then(() => BOARD.top()).then(l => { const i = l.findIndex(p => p.me); if (i >= 0) { rank.textContent = `${BOARD.name}, you are number ${i + 1} on the leaderboard.`; rank.hidden = false; } }).catch(() => {});
     }
 
     function buySecondLifeBattery(cost, batteryPct) {
@@ -6496,6 +6508,23 @@
     // ---- main menu: Start, New game, About, Exit ----
     const mainMenu = document.getElementById('mainMenu'), menuAbout = document.getElementById('menuAbout');
     let menuPlayed = false, menuSure = 0;
+    // the leaderboard lives in Osama's database, see js/data.js. Without it the game is the same, only without names
+    const nameBox = document.createElement('input'); nameBox.id = 'mNameI'; nameBox.type = 'text'; nameBox.maxLength = 16; nameBox.placeholder = 'For the leaderboard, optional'; nameBox.enterKeyHint = 'go'; nameBox.spellcheck = false; document.getElementById('mNameE').before(nameBox);
+    const BOARD = typeof DATA !== 'undefined' && DATA.on ? Object.assign(DATA.board, { on: true }) : { on: false };
+    function sendScore(last) { return BOARD.on && state.score > 0 ? BOARD.score(state.score, state.wave, last).catch(e => { console.warn(e.message); }) : Promise.resolve(false); }
+    function nameOk() {
+      if (!BOARD.on) return true;
+      const i = document.getElementById('mNameI'), e = document.getElementById('mNameE'), v = i.value.trim(), bad = v ? BOARD.wrong(v) : '';
+      e.textContent = bad || (v ? 'Shown to everyone with your best score.' : ''); e.classList.toggle('bad', !!bad); if (bad) { i.focus(); return false; }
+      if (v !== BOARD.name) BOARD.name = v; return true;
+    }
+    function showBoard() {
+      const list = document.getElementById('topList'), note = document.getElementById('topNote'); list.textContent = ''; note.textContent = 'Loading the scores.';
+      sendScore().then(() => BOARD.top()).then(l => {
+        note.textContent = l.length ? '' : 'No scores yet. Yours can be the first.';
+        l.forEach((p, i) => { const li = document.createElement('li'), n = document.createElement('span'), b = document.createElement('b'), w = document.createElement('small'), s = document.createElement('b'); n.textContent = i + 1; b.textContent = p.name; w.textContent = ' wave ' + p.wave; s.textContent = p.score.toLocaleString('en'); const q = document.createElement('span'); q.append(b, w); li.append(n, q, s); if (p.me) li.className = 'me'; list.append(li); });
+      }).catch(() => { note.textContent = 'The leaderboard can not be reached right now. Your score is kept on this device.'; });
+    }
     function menuOpen() { return mainMenu.classList.contains('open'); }
     function openMenu() {
       releaseInput(); menuSure = 0; document.getElementById('menuAbout').classList.remove('open');
@@ -6508,6 +6537,7 @@
       document.getElementById('mNew').classList.remove('sure'); document.getElementById('mNew').dataset.ask = has ? '1' : '';
       document.getElementById('mNewS').textContent = 'Start from zero on a new map';
       document.getElementById('menuBest').textContent = save.bestScore > 0 ? 'Best score: ' + save.bestScore + ', best streak x' + save.bestStreak : '';
+      if (BOARD.on) { mainMenu.classList.add('online'); document.getElementById('mNameI').value = BOARD.name; document.getElementById('mNameE').textContent = ''; sendScore(); }
       mainMenu.classList.add('open'); document.body.classList.add('menu'); document.getElementById('mStart').focus({ preventScroll: true });
     }
     function closeMenu() { mainMenu.classList.remove('open'); document.body.classList.remove('menu'); menuPlayed = true; lastTime = performance.now(); if (document.activeElement) document.activeElement.blur(); }
@@ -6524,16 +6554,20 @@
     function initMenu() {
       const $m = (id) => document.getElementById(id), about = $m('menuAbout');
       $m('btnMenu').onclick = () => { ensureAudio(); openMenu(); };
-      $m('mStart').onclick = () => { ensureAudio(); closeMenu(); };
-      $m('mNew').onclick = () => { ensureAudio(); if ($m('mNew').dataset.ask && !menuSure) { menuSure = 1; $m('mNew').classList.add('sure'); $m('mNewS').textContent = 'Press again. Cash and upgrades go back to zero, best score stays'; return; } newGame(); };
-      $m('mAbout').onclick = () => { about.classList.add('open'); about.scrollTop = 0; about.querySelector('.tab').focus({ preventScroll: true }); };
-      $m('mBack').onclick = () => { about.classList.remove('open'); $m('mAbout').focus({ preventScroll: true }); };
+      $m('mStart').onclick = () => { ensureAudio(); if (nameOk()) closeMenu(); };
+      $m('mName').onsubmit = (e) => { e.preventDefault(); $m('mStart').onclick(); }; $m('mNameI').oninput = () => { if ($m('mNameE').classList.contains('bad')) { $m('mNameE').textContent = ''; $m('mNameE').classList.remove('bad'); } };
+      window.addEventListener('pagehide', () => { sendScore(true); });
+      $m('mNew').onclick = () => { ensureAudio(); if (!nameOk()) return; if ($m('mNew').dataset.ask && !menuSure) { menuSure = 1; $m('mNew').classList.add('sure'); $m('mNewS').textContent = 'Press again. Cash and upgrades go back to zero, best score stays'; return; } newGame(); };
+      const page = (t) => { about.querySelectorAll('[data-t]').forEach(q => q.classList.toggle('on', q.dataset.t === t)); about.querySelectorAll('[data-s]').forEach(q => q.classList.toggle('on', q.dataset.s === t)); };
+      let from = $m('mAbout'); $m('mTop').onclick = () => { if (!nameOk()) return; from = $m('mTop'); page('top'); about.classList.add('open', 'board'); about.scrollTop = 0; $m('mBack').focus({ preventScroll: true }); showBoard(); };
+      $m('mAbout').onclick = () => { from = $m('mAbout'); page('play'); about.classList.remove('board'); about.classList.add('open'); about.scrollTop = 0; about.querySelector('.tab').focus({ preventScroll: true }); };
+      $m('mBack').onclick = () => { about.classList.remove('open'); from.focus({ preventScroll: true }); };
       $m('mExit').onclick = () => { writeSave(); if (window.parent !== window) window.parent.postMessage({ petroth: 'exit' }, '*'); else $m('mExitS').textContent = 'Saved. You can close this tab now'; };
       about.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { about.querySelectorAll('[data-t]').forEach(q => q.classList.toggle('on', q === b)); about.querySelectorAll('[data-s]').forEach(q => q.classList.toggle('on', q.dataset.s === b.dataset.t)); about.scrollTop = 0; });
       window.addEventListener('keydown', (e) => {
         if (menuOpen()) {
           if (e.code === 'Escape' && !e.repeat) { if (about.classList.contains('open')) $m('mBack').onclick(); else if (menuPlayed) closeMenu(); }
-          else if (/^Arrow(Up|Down)$/.test(e.code) && !about.classList.contains('open')) { const L = [...document.querySelectorAll('.menu-btn')], i = L.indexOf(document.activeElement); L[(i + (e.code === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); e.preventDefault(); }
+          else if (/^Arrow(Up|Down)$/.test(e.code) && !about.classList.contains('open')) { const L = [...document.querySelectorAll('.menu-btn')].filter(b => b.offsetParent), i = L.indexOf(document.activeElement); L[(i + (e.code === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); e.preventDefault(); }
           e.stopImmediatePropagation(); return;
         }
         if (e.code === 'Escape' && !e.repeat && !document.querySelector('.modal-backdrop.open')) { e.stopImmediatePropagation(); openMenu(); }

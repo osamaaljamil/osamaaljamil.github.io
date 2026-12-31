@@ -64,13 +64,13 @@ const SOUND = (() => {
   ['pointerup', 'click', 'keydown', 'touchend'].forEach(k => addEventListener(k, start, { passive: true, capture: true })); document.addEventListener('visibilitychange', () => { if (!E) return; document.hidden ? E.ac.suspend() : off || E.ac.resume().catch(() => {}); });
   addEventListener('click', e => { if (e.target.closest && e.target.closest('button,a,.hot') && !e.target.closest('#snd,#keym')) play('tick'); }, true); $('#snd').onclick = $('#keym').onclick = toggle; show();
   // where each machine stands, how loud it is and how far it carries
-  const AT = { cnc: [P.cnc[0], 1.2, P.cnc[2] + .3, .5, 1.5], print: [P.printer[0], 1.2, P.printer[2], .32, 1.05], pc: [P.tower[0], 1, P.tower[2], .16, .9], arcade: [P.arcade[0], 1.3, P.arcade[2], .3, .85] }, r = new T.Vector3();
+  const AT = { cnc: [P.cnc[0], 1.2, P.cnc[2] + .3, .5, 1.5], print: [P.printer[0], 1.2, P.printer[2], .32, 1.05], pc: [P.tower[0], 1, P.tower[2], .16, .9], arcade: [P.arcade[0], 1.3, P.arcade[2], .8, 1.5] }, r = new T.Vector3();
   const tick = dt => {
     if (view.busy !== busy) { busy = view.busy; if (busy && view.ready) play('move'); } if (!!view.phone !== phone) { phone = !!view.phone; play('move'); }
     const C = HEAR.cnc, at = view.on === 'cnc'; if (C.kind !== kind) { if (kind) play('tool'); kind = C.kind; } if (at !== door) { door = at; play('door'); } if (spin.hold !== held) { held = spin.hold; play('key'); }
     const f = Math.floor(me.bob / Math.PI / 2 + .25), sp = Math.hypot(me.vx, me.vz); if (f !== foot) { foot = f; if (!view.on && !view.busy && sp > .5) play('step', f % 2); }
     if (!can() || (st += dt) < .045) return; const d1 = st, t = now(), focus = { cnc: 'cnc', print: 'print', pc: 'pc', game: 'arcade' }[view.on]; st = 0; r.set(1, 0, 0).applyQuaternion(cam.quaternion);
-    for (const k in AT) { const [x, y, z, v, ref] = AT[k], dx = x - cam.position.x, dy = y - cam.position.y, dz = z - cam.position.z, d = Math.hypot(dx, dy, dz), g = v / (1 + Math.pow(d / ref, 2.1)); if (k === 'arcade' && d < 3.4) E.tune(t); E.to(E.B[k].g.gain, g * (focus ? focus === k ? 1.25 : .35 : 1), t, .15); if (E.B[k].p.pan) E.to(E.B[k].p.pan, clamp((dx * r.x + dz * r.z) / Math.max(.6, d), -1, 1) * .65, t, .12); }
+    for (const k in AT) { const [x, y, z, v, ref] = AT[k], dx = x - cam.position.x, dy = y - cam.position.y, dz = z - cam.position.z, d = Math.hypot(dx, dy, dz), g = v / (1 + Math.pow(d / ref, 2.1)); if (k === 'arcade' && d < 6.5) E.tune(t); E.to(E.B[k].g.gain, g * (focus ? focus === k ? 1.25 : .35 : 1), t, .15); if (E.B[k].p.pan) E.to(E.B[k].p.pan, clamp((dx * r.x + dz * r.z) / Math.max(.6, d), -1, 1) * .65, t, .12); }
     E.set(HEAR, t, d1);
   };
   ANIM.push(tick); addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && $('#game').hidden && !/INPUT/.test(e.target.tagName)) toggle(); });
