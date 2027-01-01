@@ -592,8 +592,10 @@
     #mNameE { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; min-height: 18px; } #mNameE.bad { color: var(--coral-soft); font-weight: 700; }
     #mTop { display: none; } .online #mTop { display: block; } #menuAbout.board .tab:not(.back) { display: none; }
     #menuAbout ol.ranks { list-style: none; padding: 0; } #menuAbout .ranks li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: baseline; margin: 0; padding: 11px 12px; border-top: 1px solid var(--border-subtle); font-size: 17px; font-variant-numeric: tabular-nums; } #menuAbout .ranks li.me { background: rgba(69,176,220,.16); border-radius: 10px; } #menuAbout .ranks b { color: #fff; overflow-wrap: anywhere; } #menuAbout .ranks small { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .menu-btn[hidden], #menuWho[hidden] { display: none; } .menu-btn small:empty { display: none; }
+    #menuWho { margin-top: 4px; font-size: 15px; color: #cbd5e1; } #mWho { min-height: 40px; margin-left: 4px; padding: 4px 8px; border: 0; background: none; color: var(--go); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } #mWho:hover { color: #fff; } #mWho:focus-visible { outline: 2px solid #fff; }
     .menu-btn.sure { border-color: var(--coral); } .menu-btn.sure small { color: var(--coral-soft); }
-    #menuBest { margin-top: 14px; font-size: 14px; color: #cbd5e1; min-height: 20px; }
+    #menuBest { margin-top: 4px; font-size: 14px; color: #cbd5e1; min-height: 20px; }
     #menuAbout { position: absolute; inset: 0; display: none; background: #060c10; overflow-y: auto; -webkit-overflow-scrolling: touch; } #menuAbout.open { display: block; }
     #menuAbout .in { max-width: 820px; margin: 0 auto; padding: 22px 20px 60px; }
     #menuAbout .top { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 -20px 20px; padding: 14px 20px; background: #060c10; border-bottom: 1px solid var(--border-subtle); }
@@ -604,7 +606,7 @@
     #menuAbout section { display: none; } #menuAbout section.on { display: block; }
     body.menu .glass-panel, body.menu #bottomControls, body.menu #alertStack, body.menu #overlayLayer { visibility: hidden; }
     @media (max-width: 760px) { .hud-btn { min-height: 36px; } #mainMenu { background: rgba(5,12,16,.8); } #menuHome { left: 22px; } #menuHome .sub { margin-bottom: 18px; } #menuAbout dl > div { grid-template-columns: 1fr; } #menuAbout h2 { font-size: 24px; } #menuAbout .back { margin-left: 0; } }
-    @media (max-height: 480px) { #menuHome { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; width: min(620px, calc(100vw - 44px)); } #menuHome h1, #menuHome .sub, #menuBest { grid-column: 1 / -1; margin: 0; } #menuHome h1 { font-size: 40px; } .menu-btn { margin: 0; min-height: 48px; } }
+    @media (max-height: 480px) { #menuHome { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; width: min(620px, calc(100vw - 44px)); } #menuHome h1, #menuHome .sub, #menuWho, #menuBest { grid-column: 1 / -1; margin: 0; } #menuHome h1 { font-size: 40px; } .menu-btn { margin: 0; min-height: 48px; } }
 
     /* ---- 8-bit look: sea colours, stepped frames, block letters ---- */
     @font-face { font-family: "Pixelify"; src: url(assets/pixelify.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
@@ -641,14 +643,14 @@
     #meet .act { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 10px; } #petP { display: flex; gap: 5px; margin-right: auto; } #petP i { width: 12px; height: 8px; background: rgba(255,255,255,.18); } #petP i.on { background: var(--mint); } #meet .hud-btn { font-family: var(--pix); font-size: 19px; font-weight: 600; min-height: 44px; padding: 6px 18px; } #meet .hud-btn[hidden] { display: none; } #meet .hud-btn:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
     #meet #mName { display: none; margin: 0; } #meet.ask #mName { display: block; } #meet.ask #petK { display: none; } #meet.ask #petT { min-height: 0; margin-bottom: 10px; } #meet #mName label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #meet #mName input { font-family: var(--pix); font-variant-ligatures: none; font-size: 22px; min-height: 48px; border: 3px solid var(--mint); } #meet #mName input:focus { outline: 0; border-color: #fff; } #meet #mNameE { font: 500 14px/1.4 'Inter', system-ui, sans-serif; color: #c4d2d3; } #meet #mNameE.bad { color: #ff9b82; }
     body.meet .glass-panel, body.meet #bottomControls, body.meet #alertStack, body.meet #overlayLayer { visibility: hidden; }
-    @media (max-height: 760px) { #menuHome h1 { font-size: 58px; } #menuHome .sub { margin: 14px 0 14px; } .menu-btn { min-height: 46px; margin-bottom: 10px; font-size: 20px; padding-top: 3px; padding-bottom: 4px; } .menu-btn small { font-size: 12.5px; } #menuBest { margin-top: 6px; min-height: 0; } }
+    @media (max-height: 760px) { #menuHome h1 { font-size: 58px; } #menuHome .sub { margin: 14px 0 14px; } .menu-btn { min-height: 46px; margin-bottom: 10px; font-size: 20px; padding-top: 3px; padding-bottom: 4px; } .menu-btn small { font-size: 12.5px; } #menuBest { margin-top: 2px; min-height: 0; } }
     @media (max-width: 900px) { #mPetB { display: none; } }
     @media (max-width: 760px) { .brand-title { font-size: 14px; } .wave-pill { font-size: 11px; } .meter-header { font-size: 10px; } .part-chip { font-size: 8.5px; } .stat-label { font-size: 10px; } .stat-num { font-size: 15px; } #zoneTag { font-size: 10.5px; } #topRightHud > div:last-child { font-size: 10px !important; } .minimap-label { font-size: 9px; } #bottomControls { left: 11px; bottom: 11px; gap: 8px; max-width: calc(100vw - 186px); } .hud-btn { font-size: 11.5px; padding: 6px 7px; } #bottomControls svg { display: none; } #btnScores { order: 1; } #btnZoomIn, #btnZoomOut { display: none; } #topLeftHud { top: 11px; left: 11px; width: calc(50vw - 17px); } #topRightHud { top: 11px; right: 11px; width: calc(50vw - 17px); } #minimapWrap { right: 11px; bottom: 11px; }
       #mPetS { display: block; position: absolute; right: 6px; top: 8px; width: 100px; height: 88px; } #menuHome .sub { margin: 26px 0 18px; } .menu-btn { min-height: 50px; margin-bottom: 13px; } #menuHome h1 { font-size: min(50px, 14vw); padding-top: 14px; }
       #meet { padding: 0 14px 18px; } #meet .box { grid-template-columns: 100px 1fr; gap: 0 14px; padding: 16px 14px 14px; } #petC { width: 100px; height: 88px; grid-row: auto; } #petT { font-size: 19px; min-height: 7.7em; } #petK { min-height: 36px; } #meet .act { grid-column: 1 / -1; margin-top: 12px; } #meet .hud-btn { font-size: 17px; padding: 6px 13px; } }
     @media (max-height: 560px) { #topLeftHud { padding: 7px 10px; gap: 5px; width: 210px; } #topLeftHud .brand-row { padding-bottom: 3px; } #topLeftHud .parts-grid, #topRightHud .meter-block, #topRightHud > div:last-child { display: none; } .meter-block { gap: 2px; } .bar-track { height: 7px; } #bottomControls { gap: 8px; max-width: calc(100vw - 196px); } .hud-btn { min-height: 34px; padding: 5px 8px; font-size: 11.5px; } #bottomControls svg, #btnZoomIn, #btnZoomOut { display: none; } }
     @media (max-height: 560px) and (max-width: 500px) { #topLeftHud { width: calc(50vw - 17px); } #btnScores, #btnNewMap, #btnML { display: none; } }
-    @media (max-height: 480px) { #mPetS { display: none; } #menuHome { gap: 11px 14px; width: min(640px, calc(100vw - 44px)); } #menuHome h1 { font-size: 36px; padding: 0; text-shadow: 0 3px 0 var(--hot); } #menuHome .sub { font-size: 16px; } .menu-btn { margin: 0; min-height: 46px; font-size: 18px; padding-top: 3px; padding-bottom: 4px; } .menu-btn small { font-size: 12px; } #meet { padding-bottom: 12px; } #meet .box { grid-template-columns: 118px 1fr; padding: 12px 16px; } #petC { width: 118px; height: 104px; } #petT { font-size: 18px; min-height: 2.6em; } #petK { min-height: 34px; } #petK kbd { line-height: 28px; min-width: 28px; font-size: 16px; } #meet .act { margin-top: 4px; } #meet .hud-btn { min-height: 38px; } }
+    @media (max-height: 480px) { #mPetS { display: none; } #menuHome { gap: 11px 14px; width: min(640px, calc(100vw - 44px)); } #menuHome h1 { font-size: 36px; padding: 0; text-shadow: 0 3px 0 var(--hot); } #menuHome .sub { display: none; } .menu-btn { margin: 0; min-height: 46px; font-size: 18px; padding-top: 3px; padding-bottom: 4px; } .menu-btn small { font-size: 12px; } #meet { padding-bottom: 12px; } #meet .box { grid-template-columns: 118px 1fr; padding: 12px 16px; } #petC { width: 118px; height: 104px; } #petT { font-size: 18px; min-height: 2.6em; } #petK { min-height: 34px; } #petK kbd { line-height: 28px; min-width: 28px; font-size: 16px; } #meet .act { margin-top: 4px; } #meet .hud-btn { min-height: 38px; } }
     @media (prefers-reduced-motion: reduce) { #meet .box, .menu-btn::before { animation: none !important; } }
   </style>
 </head>
@@ -823,17 +825,17 @@
   <div id="mainMenu" class="open" role="dialog" aria-label="Main menu">
     <div id="menuHome">
       <canvas class="pet" id="mPetS" width="50" height="44" aria-hidden="true"></canvas><h1>PETROTH</h1><p class="sub">Shallow Shore Skimmer</p>
-      <button type="button" class="menu-btn main" id="mStart">Start game<small id="mStartS"></small></button>
-      <button type="button" class="menu-btn" id="mNew">New game<small id="mNewS"></small></button>
-      <button type="button" class="menu-btn" id="mTop">Leaderboard<small>The ten best scores</small></button>
-      <button type="button" class="menu-btn" id="mMeet">Meet PETROTH<small>Who I am, how you drive me, your name</small></button>
-      <button type="button" class="menu-btn" id="mAbout">About<small>How to play, upgrades, buttons and the AI/ML</small></button>
-      <button type="button" class="menu-btn" id="mExit">Exit<small id="mExitS">Leave the game</small></button>
+      <button type="button" class="menu-btn main" id="mStart">Start game</button>
+      <button type="button" class="menu-btn" id="mNew" hidden>New game<small id="mNewS" role="status"></small></button>
+      <button type="button" class="menu-btn" id="mTop">Leaderboard</button>
+      <button type="button" class="menu-btn" id="mAbout">How to play</button>
+      <button type="button" class="menu-btn" id="mExit">Exit</button>
+      <p id="menuWho" hidden><span id="mWhoT"></span><button type="button" id="mWho"></button></p>
       <p id="menuBest"></p>
     </div>
     <div id="mPetB" aria-hidden="true"><p id="mSay"></p><canvas class="pet" id="mPet" width="50" height="44"></canvas></div>
     <div id="menuAbout"><div class="in">
-      <div class="top"><button type="button" class="tab on" data-t="play">How it works</button><button type="button" class="tab" data-t="keys">Buttons</button><button type="button" class="tab" data-t="up">Upgrades</button><button type="button" class="tab" data-t="ml">AI and ML</button><button type="button" class="tab back" id="mBack">Back</button></div>
+      <div class="top"><button type="button" class="tab on" data-t="play">How it works</button><button type="button" class="tab" data-t="keys">Buttons</button><button type="button" class="tab" data-t="up">Upgrades</button><button type="button" class="tab" data-t="ml">AI and ML</button><button type="button" class="tab" id="mMeet">Meet PETROTH</button><button type="button" class="tab back" id="mBack">Back</button></div>
       <section class="on" data-s="play"><h2>How the game works</h2>
         <p>PETROTH is a small boat that lifts spilled oil off shallow water with a roller on its nose. You steer it, fill the tank, bring the oil back to the dock and use the money to improve the boat.</p>
         <ol><li>Drive the front roller into an oil patch and stay there while the tank fills.</li><li>Go back to the dock on the beach. It empties the tank, charges the battery and repairs damage.</li><li>Every 50 litres you deliver pays $10. Spend it in Upgrades.</li><li>Clean 80% of the oil to finish the wave. Each cleared wave raises your streak, and the streak multiplies your score.</li></ol>
@@ -856,7 +858,7 @@
   <div id="meet" role="dialog" aria-modal="true" aria-label="Meet PETROTH" hidden><div class="box">
     <canvas class="pet" id="petC" width="50" height="44" aria-hidden="true"></canvas>
     <div class="say"><b>PETROTH</b><p id="petT" aria-hidden="true"></p><p id="petL" class="hid" aria-live="polite"></p><div id="petK" aria-hidden="true"></div><form id="mName" autocomplete="off"><label for="mNameI">Your name</label><p id="mNameE" role="status"></p></form></div>
-    <div class="act"><span id="petP" aria-hidden="true"></span><button type="button" class="hud-btn" id="petS">Skip</button><button type="button" class="hud-btn" id="petA" hidden>Open About</button><button type="button" class="hud-btn go" id="petN">Next</button></div>
+    <div class="act"><span id="petP" aria-hidden="true"></span><button type="button" class="hud-btn" id="petS">Skip</button><button type="button" class="hud-btn" id="petA" hidden>How to play</button><button type="button" class="hud-btn" id="petG" hidden>Play as guest</button><button type="button" class="hud-btn go" id="petN">Next</button></div>
   </div></div>
 
   <!-- Upgrade Bay Modal -->
@@ -1040,8 +1042,8 @@
     // =========================================================================
     const emptySave = () => ({ bestScore: 0, bestStreak: 1, cash: 0, totalRecovered: 0, payoutProgress: 0, upgrades: { storageLv: 1, skimLv: 1, swarmStorageLv: 1, chargeLv: 1, stationOwned: 0 }, recentRuns: [] });
     let save = emptySave();
-    // every player has an own saved game. Before a name is given nothing is loaded and nothing is saved
-    const saveKey = () => !BOARD.on ? SAVE_KEY : BOARD.name ? SAVE_KEY + ':' + BOARD.name.toLowerCase() : '';
+    // every player has an own saved game, and all guests of this browser share one (a name can not hold a colon, so it never meets a player's). Before one is chosen nothing is loaded and nothing is saved
+    const saveKey = () => !BOARD.on ? SAVE_KEY : guest ? SAVE_KEY + '::guest' : BOARD.name ? SAVE_KEY + ':' + BOARD.name.toLowerCase() : '';
 
     function loadSave() {
       try {
@@ -6566,16 +6568,16 @@
         touch ? { mood: 'calm', t: 'You can drive me. Hold a finger on the water and I go there. Roll me over the oil, then take me back to the dock to empty my tank.' }
           : { mood: 'calm', t: 'You can drive me with these keys. Roll me over the oil, then take me back to the dock to empty my tank.', k: K('W', 'A', 'S', 'D') + '<span>or the arrow keys</span>' },
         { mood: 'scan', t: touch ? 'I can also work on my own. Tap Autopilot and I find the oil by myself. Tap it again to take over.' : 'I can also work on my own. Press P and I find the oil by myself. Press P again to take over.', k: touch ? '<kbd class="wide">Autopilot</kbd>' : K('P') + '<span>Autopilot</span>' },
-        { mood: 'happy', t: 'Do you want to know more about me and my AI? It is all under About in the menu.', about: 1 },
-        { mood: 'hi', t: 'One last thing: what is your name? You do not need an account.', name: 1 }];
+        { mood: 'happy', t: 'Do you want to know more about me and my AI? It is all under How to play in the menu.', about: 1 },
+        { mood: 'hi', t: 'What should I call you? You can also play as a guest.', name: 1 }];
       let LINES = ALL;
       let i = 0, n = 0, t0 = 0, tick = 0, about = null; const line = () => LINES[i], full = () => n >= line().t.length;
-      const show = (k) => { i = k; n = calm ? 999 : 0; t0 = performance.now(); $m('petL').textContent = line().t; $m('petK').innerHTML = line().k || ''; $m('petK').classList.remove('on'); $m('petP').innerHTML = LINES.map((_, q) => `<i${q <= i ? ' class="on"' : ''}></i>`).join(''); const end = i === LINES.length - 1, ask = !!line().name; $m('petN').textContent = end ? 'Start playing' : 'Next'; $m('petA').hidden = !line().about; $m('petS').hidden = end && !ask; $m('petS').textContent = ask ? 'Back to menu' : 'Skip'; $m('meet').classList.toggle('ask', ask); if (ask) { $m('mNameI').value = BOARD.name; $m('mNameE').textContent = 'At least 3 letters. It is shown with your best score.'; $m('mNameE').classList.remove('bad'); if (!touch) $m('mNameI').focus({ preventScroll: true }); } type(); };
+      const show = (k) => { i = k; n = calm ? 999 : 0; t0 = performance.now(); $m('petL').textContent = line().t; $m('petK').innerHTML = line().k || ''; $m('petK').classList.remove('on'); $m('petP').innerHTML = LINES.map((_, q) => `<i${q <= i ? ' class="on"' : ''}></i>`).join(''); const end = i === LINES.length - 1, ask = !!line().name; $m('petN').textContent = end ? 'Start playing' : 'Next'; $m('petA').hidden = !line().about; $m('petG').hidden = !ask; $m('petS').hidden = end && !ask; $m('petS').textContent = ask ? 'Menu' : 'Skip'; $m('meet').classList.toggle('ask', ask); if (ask) { $m('mNameI').value = BOARD.name; $m('mNameE').textContent = 'Your name is shown on the leaderboard. Guests are not on it.'; $m('mNameE').classList.remove('bad'); if (!touch) $m('mNameI').focus({ preventScroll: true }); } type(); };
       const type = () => { $m('petT').textContent = line().t.slice(0, n); if (full()) $m('petK').classList.add('on'); };
       const draw = () => { const g = $m('petC').getContext('2d'); g.clearRect(0, 0, 50, 44); PETRO.face(g, 0, 0, calm ? 1 : performance.now() / 1000, line().mood, !full()); };
       const M = {
-        // a name is needed each time the site is opened, and without it the game does not start
-        on: false, met: () => BOARD.on ? !!BOARD.name : M.seen, seen: false, auto: false,
+        // a name or guest is chosen each time the site is opened, before the game starts
+        on: false, met: () => BOARD.on ? guest || !!BOARD.name : M.seen, seen: false, auto: false,
         open(k = 0) { M.auto = false; LINES = ALL.filter(l => !l.name || BOARD.on); M.on = true; releaseInput(); document.body.classList.add('meet'); $m('meet').hidden = false; show(k); draw(); $m('petN').focus({ preventScroll: true }); clearInterval(tick); tick = setInterval(() => { if (!full()) { n = Math.floor((performance.now() - t0) / 22); type(); } draw(); }, 45); },
         hide() { M.on = false; clearInterval(tick); document.body.classList.remove('meet'); $m('meet').hidden = true; if (document.activeElement) document.activeElement.blur(); },
         ask() { show(LINES.length - 1); }, menu() { M.hide(); M.seen = true; if (!M.met()) menuPlayed = false; openMenu(); },
@@ -6583,7 +6585,7 @@
         close(auto = M.auto) { M.hide(); M.seen = true; lastTime = performance.now(); if (auto && !state.autopilot) toggleAutopilot(); else if (!state.autopilot) petSay("Let's go! The oil is waiting.", 3.5); },
         next() { if (!full()) { n = 999; type(); } else if (i < LINES.length - 1) show(i + 1); else if (!line().name || nameOk()) M.close(); },
         key(e) { const c = e.code; e.stopImmediatePropagation(); if (e.target.id === 'mNameI') { if (c === 'Escape') M.skip(); return; } if (e.repeat) { if (c === 'Space') e.preventDefault(); return; } if (c === 'Escape') M.skip(); else if (c === 'KeyP' && i >= 3) { if (M.met() || !BOARD.on) M.close(true); else { M.auto = true; M.ask(); } } else if (c === 'ArrowLeft' && i) show(i - 1); else if (c === 'ArrowRight') M.next(); else if ((c === 'Enter' || c === 'Space') && e.target.tagName !== 'BUTTON') { e.preventDefault(); M.next(); } },
-        init(f) { about = f; $m('petN').onclick = () => { if (line().name) n = 999; M.next(); }; $m('petS').onclick = M.skip; $m('petA').onclick = () => { M.seen = true; M.hide(); if (!M.met()) menuPlayed = false; about(); }; $m('petC').onclick = $m('petT').onclick = M.next; menuPet(); }
+        init(f) { about = f; $m('petN').onclick = () => { if (line().name) n = 999; M.next(); }; $m('petS').onclick = M.skip; $m('petG').onclick = () => { if (!guest) playAs(''); M.close(); }; $m('petA').onclick = () => { M.seen = true; M.hide(); if (!M.met()) menuPlayed = false; about(); }; $m('petC').onclick = $m('petT').onclick = M.next; menuPet(); }
       };
       // the face in the main menu, with a few words of its own
       const menuPet = () => { const S = ["Hi, I'm PETROTH!", 'Some oil got loose again.', 'The oil is scared of me.', 'I can work on my own. Press P.'], C = ['mPet', 'mPetS'].map(q => $m(q)); if (touch) S[3] = 'I can work on my own, too.'; let k = -1, t0 = -9;
@@ -6604,10 +6606,12 @@
 
     // ---- main menu: Start, New game, About, Exit ----
     const mainMenu = document.getElementById('mainMenu'), menuAbout = document.getElementById('menuAbout');
-    let menuPlayed = false, menuSure = 0, wantNew = false;
+    let menuPlayed = false, menuSure = 0;
     // the leaderboard lives in Osama's database, see js/data.js. Without it the game is the same, only without names
     const nameBox = document.createElement('input'); nameBox.id = 'mNameI'; nameBox.type = 'text'; nameBox.maxLength = 16; nameBox.placeholder = 'Type your name'; nameBox.enterKeyHint = 'go'; nameBox.spellcheck = false; document.getElementById('mNameE').before(nameBox);
     const BOARD = typeof DATA !== 'undefined' && DATA.on ? Object.assign(DATA.board, { on: true }) : { on: false };
+    // a guest has no name: nothing is sent to the leaderboard, and the saved game stays in this browser. Like a name, it is kept only until the page is opened again
+    let guest = false; try { if (window.parent === window) sessionStorage.removeItem('petroth-guest'); guest = BOARD.on && !BOARD.name && !!sessionStorage.getItem('petroth-guest'); } catch (e) {}
     function sendScore(last) { return BOARD.on && state.score > 0 ? BOARD.score(state.score, state.wave, last).catch(e => { console.warn(e.message); }) : Promise.resolve(false); }
     function nameOk() {
       if (!BOARD.on) return true;
@@ -6616,11 +6620,11 @@
       if (!BOARD.name || !BOARD.same(BOARD.clean(v), BOARD.name)) playAs(v); return true;
     }
     // another player: the last one keeps score and progress, the new one gets their own saved game or starts from zero
-    function playAs(name) { sendScore(); writeSave(); clearFleet(); BOARD.name = name; save = emptySave(); loadSave(); if (wantNew) zeroSave(); wantNew = false; freshRun(); for (let i = 0, n = save.swarmCount || 0; i < n; i++) spawnSwarmDrone(); writeSave(); }
+    function playAs(name) { sendScore(); writeSave(); clearFleet(); BOARD.name = name; guest = !name; try { if (guest) sessionStorage.setItem('petroth-guest', '1'); else sessionStorage.removeItem('petroth-guest'); } catch (e) {} save = emptySave(); loadSave(); freshRun(); for (let i = 0, n = save.swarmCount || 0; i < n; i++) spawnSwarmDrone(); writeSave(); }
     function showBoard() {
       const list = document.getElementById('topList'), note = document.getElementById('topNote'); list.textContent = ''; note.textContent = 'Loading the scores.';
       sendScore().then(() => BOARD.top()).then(l => {
-        note.textContent = l.length ? '' : 'No scores yet. Yours can be the first.';
+        note.textContent = guest ? 'You play as a guest, so your score is not listed here.' : l.length ? '' : 'No scores yet. Yours can be the first.';
         l.forEach((p, i) => { const li = document.createElement('li'), n = document.createElement('span'), b = document.createElement('b'), w = document.createElement('small'), s = document.createElement('b'); n.textContent = i + 1; b.textContent = p.name; w.textContent = ' wave ' + p.wave; s.textContent = p.score.toLocaleString('en'); const q = document.createElement('span'); q.append(b, w); li.append(n, q, s); if (p.me) li.className = 'me'; list.append(li); });
       }).catch(() => { note.textContent = 'The leaderboard can not be reached right now. Your score is kept on this device.'; });
     }
@@ -6628,16 +6632,11 @@
     function openMenu() {
       releaseInput(); menuSure = 0; document.getElementById('menuAbout').classList.remove('open');
       const u = save.upgrades, owned = save.cash > 0 || save.totalRecovered > 0 || u.storageLv + u.skimLv + u.swarmStorageLv + u.chargeLv > 4 || u.stationOwned || swarms.length > 0;
-      let keeps = true; try { localStorage.setItem(SAVE_KEY + '_t', '1'); localStorage.removeItem(SAVE_KEY + '_t'); } catch (e) { keeps = false; }
-      document.getElementById('mExitS').textContent = keeps ? 'Your cash, upgrades and best score are saved' : 'Leave the game';
       const has = owned || (menuPlayed && state.score > 0);
-      document.getElementById('mStart').firstChild.nodeValue = menuPlayed ? 'Continue' : 'Start game';
-      document.getElementById('mStartS').textContent = menuPlayed ? 'Back to wave ' + state.wave : owned ? 'With your saved cash ($' + save.cash + ') and upgrades' : 'Clean the coast and earn upgrades';
-      document.getElementById('mNew').classList.remove('sure'); document.getElementById('mNew').dataset.ask = has ? '1' : '';
-      document.getElementById('mNewS').textContent = 'Start from zero on a new map';
-      if (!MEET.met() && BOARD.on) { document.getElementById('mExitS').textContent = 'Leave the game'; document.getElementById('mStartS').textContent = 'Meet me, tell me your name and play'; }
+      document.getElementById('mStart').textContent = menuPlayed ? 'Continue' : 'Start game';
+      document.getElementById('mNew').classList.remove('sure'); document.getElementById('mNew').hidden = !has; document.getElementById('mNewS').textContent = '';
       document.getElementById('menuBest').textContent = save.bestScore > 0 ? 'Best score: ' + save.bestScore + ', best streak x' + save.bestStreak : '';
-      if (BOARD.on) { mainMenu.classList.add('online'); if (BOARD.name) document.getElementById('menuBest').textContent = 'You play as ' + BOARD.name + '. ' + document.getElementById('menuBest').textContent; sendScore(); }
+      if (BOARD.on) { mainMenu.classList.add('online'); document.getElementById('menuWho').hidden = !MEET.met(); document.getElementById('mWhoT').textContent = guest ? 'Playing as a guest' : 'Playing as ' + BOARD.name; document.getElementById('mWho').textContent = guest ? 'Add a name' : 'Change'; sendScore(); }
       mainMenu.classList.add('open'); document.body.classList.add('menu'); document.getElementById('mStart').focus({ preventScroll: true });
     }
     function closeMenu() { mainMenu.classList.remove('open'); document.body.classList.remove('menu'); menuPlayed = true; lastTime = performance.now(); if (document.activeElement) document.activeElement.blur(); }
@@ -6655,15 +6654,15 @@
       const $m = (id) => document.getElementById(id), about = $m('menuAbout');
       const play = () => { closeMenu(); if (MEET.met()) return; MEET.open(); if (MEET.seen) MEET.ask(); };   // the introduction is told once, the name is asked until it is given
       $m('btnMenu').onclick = () => { ensureAudio(); openMenu(); };
-      $m('mStart').onclick = () => { ensureAudio(); wantNew = false; play(); }; $m('mMeet').onclick = () => { ensureAudio(); closeMenu(); MEET.open(); };
+      $m('mStart').onclick = () => { ensureAudio(); play(); }; $m('mMeet').onclick = () => { ensureAudio(); closeMenu(); MEET.open(); }; $m('mWho').onclick = () => { ensureAudio(); closeMenu(); MEET.open(); MEET.ask(); };
       $m('mName').onsubmit = (e) => { e.preventDefault(); $m('petN').onclick(); }; $m('mNameI').oninput = () => { if ($m('mNameE').classList.contains('bad')) { $m('mNameE').textContent = ''; $m('mNameE').classList.remove('bad'); } };
       window.addEventListener('pagehide', () => { sendScore(true); });
-      $m('mNew').onclick = () => { ensureAudio(); if (!MEET.met()) { wantNew = true; play(); return; } if ($m('mNew').dataset.ask && !menuSure) { menuSure = 1; $m('mNew').classList.add('sure'); $m('mNewS').textContent = 'Press again. Cash and upgrades go back to zero, best score stays'; return; } newGame(); };
+      $m('mNew').onclick = () => { ensureAudio(); if (!menuSure) { menuSure = 1; $m('mNew').classList.add('sure'); $m('mNewS').textContent = 'Press again to erase cash and upgrades. Your best score stays'; return; } newGame(); };
       const page = (t) => { about.querySelectorAll('[data-t]').forEach(q => q.classList.toggle('on', q.dataset.t === t)); about.querySelectorAll('[data-s]').forEach(q => q.classList.toggle('on', q.dataset.s === t)); };
       let from = $m('mAbout'); $m('mTop').onclick = () => { from = $m('mTop'); page('top'); about.classList.add('open', 'board'); about.scrollTop = 0; $m('mBack').focus({ preventScroll: true }); showBoard(); };
       $m('mAbout').onclick = () => { from = $m('mAbout'); page('play'); about.classList.remove('board'); about.classList.add('open'); about.scrollTop = 0; about.querySelector('.tab').focus({ preventScroll: true }); };
       $m('mBack').onclick = () => { about.classList.remove('open'); from.focus({ preventScroll: true }); };
-      $m('mExit').onclick = () => { writeSave(); if (window.parent !== window) window.parent.postMessage({ petroth: 'exit' }, '*'); else $m('mExitS').textContent = 'Saved. You can close this tab now'; };
+      $m('mExit').onclick = () => { writeSave(); if (window.parent !== window) window.parent.postMessage({ petroth: 'exit' }, '*'); }; $m('mExit').hidden = window.parent === window;
       about.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { about.querySelectorAll('[data-t]').forEach(q => q.classList.toggle('on', q === b)); about.querySelectorAll('[data-s]').forEach(q => q.classList.toggle('on', q.dataset.s === b.dataset.t)); about.scrollTop = 0; });
       MEET.init(() => { openMenu(); $m('mAbout').onclick(); });
       window.addEventListener('keydown', (e) => {
