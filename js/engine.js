@@ -4,7 +4,7 @@ const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = s => document.querySelector(s), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const T = THREE;
 /* media lives in assets/ next to this page; 'd-photo' means assets/photo.webp */
-const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp') + (/^(lm0|lm1|probes|[pv]-heat)$/.test(id) ? '?v=2' : ''); };
+const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp') + (/^(lm0|lm1|probes)$/.test(id) ? '?v=3' : /^[pv]-heat$/.test(id) ? '?v=2' : ''); };
 /* the ?v= of this script, passed on to the phone page files so a new release never mixes with cached old ones */
 const REL = (document.currentScript.src.match(/\?.*/) || [''])[0];
 /* every file is asked for once and shared, so boot can start the downloads long before a stage needs them. One retry if a request fails. */
