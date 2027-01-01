@@ -29,12 +29,15 @@ const DATA = (() => {
     s = clean(s); if ((s.match(/\p{L}/gu) || []).length < 3) return 'Use at least 3 letters.'; if ([...s].length > 16) return 'Use 16 characters or less.'; if (!/^[\p{L}\p{M}\p{N} ._'-]+$/u.test(s)) return 'Use only letters and numbers.';
     return BAD.test(plain(s)) ? 'Please choose another name.' : '';
   };
-  const mine = () => { try { return JSON.parse(keep('petroth-board')) || {}; } catch (_) { return {}; } };
+  // who plays now is known only until the page is opened again, so a new visitor is asked for a name. Every name of this device keeps its own line on the board
+  let who = ''; try { if (window.parent === window) sessionStorage.removeItem('petroth-name'); who = sessionStorage.getItem('petroth-name') || ''; } catch (_) {}
+  const all = () => { try { const l = JSON.parse(keep('petroth-board')); return Array.isArray(l) ? l : l && l.name ? [l] : []; } catch (_) { return []; } }, same = (a, b) => a.toLowerCase() === b.toLowerCase();
+  const mine = () => who && all().find(m => same(m.name, who)) || {};
   const board = {
-    get name() { return mine().name || ''; },
-    // another name is another line on the board. k is the secret that lets only this browser raise the score later
-    set name(v) { v = clean(v); const m = mine(); if (v !== m.name) keep('petroth-board', JSON.stringify({ name: v, id: id(), k: id(), best: 0 })); }, wrong,
-    score: (score, wave, last) => { const m = mine(); score = Math.floor(score); if (!on || !m.name || !(score > m.best)) return Promise.resolve(false); return post('commit', { writes: [write('keys/' + m.id, { k: m.k }, 't'), write('scores/' + m.id, { name: m.name, score, wave: Math.max(1, wave | 0) }, 't')] }, last).then(() => { const n = mine(); if (n.id === m.id && score > n.best) { n.best = score; keep('petroth-board', JSON.stringify(n)); } return true; }); },
+    get name() { return who; }, wrong, clean, same,
+    // k is the secret that lets only this browser raise the score later
+    set name(v) { const l = all(); who = clean(v); const m = l.find(q => same(q.name, who)); if (m) who = m.name; else if (who) keep('petroth-board', JSON.stringify([{ name: who, id: id(), k: id(), best: 0 }, ...l].slice(0, 30))); try { sessionStorage.setItem('petroth-name', who); } catch (_) {} },
+    score: (score, wave, last) => { const m = mine(); score = Math.floor(score); if (!on || !m.name || !(score > m.best)) return Promise.resolve(false); return post('commit', { writes: [write('keys/' + m.id, { k: m.k }, 't'), write('scores/' + m.id, { name: m.name, score, wave: Math.max(1, wave | 0) }, 't')] }, last).then(() => { const l = all(), n = l.find(q => q.id === m.id); if (n && score > n.best) { n.best = score; keep('petroth-board', JSON.stringify(l)); } return true; }); },
     top: () => post('runQuery', { structuredQuery: { from: [{ collectionId: 'scores' }], orderBy: [{ field: { fieldPath: 'score' }, direction: 'DESCENDING' }], limit: 10 } }).then(l => { const m = mine(); return l.filter(r => r.document).map(({ document: d }) => ({ name: d.fields.name.stringValue, score: +d.fields.score.integerValue, wave: +d.fields.wave.integerValue, me: d.name.endsWith('/' + m.id) })); })
   };
   return { on, visit, board, PROJECT, KEY, ROOT };
