@@ -812,7 +812,7 @@
       </div>
       <canvas id="minimapCanvas" width="210" height="128"></canvas>
       <div class="minimap-label" style="justify-content:flex-start;align-items:center;gap:9px;font-weight:600;">
-        <span title="Ocean current: oil drifts with it"><span id="currentArrow" style="display:inline-block;color:#7dd3fc;transition:transform .6s;">&#10148;</span> <span id="currentVal" style="color:#bae6fd;">Current</span></span>
+        <span title="Ocean current: it carries oil from mid-sea to the shore"><span id="currentArrow" style="display:inline-block;color:#7dd3fc;transition:transform .6s;">&#10148;</span> <span id="currentVal" style="color:#bae6fd;">Current</span></span>
         <span style="color:#67e8f9;" title="Light sheen: fast to skim, pays less">&#9679; Sheen</span>
         <span style="color:#ff8f5e;" title="Crude oil: standard">&#9679; Crude</span>
         <span style="color:#ea580c;" title="Heavy tar: slow to skim, pays double">&#9679; Tar</span>
@@ -840,7 +840,7 @@
         <p>PETROTH is a small boat that lifts spilled oil off shallow water with a roller on its nose. You steer it, fill the tank, bring the oil back to the dock and use the money to improve the boat.</p>
         <ol><li>Drive the front roller into an oil patch and stay there while the tank fills.</li><li>Go back to the dock on the beach. It empties the tank, charges the battery and repairs damage.</li><li>Every 50 litres you deliver pays $10. Spend it in Upgrades.</li><li>Clean 80% of the oil to finish the wave. Each cleared wave raises your streak, and the streak multiplies your score.</li></ol>
         <h3>Three kinds of oil</h3><dl><div><dt>Sheen</dt><dd>Thin and quick to collect, but pays less.</dd></div><div><dt>Crude</dt><dd>The normal oil at the normal price.</dd></div><div><dt>Tar</dt><dd>Heavy and slow to collect, but pays double. Broken tankers in deep water leak it.</dd></div></dl>
-        <h3>What can go wrong</h3><ul><li>The battery drains faster when you go fast, boost or carry a full tank. At zero you stop at sea. You can buy an emergency battery or get towed back and start over.</li><li>Rocks, debris and tankers damage the roller, propellers, battery and hull. A jammed roller floods if you push it into oil.</li><li>The ocean current moves the oil and the floating debris. The arrow under the radar shows its direction.</li></ul></section>
+        <h3>What can go wrong</h3><ul><li>The battery drains faster when you go fast, boost or carry a full tank. At zero you stop at sea. You can buy an emergency battery or get towed back and start over.</li><li>Rocks, debris and tankers damage the roller, propellers, battery and hull. A jammed roller floods if you push it into oil.</li><li>The current runs from mid-sea to the shore and carries oil and debris with it. Deep water has no current. The arrow under the radar shows where it pushes you.</li></ul></section>
       <section data-s="top"><h2>Leaderboard</h2><p id="topNote" role="status"></p><ol id="topList" class="ranks"></ol></section>
       <section data-s="keys"><h2>Every button</h2><dl><div><dt>Steer</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. With a mouse or a finger, hold and drag on the water, or press a spot on the radar.</dd></div><div><dt>Boost</dt><dd>Hold <kbd>Space</kbd> or <kbd>Shift</kbd>. Faster, but it uses more battery.</dd></div><div><dt>Autopilot</dt><dd><kbd>P</kbd> PETROTH drives itself: it finds oil, avoids obstacles and goes back to the dock when it needs to.</dd></div><div><dt>Upgrades</dt><dd><kbd>U</kbd> Opens the upgrade bay. The game waits while it is open.</dd></div><div><dt>AI/ML</dt><dd><kbd>V</kbd> Shows what the boat has learned: the risky spots and the path it plans.</dd></div><div><dt>Follow</dt><dd><kbd>C</kbd> Switches between following the boat and seeing the whole coast.</dd></div><div><dt>New Map</dt><dd>Makes a new coastline, new oil and new obstacles. The learned risky spots are cleared too.</dd></div><div><dt>Sound</dt><dd><kbd>M</kbd> Sound on or off.</dd></div><div><dt>Scores</dt><dd>Your best score, best streak, total oil recovered and recent runs. You can also erase the save there.</dd></div><div><dt>+ and &minus;</dt><dd>Zoom in and out. The mouse wheel does the same.</dd></div><div><dt>Station</dt><dd><kbd>B</kbd> Moves your mid-sea station to where the boat is, once you own one.</dd></div><div><dt>Graphics</dt><dd><kbd>G</kbd> Turns the extra light effects on or off.</dd></div><div><dt>Menu</dt><dd><kbd>Esc</kbd> Pauses the game and opens this menu.</dd></div></dl></section>
       <section data-s="up"><h2>What each upgrade does</h2><dl><div><dt>Extra Storage</dt><dd>Carry more oil on each trip, from 50 litres up to 150. From level 2 the boat tows a tank behind it. <b>6 levels, $20 to $140</b></dd></div><div><dt>Better Skimming</dt><dd>The front roller collects faster. Levels 4 and 5 add a side boom on each side, which can break in a crash and is repaired at the dock. <b>5 levels, $25 to $180</b></dd></div><div><dt>Swarm Drone</dt><dd>A small helper that collects oil near you and brings it to the dock for cash. More drones search a wider area, from 10 metres to 55. <b>Up to 5 drones, $20 to $320</b></dd></div><div><dt>Swarm Storage</dt><dd>Each drone carries more, from 20 litres up to 50. <b>4 levels, $25 to $95</b></dd></div><div><dt>Solar Charge and Battery</dt><dd>Charges faster at the dock and uses less battery at sea. <b>5 levels, $25 to $120</b></dd></div><div><dt>Mid-Sea Station</dt><dd>A floating platform far from the beach where PETROTH can unload, charge and repair. It pays 60% of the dock price, but saves the long trip. <b>$200, once</b></dd></div></dl></section>
@@ -1012,8 +1012,7 @@
       amp2: 20,
       freq2: 0.0062,
       phase2: 1.7,
-      currentZ: 6.5,
-      currentX: 1.2
+      current: 7
     };
 
     function shoreCurveX(z) {
@@ -1585,7 +1584,7 @@
       const c = document.createElement('canvas');
       c.width = S; c.height = S;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#e7c994';
+      ctx.fillStyle = '#f1e7d6';
       ctx.fillRect(0, 0, S, S);
       const wrap = (fn) => { for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) fn(dx, dy); };
       // large soft mottling (seamless via wrapped copies)
@@ -1715,7 +1714,7 @@
       vignette: 0.30, aberration: 0.012, grain: 0.012
     };
     let postFX = null, shoreProps = [], seabed = null;
-    const QUALITY = { max: 1.5, steps: [1.25, 1, 0.8], wait: 2500, sum: 0, n: 0, prev: null, done: false };
+    const QUALITY = { max: 1.5, steps: [1.25, 1, 0.8], wait: 2500, ms: [], ok: 0, need: 8, prev: null, done: false };
 
     function initPostFX() {
       if (!renderer.capabilities.isWebGL2 || !THREE.WebGLMultisampleRenderTarget) return null;
@@ -2219,7 +2218,7 @@
         coconutMat: new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 0.8 }),
         shellGeo: (() => { const g = new THREE.SphereGeometry(1.5, 7, 5); g.scale(1, 0.45, 1.25); return g; })(),
         shellMat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 }),
-        wrackGeo: (() => { const g = new THREE.SphereGeometry(1, 7, 4); g.scale(1, 0.18, 0.6); return g; })(),
+        wrackGeo: (() => { const g = new THREE.SphereGeometry(1, 7, 4); g.scale(0.72, 0.16, 0.20); return g; })(),
         wrackMat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }),
         logGeo: new THREE.CylinderGeometry(1, 1.12, 1, 7),
         logMat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, flatShading: true }),
@@ -2526,7 +2525,7 @@
     }
     function updateWaterState(dt) {
       initWaterState();
-      const cx = mapParams.currentX, cz = mapParams.currentZ;
+      const cx = -mapParams.current * 0.5, cz = 0;
       waterFlowVec.x += cx * dt; waterFlowVec.y += cz * dt;
       const len = Math.hypot(cx, cz) || 1;
       waterFlowDir.set(cx / len, cz / len);
@@ -2551,11 +2550,103 @@
       }
     }
 
+    // ---- life on the beach: shades and loungers, fishing boats with their nets, a lifeguard tower, huts, a boardwalk, footprints, creeping vines and people. All fixed things share one mesh ----
+    const BEACH_LITE = matchMedia('(pointer: coarse)').matches;
+    function propKit() {
+      const list = [], M = new THREE.Matrix4(), st = [], c = new THREE.Color(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
+      const sg = n => BEACH_LITE ? Math.max(4, Math.ceil(n * .62)) : n; const geo = (g, hex, fn) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c.setHex(fn ? fn(g.attributes.position.getX(i), g.attributes.position.getY(i), g.attributes.position.getZ(i), i) : hex); a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.applyMatrix4(M); list.push(g); return K; };
+      const K = {
+        at(x, y, z, rx, ry, rz, f, s = 1) { st.push(M.clone()); M.multiply(new THREE.Matrix4().compose(V.set(x, y, z), Q.setFromEuler(E.set(rx, ry, rz)), S.set(s, s, s))); f(); M.copy(st.pop()); return K; }, geo,
+        box(x, y, z, w, h, d, hex) { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return geo(g, hex); },
+        cyl(x, y, z, r0, r1, h, hex, seg = 8) { const g = new THREE.CylinderGeometry(r1, r0, h, sg(seg)); g.translate(x, y + h / 2, z); return geo(g, hex); },
+        ball(x, y, z, r, hex, sy = 1, seg = 9) { const g = new THREE.SphereGeometry(r, sg(seg), Math.max(4, sg(seg) - 2)); g.scale(1, sy, 1); g.translate(x, y, z); return geo(g, hex); },
+        bar(a, b, r, hex, seg = 6) { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = d.length(), g = new THREE.CylinderGeometry(r, r, l, sg(seg), 1, true); g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()))); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return geo(g, hex); },
+        parts(size) { const by = {}; for (const g of list) { g.computeBoundingBox(); const k = Math.floor((g.boundingBox.min.z + g.boundingBox.max.z) / 2 / size); (by[k] = by[k] || []).push(g); } return Object.values(by).map(l => { list.length = 0; list.push(...l); return K.done(); }); },   // one mesh for each stretch of beach, so what is out of view is not drawn
+        done() { if (!list.length) return null; const m = new THREE.Mesh(mergeGeos(list), shoreMat); for (const g of list) g.dispose(); m.castShadow = true; m.receiveShadow = true; return m; }
+      };
+      return K;
+    }
+    const shoreMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0, side: THREE.DoubleSide });
+
+    // a person, 30 units tall. pose: 'stand', 'wave', 'lie', 'sit'
+    function buildPerson(K, o) {
+      const skin = o.skin, sh = o.shirt, pt = o.pants, leg = (x, r) => K.at(x, 13.5, 0, r, 0, 0, () => K.cyl(0, -7, 0, 1.9, 2.3, 7, pt, 8).cyl(0, -12.6, 0, 1.35, 1.7, 6, skin, 7).ball(0, -12.6, 1, 1.6, skin, .6, 7));
+      const arm = (x, rx, rz) => K.at(x, 22.4, 0, rx, 0, rz, () => K.cyl(0, -4.6, 0, 1.45, 1.7, 5, sh, 7).cyl(0, -9.6, 0, 1.05, 1.25, 5.4, skin, 6).ball(0, -9.8, 0, 1.25, skin, 1, 6));
+      if (o.pose === 'sit') { for (const s of [-1, 1]) K.at(s * 2.1, 2.4, 0, -1.45, 0, 0, () => K.cyl(0, -7, 0, 1.9, 2.3, 7, pt, 8)).at(s * 2.1, 3.4, 6.6, -.5, 0, 0, () => K.cyl(0, -6, 0, 1.3, 1.7, 6.4, skin, 7)); }
+      else { leg(-2.1, o.pose === 'stand' ? .1 : .04); leg(2.1, o.pose === 'stand' ? -.12 : 0); }
+      const y = o.pose === 'sit' ? -11.6 : 0; K.at(0, y, 0, 0, 0, 0, () => {
+        K.ball(0, 13.6, 0, 3.5, pt, .8, 9); K.cyl(0, 13.5, 0, 3.3, 4.2, 9.4, sh, 10); K.ball(0, 22.2, 0, 4.1, sh, .55, 10); K.cyl(0, 23, 0, 1.5, 1.4, 2.6, skin, 7); K.ball(0, 27.3, .2, 3, skin, 1.14, 10);
+        if (o.hat) K.cyl(0, 28.6, 0, 6, 5.6, .6, o.hat, 14).cyl(0, 29, 0, 3.3, 2.8, 2.4, o.hat, 10); else { K.ball(0, 28.2, -.5, 3.2, o.hair, 1.05, 10); if (o.long) K.ball(0, 25.4, -1.9, 2.5, o.hair, 1.5, 8); }
+        if (o.pose === 'wave') { arm(-4.7, 0, -.16); arm(4.7, 0, 2.7); } else if (o.pose === 'lie') { arm(-4.8, 0, -.35); arm(4.8, 0, .35); } else { arm(-4.7, -.2, -.14); arm(4.7, o.pose === 'sit' ? -.5 : .15, .14); }
+      });
+    }
+
+    function buildShoreLife(group, palms) {
+      const K = propKit(), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)], taken = palms.map(p => ({ x: p.px, z: p.pz, r: 16 })), LITE = BEACH_LITE;
+      // places a thing at z and at a distance from the water, if the ground is free there
+      const spot = (z, d, r, tries = 1, dz = 0, dd = 0) => { for (let i = 0; i < tries; i++) { const Z = z + (i ? rnd(-dz, dz) : 0), D = d + (i ? rnd(-dd, dd) : 0), x = shoreCurveX(Z) - D; if (Z < 50 || Z > WORLD_H - 50 || x < 20) continue; if (Math.abs(Z - PIER_Z) < PIER_H * .5 + r + 8 && x > PIER_START_X - r) continue; if (Math.abs(Z - PIER_Z) < 16 + r && x <= PIER_START_X) continue; if (taken.some(q => Math.hypot(q.x - x, q.z - Z) < q.r + r)) continue; taken.push({ x, z: Z, r }); return { x, z: Z, y: beachElevation(x, Z) }; } return null; };
+      const steps = [], path = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.floor(L / 9), a = Math.atan2(z1 - z0, x1 - x0), w = rnd(-18, 18); for (let i = 0; i < n; i++) { const u = i / n, off = Math.sin(u * Math.PI) * w + (i % 2 ? 2.6 : -2.6) + rnd(-.6, .6); steps.push({ x: x0 + (x1 - x0) * u - Math.sin(a) * off, z: z0 + (z1 - z0) * u + Math.cos(a) * off, a }); } };
+      const WOOD = 0x9a7a58, WOODD = 0x6f5439, WHITE = 0xece7dc, CLOTH = [[0xd9523f, WHITE], [0x2b7f8c, WHITE], [0x2f4b7c, WHITE], [0xe58f7c, WHITE], [0x3f8f6b, WHITE]];
+
+      // --- boardwalk from the pier to the back of the beach, with rope posts ---
+      for (let x = -40, i = 0; x < PIER_START_X + 4; x += 6.6, i++) { const y = Math.max(beachElevation(x, PIER_Z) + 1.2, 2), k = (i * 37 % 11) / 11; K.at(x, y, PIER_Z + (k - .5) * 2, 0, (k - .5) * .03, 0, () => K.box(0, 0, 0, 5.6, 1.4, 27, [0xa98a66, 0x9a7a58, 0xb59672, 0x8d6e4e][i * 7 % 4])); if (i % 9 === 4) for (const s of [-1, 1]) { K.cyl(x, y, PIER_Z + s * 16, 1.3, 1.2, 11, WOODD, 7); if (x > 20) K.bar([x, y + 9.5, PIER_Z + s * 16], [x - 29.7, y + 7.2, PIER_Z + s * 16], .45, 0xd8c9a6, 5).bar([x - 29.7, y + 7.2, PIER_Z + s * 16], [x - 59.4, y + 9.5, PIER_Z + s * 16], .45, 0xd8c9a6, 5); } }
+
+      // --- shades with two loungers and a small table ---
+      const umbrella = (r, a, b) => { K.cyl(0, 0, 0, .8, .7, 32, 0xd9d6cf, 7); const n = 16, g = new THREE.ConeGeometry(r, 9, n, 3, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = Math.hypot(p.getX(i), p.getZ(i)) / r, e = Math.atan2(p.getZ(i), p.getX(i)) * 8 / Math.PI; p.setY(i, 31 + 4.6 - q * q * 9 + (q > .95 ? (Math.round(e) & 1 ? -1.1 : .2) : 0)); } const ng = g.toNonIndexed(); ng.computeVertexNormals(); const np = ng.attributes.position, tri = []; for (let i = 0; i < np.count; i += 3) { const X = np.getX(i) + np.getX(i + 1) + np.getX(i + 2), Z = np.getZ(i) + np.getZ(i + 1) + np.getZ(i + 2); tri.push(Math.floor((Math.atan2(Z, X) / (2 * Math.PI) + 1) * 8) & 1 ? a : b); } K.geo(ng, a, (x, y, z, i) => tri[Math.floor(i / 3)]); K.ball(0, 36.4, 0, 1, 0xd9d6cf, 1, 6); };
+      const lounger = (c) => { for (const s of [-1, 1]) K.box(-2, 4.6, s * 4.6, 24, 1, 1, WHITE); for (const x of [-12, -2, 8]) for (const s of [-1, 1]) K.box(x, 2.2, s * 4.6, 1, 4.6, 1, WHITE); K.box(2, 5.4, 0, 18, 1.1, 8.4, c); K.at(-7, 5.4, 0, 0, 0, -.62, () => K.box(-5.4, 0, 0, 11.5, 1.1, 8.4, c).box(-9, 1, 0, 3, 1.4, 6, WHITE)); };
+      const lying = [], sets = LITE ? 9 : 17; for (let i = 0; i < sets; i++) { const sd = i % 2 ? 1 : -1, z = PIER_Z + sd * (150 + Math.floor(i / 2) * 118) + rnd(-16, 16), q = spot(z, 104, 25, 8, 34, 16); if (!q) continue; const [a, b] = CLOTH[i % CLOTH.length], cl = pick([0x3b8c93, 0xc9c3b4, 0xd37a66, 0x6e8fb0]); K.at(q.x, q.y, q.z, 0, rnd(-.16, .16), .05, () => { umbrella(21, a, b); for (const s of [-1, 1]) K.at(4, 0, s * 12, 0, 0, 0, () => lounger(cl)); K.cyl(-3, 0, 0, .6, .6, 7, WHITE, 6).cyl(-3, 7, 0, 3.6, 3.6, .7, WHITE, 12).cyl(-2, 7.7, 1, .7, .9, 2.4, 0xe07a4f, 7); if (i % 3 === 0) { K.at(-1.5, 7.4, -12, 0, Math.PI / 2, 0, () => K.at(0, 0, 0, -1.46, 0, 0, () => buildPerson(K, { pose: 'lie', skin: pick([0xb98560, 0x9c6a45, 0xd9a57c]), shirt: pick([0xd37a66, 0x35707d, 0xf0ebe0]), pants: pick([0x24324a, 0x7c2f2a, 0x2c6b61]), hair: 0x1c1512, long: i % 2 }), .72)); } }); path(q.x - 20, q.z, q.x - 100 - rnd(0, 60), q.z + rnd(-40, 40)); if (i % 2) path(q.x + 24, q.z + rnd(-8, 8), shoreCurveX(q.z) - 14, q.z + rnd(-20, 20)); }
+
+      // --- wooden fishing boats pulled up on the sand, both ends curved high, with nets and floats beside them ---
+      const boat = (L, W, c1, c2) => { const nU = LITE ? 14 : 22, nV = 8, P = (u, v, s) => { const w = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.3)), .62) * W * s, a = v * Math.PI, rise = Math.pow(Math.abs(u), 2.6) * 17; return [u * L, rise + 9 - Math.sin(a) * 8.4 * s * (1 - .45 * u * u), Math.cos(a) * w]; }; for (const s of [1, .84]) { const pos = [], ix = []; for (let i = 0; i <= nU; i++) for (let j = 0; j <= nV; j++) pos.push(...P(i / nU * 2 - 1, j / nV, s)); for (let i = 0; i < nU; i++) for (let j = 0; j < nV; j++) { const o = i * (nV + 1) + j; ix.push(o, o + 1, o + nV + 1, o + 1, o + nV + 2, o + nV + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); K.geo(g, c1, (x, y, z, i) => { const v = i % (nV + 1); return s < 1 ? (v === 0 || v === nV ? c1 : 0x6d5a45) : v === 0 || v === nV ? WHITE : v === 1 || v === nV - 1 ? c2 : c1; }); }
+        for (const s of [0, 1]) for (let i = 0; i < nU; i++) { const a = P(i / nU * 2 - 1, s, .97), d = P((i + 1) / nU * 2 - 1, s, .97); K.bar(a, d, 1.15, c2, 6); } for (const u of [-.5, -.17, .17, .5]) { const w = P(u, 0, .9)[2]; K.box(u * L, P(u, 0, 1)[1] - 2.2, 0, 4.2, .9, w * 2, WOOD); } K.bar([-.5 * L, 11, 3], [.42 * L, 12, -4], .6, 0xb59672, 6); K.bar([.9 * L, 20, 0], [.9 * L, 34, 0], .4, WOODD, 5); K.box(.9 * L - 4, 31, 0, 8, 5, .3, c2); };
+      const nets = []; for (let i = 0; i < (LITE ? 4 : 6); i++) { const q = spot(PIER_Z + [-430, 395, -760, 735, -1080, 1060][i], 62, 36, 14, 90, 8); if (!q) continue; const [a, b] = [[0x21303a, 0xc8503c], [0x28424c, 0x4a9aa0], [0x2b2a2c, 0xd98a52], [0x1f3550, 0xe7e1d2]][i % 4], ry = 1.57 + rnd(-.35, .35); K.at(q.x, q.y - 1.2, q.z, .10, ry, .02, () => boat(37, 11, a, b)); const n = spot(q.z + (i % 2 ? 66 : -66), 96, 16, 8, 30, 12); if (n) { nets.push(n); for (let k = 0; k < 7; k++) { const r = k * .9 + rnd(0, .5), R = 3 + k * 1.5; K.ball(n.x + Math.cos(r) * R, n.y + 1, n.z + Math.sin(r) * R, 1.5, k % 3 ? 0xe07a4f : WHITE, .9, 6); } K.at(n.x - 20, n.y, n.z + 4, 0, .3, 0, () => { K.box(0, 3, 0, 11, 6, 8, 0x3f7f86).box(0, 6.2, 0, 11.6, .9, 8.6, 0x2f6168); K.box(1, 9, 1, 10, 5, 7, 0x9a7a58); }); } path(q.x - 30, q.z, q.x - 90, q.z + 60); }
+
+      // --- lifeguard tower, flags and a ring on a post ---
+      { const q = spot(PIER_Z - 262, 66, 20, 12, 40, 10); if (q) K.at(q.x, q.y, q.z, 0, 0, 0, () => { for (const x of [-9, 9]) for (const z of [-9, 9]) K.bar([x * 1.25, 0, z * 1.25], [x, 24, z], 1.1, WHITE); K.box(0, 24, 0, 25, 1.6, 25, WOOD); for (const z of [-11.5, 11.5]) K.box(0, 32, z, 22, 1, 1, WHITE).box(0, 28, z, 22, 1, 1, WHITE); K.box(-7, 33, 0, 9, 17, 19, 0xd9523f).box(-2.3, 34, 0, .4, 9, 12, 0x24313a); K.at(-4, 43, 0, 0, 0, -.10, () => K.box(0, 0, 0, 24, 1.4, 27, WHITE)); K.at(15, 12, 0, 0, 0, .62, () => { for (const z of [-4, 4]) K.box(0, 0, z, 1.2, 29, 1.2, WOODD); for (let k = -5; k < 6; k++) K.box(0, k * 2.6, 0, 1, .8, 8, WOODD); }); K.cyl(-10, 43, -10, .5, .4, 20, 0xd9d6cf, 6); K.box(-4.5, 60, -10, 11, 6.5, .3, 0xd9523f); }); }
+      for (const [dz, c] of [[-185, 0xd9523f], [205, 0xd9523f], [-560, 0xe9a13c], [610, 0xd9523f]]) { const q = spot(PIER_Z + dz, 30, 4, 4, 24, 3); if (q) { K.cyl(q.x, q.y, q.z, .6, .45, 26, 0xd9d6cf, 6); K.at(q.x, q.y + 23, q.z, 0, .5, 0, () => K.box(5, 0, 0, 10, 6, .3, c).box(5, -3.1, 0, 10, 2.4, .3, WHITE)); } }
+      { const q = spot(PIER_Z + 96, 40, 6, 6, 12, 8); if (q) K.at(q.x, q.y, q.z, 0, 0, 0, () => { K.cyl(0, 0, 0, 1, .9, 17, WOODD, 7).box(.6, 14, 0, 1, 9, 9, WHITE); const g = new THREE.TorusGeometry(3.3, 1, 7, 18); g.rotateY(Math.PI / 2); g.translate(1.8, 14, 0); K.geo(g, 0, (x, y, z) => Math.floor((Math.atan2(y - 14, z) / Math.PI + 1) * 4) & 1 ? WHITE : 0xd9523f); }); }
+
+      // --- huts with a palm leaf roof ---
+      for (const [dz, d, w] of LITE ? [[-330, 205, 1]] : [[-330, 205, 1], [455, 215, .9], [-905, 225, .9]]) { const q = spot(PIER_Z + dz, d, 42, 14, 70, 20); if (!q) continue; K.at(q.x, q.y, q.z, 0, rnd(-.1, .1), 0, () => { K.box(0, 1.6, 0, 62, 2.4, 52, 0xa98a66); for (let k = -5; k <= 5; k++) K.box(k * 5.6, 2.95, 0, .5, .2, 52, WOODD); for (const x of [-26, 26]) for (const z of [-21, 21]) K.cyl(x, 2.5, z, 1.5, 1.3, 34, WOODD, 7); K.box(22, 9.5, 0, 6, 14, 40, 0xb59672).box(23, 17, 0, 11, 1.4, 44, WOODD); for (let k = -3; k <= 3; k++) K.cyl(23, 17.7, k * 5.4, .8, .6, rnd(3, 5), pick([0x3f8f6b, 0xd9523f, 0x2b7f8c, WHITE]), 6); K.box(-24, 15, 0, 2, 24, 40, 0x8d6e4e); for (const s of [-1, 1]) K.at(36, 0, s * 11, 0, 0, 0, () => K.cyl(0, 0, 0, .7, .7, 9, WOODD, 6).cyl(0, 9, 0, 3.6, 3.6, 1, 0xa98a66, 10));
+          for (let t = 0; t < 4; t++) { const n = LITE ? 26 : 44, R = [44, 34, 23, 12][t], g = new THREE.ConeGeometry(R, 13, n, 1, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { const f = 1 + rnd(-.06, .05); p.setXYZ(i, p.getX(i) * f, p.getY(i) - rnd(0, 2.4), p.getZ(i) * f * .88); } g.translate(0, 40 + t * 6.4, 0); const ng = g.toNonIndexed(); ng.computeVertexNormals(); const col = []; for (let i = 0; i < ng.attributes.position.count; i += 3) col.push(pick([0xb39a6b, 0xa1875a, 0xc2aa7b, 0x8f7750, 0xab9265])); K.geo(ng, 0, (x, y, z, i) => col[Math.floor(i / 3)]); } K.ball(0, 64, 0, 3, 0x8f7750, 1, 7); }, w); path(q.x + 42, q.z, q.x + 120, q.z + rnd(-50, 50)); path(q.x + 42, q.z, Math.min(PIER_START_X, q.x + 90), PIER_Z + (dz < 0 ? -20 : 20)); }
+
+      // --- boards, a beach volleyball net, a sandcastle, balls and bags ---
+      { const q = spot(PIER_Z + 300, 168, 14, 10, 60, 16); if (q) { K.bar([q.x, q.y + 9, q.z - 15], [q.x, q.y + 9, q.z + 15], .9, WOODD); for (const s of [-13, 13]) K.cyl(q.x, q.y, q.z + s, .9, .9, 13, WOODD, 6); [[0xe58f7c, WHITE], [0x2b7f8c, WHITE], [WHITE, 0xd9523f], [0x3f8f6b, WHITE]].forEach(([a, b], i) => K.at(q.x + 2.5, q.y + 13, q.z - 9 + i * 6, 0, 0, .16, () => { const g = new THREE.SphereGeometry(1, 12, 12); g.scale(.55, 15, 2.5); K.geo(g, a, (x, y, z) => Math.abs(z) < .5 || Math.abs(y - 4) < 1.4 ? b : a); })); } }
+      if (!LITE) { const q = spot(PIER_Z - 600, 180, 50, 12, 80, 20); if (q) { const y = z => beachElevation(q.x, z); for (const s of [-1, 1]) { const Z = q.z; K.cyl(q.x + s * 34, beachElevation(q.x + s * 34, Z), Z, 1, .9, 27, 0xd9d6cf, 7); } const y0 = beachElevation(q.x, q.z); for (let i = 0; i <= 5; i++) K.bar([q.x - 34, y0 + 16 + i * 2, q.z], [q.x + 34, y0 + 16 + i * 2, q.z], i % 5 ? .18 : .5, WHITE, 4); for (let i = 0; i <= 22; i++) K.bar([q.x - 34 + i * 3.1, y0 + 16, q.z], [q.x - 34 + i * 3.1, y0 + 26, q.z], .16, WHITE, 4); for (const [a, b, w, d] of [[0, 46, 68, 1], [0, -46, 68, 1], [34, 0, 1, 92], [-34, 0, 1, 92]]) K.box(q.x + a, beachElevation(q.x + a, q.z + b) + .5, q.z + b, w, .5, d, 0x2b7f8c); K.ball(q.x + 9, y0 + 2.4, q.z + 22, 2.4, WHITE, 1, 10); } }
+      { const q = spot(PIER_Z - 118, 58, 9, 8, 20, 10); if (q) K.at(q.x, q.y, q.z, 0, .4, 0, () => { const c = 0xc9ae80; K.cyl(0, 0, 0, 9, 7.6, 3, c, 12).cyl(0, 3, 0, 4, 3.4, 5, c, 10); for (let k = 0; k < 4; k++) { const a = k * 1.571 + .78; K.cyl(Math.cos(a) * 5.6, 3, Math.sin(a) * 5.6, 1.7, 1.5, 4.4, c, 8).geo(new THREE.ConeGeometry(2, 2.6, 8).translate(Math.cos(a) * 5.6, 8.6, Math.sin(a) * 5.6), 0xb99c6d); } K.cyl(0, 8, 0, .2, .2, 5, WOODD, 4).box(1.6, 12, 0, 3, 2, .2, 0xd9523f); K.cyl(13, 0, 3, 1.6, 2.2, 4, 0xd9523f, 9); }); }
+      for (const [dz, d, a] of [[-150, 84, 0xd9523f], [330, 72, 0x2b7f8c], [-470, 96, 0x3f8f6b]]) { const q = spot(PIER_Z + dz, d, 4, 8, 40, 16); if (q) { const g = new THREE.SphereGeometry(3.6, 14, 10); g.translate(q.x, q.y + 3.4, q.z); const X = q.x, Z = q.z; K.geo(g, a, (x, y, z) => Math.floor((Math.atan2(z - Z, x - X) / Math.PI + 1) * 3) & 1 ? WHITE : a); } }
+      for (const m of K.parts(470)) group.add(m);
+
+      // --- footprints: small dents that face along each path ---
+      for (let i = 0; i < (LITE ? 4 : 9); i++) { const z = rnd(120, WORLD_H - 220), d = rnd(56, 78); path(shoreCurveX(z) - d, z, shoreCurveX(z + 190) - d - rnd(-8, 12), z + 190); }
+      const ok = steps.filter(s => s.x > 10 && shoreCurveX(s.z) - s.x > 48 && !(Math.abs(s.z - PIER_Z) < 20 && s.x < PIER_START_X)); if (ok.length) { const g = new THREE.CircleGeometry(1, 9); g.rotateX(-Math.PI / 2); const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0x6e5537, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), ok.length), D = new THREE.Object3D(); ok.forEach((s, i) => { D.position.set(s.x, beachElevation(s.x, s.z) + 0.55, s.z); D.rotation.set(0, -s.a, -.08); D.scale.set(2.3, 1, 1.05); D.updateMatrix(); m.setMatrixAt(i, D.matrix); }); m.renderOrder = -1; group.add(m); }
+
+      // --- nets spread out to dry: a fine mesh on the sand ---
+      if (nets.length) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.strokeStyle = '#2f6168'; x.lineWidth = 3; for (const [a, b, d, e] of [[0, 0, 64, 64], [64, 0, 0, 64]]) { x.beginPath(); x.moveTo(a, b); x.lineTo(d, e); x.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 7); t.anisotropy = 4; const nm = new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 1, side: THREE.DoubleSide }); for (const n of nets) { const g = new THREE.PlaneGeometry(42, 30, 12, 9); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = n.x + p.getX(i), Z = n.z + p.getZ(i); p.setXYZ(i, X + Math.sin(Z * .21) * 2.4, beachElevation(X, Z) + .8 + Math.max(0, noiseJS(X * .13, Z * .13) - .45) * 7, Z + Math.sin(X * .17) * 2.4); } g.computeVertexNormals(); group.add(new THREE.Mesh(g, nm)); } }
+
+      // --- creeping beach vines: round leaves close to the sand with a few pink flowers, thicker to the back ---
+      const leaves = [], flowers = []; for (let c = 0; c < (LITE ? 26 : 60); c++) { const z = rnd(60, WORLD_H - 60), d = rnd(190, 430), x0 = shoreCurveX(z) - d; if (x0 < 15 || Math.abs(z - PIER_Z) < 44 || taken.some(q => q.r > 20 && Math.hypot(q.x - x0, q.z - z) < q.r + 20)) continue; for (let r = 0; r < 6; r++) { let a = rnd(0, 6.28), x = x0, Z = z; for (let k = 0; k < 11; k++) { a += rnd(-.5, .5); x += Math.cos(a) * 4.2; Z += Math.sin(a) * 4.2; if (x < 5 || Math.abs(Z - PIER_Z) < 17) break; leaves.push([x + rnd(-2, 2), Z + rnd(-2, 2), rnd(1.9, 3.3)]); if (Math.random() < .07) flowers.push([x, Z]); } } }
+      const scatter = (pts, geo, mat, f) => { if (!pts.length) return; const m = new THREE.InstancedMesh(geo, mat, pts.length), D = new THREE.Object3D(), c = new THREE.Color(); pts.forEach((q, i) => { f(D, c, q); D.updateMatrix(); m.setMatrixAt(i, D.matrix); m.setColorAt(i, c); }); m.receiveShadow = true; group.add(m); };
+      const leaf = new THREE.CircleGeometry(1, 6); leaf.rotateX(-Math.PI / 2); const gm = new THREE.MeshStandardMaterial({ roughness: .7, side: THREE.DoubleSide });
+      scatter(leaves, leaf, gm, (D, c, [x, z, s]) => { D.position.set(x, beachElevation(x, z) + rnd(.8, 2.6), z); D.rotation.set(rnd(-.5, .5), rnd(0, 6), rnd(-.5, .5)); D.scale.set(s, 1, s * rnd(.75, 1)); c.setHSL(rnd(.26, .33), rnd(.34, .5), rnd(.2, .34)); });
+      const fl = new THREE.ConeGeometry(1.5, 1.4, 6, 1, true); fl.rotateX(Math.PI); scatter(flowers, fl, gm, (D, c, [x, z]) => { D.position.set(x, beachElevation(x, z) + 3.4, z); D.rotation.set(rnd(-.3, .3), 0, rnd(-.3, .3)); D.scale.setScalar(rnd(.9, 1.3)); c.setHSL(.87, .5, rnd(.62, .74)); });
+
+      // --- people. The list is also used for the speech bubbles and the small movements ---
+      const skins = [0xb98560, 0x9c6a45, 0x85573a, 0xd9a57c], shirts = [0xd9523f, 0x2b7f8c, 0xf0ebe0, 0x3f8f6b, 0xe58f7c, 0x2f4b7c, 0xc9c3b4, 0x8a5a7d], pants = [0x24324a, 0x4b4438, 0x7c6a50, 0x2c5f66, 0x35363b], who = [-340, -230, -145, 145, 240, 350, -470, 470].concat(LITE ? [] : [-700, 660, -960, 930]);
+      who.forEach((dz, i) => {
+        const q = spot(PIER_Z + dz, 46 + (i % 3) * 20, 7, 40, 50, 22) || { z: PIER_Z + dz, x: shoreCurveX(PIER_Z + dz) - 60, y: beachElevation(shoreCurveX(PIER_Z + dz) - 60, PIER_Z + dz) }, P = propKit(), pose = i === 2 ? 'wave' : i % 4 === 3 ? 'sit' : 'stand';
+        if (pose === 'sit') P.box(0, .5, 3, 13, .7, 24, pick([0x2b7f8c, 0xd37a66, 0xf0ebe0])).box(0, .95, -6, 13, .3, 3, WHITE).box(0, .95, 12, 13, .3, 3, WHITE); buildPerson(P, { pose, skin: skins[i % 4], shirt: shirts[i % 8], pants: pants[i % 5], hair: [0x1c1512, 0x2b1c14, 0x3a2a20][i % 3], long: i % 2, hat: i % 3 === 1 ? 0xd9c79c : 0 });
+        const person = new THREE.Group(); person.position.set(q.x, q.y, q.z); const m = P.done(); person.rotation.y = Math.PI / 2 + rnd(-.5, .5); person.add(m); group.add(person);
+        const el = document.createElement('div'); el.className = 'speech-bubble'; el.style.opacity = '0'; document.getElementById('overlayLayer').appendChild(el);
+        spectators.push({ x: q.x, y: q.z, still: pose === 'sit', bubble: i === 2 ? 'Look at that PETROTH skimmer in the dock!' : '', bubbleTimer: i === 2 ? 4.8 : 0, el }); spectatorMeshes.push(person);
+      });
+    }
+
     let beachMat = null;
     function makeBeachMaterial() {
       if (beachMat) return beachMat;
       const mat = beachMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: makeSandTexture(), roughness: 0.9, metalness: 0.02 });
-      mat.customProgramCacheKey = () => 'petroth_beach_v1';
+      mat.customProgramCacheKey = () => 'petroth_beach_v2';
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uBeachTime = beachTimeUniform;
         sh.vertexShader = sh.vertexShader
@@ -2581,13 +2672,18 @@
               float fresh = 1.0 - smoothstep(runN - 6.0, runN + 6.0, d);
               float damp = (1.0 - smoothstep(6.0, 70.0, d)) * 0.55;
               gWet = clamp(max(fresh, damp), 0.0, 1.0);
-              diffuseColor.rgb *= mix(1.0, 0.60, gWet);
+              diffuseColor.rgb *= mix(vec3(1.0), vec3(0.60, 0.585, 0.56), gWet);
+              // older high-water marks, and coarse shell sand just above them
+              float hw = exp(-pow((d - 74.0 - (bn(vec2(vWP.z * 0.022, 3.0)) - 0.5) * 26.0) / 2.6, 2.0)) + 0.6 * exp(-pow((d - 96.0 - (bn(vec2(vWP.z * 0.017, 9.0)) - 0.5) * 30.0) / 3.4, 2.0));
+              diffuseColor.rgb *= 1.0 - 0.20 * hw * (0.5 + bn(vWP.xz * 0.5));
+              float sp = step(0.972, bh(floor(vWP.xz * 1.1))) * smoothstep(120.0, 60.0, d) * smoothstep(20.0, 50.0, d);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.89, 0.83), sp * 0.6);
 
               // swash foam: lacy leading edge + bubbly trail behind it
               float edge = 1.0 - smoothstep(0.0, 3.5, abs(d - runN));
               float lace = smoothstep(0.35, 0.8, bn(vWP.xz * 0.45 + vec2(tt * 0.2, 0.0)));
               float trail = (1.0 - smoothstep(runN - 16.0, runN - 2.0, d)) * smoothstep(-1.0, 3.0, d)
-                          * smoothstep(0.55, 0.85, bn(vWP.xz * 0.8 - tt * 0.1)) * 0.35;
+                          * (1.0 - smoothstep(0.03, 0.16, abs(bn(vWP.xz * 0.30 + bn(vWP.xz * 0.9) * 0.7 - tt * 0.05) - 0.5))) * smoothstep(0.25, 0.7, bn(vWP.xz * 0.07 + 5.0)) * 0.55;
               float foam = clamp(edge * lace * 0.95 + trail, 0.0, 1.0);
               diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.96, 0.98, 0.97), foam);
 
@@ -2620,10 +2716,10 @@
       const bSea = new Float32Array(bPos.count);
       const cGrass = new THREE.Color(0xa59a58);
       const bCols = new Float32Array(bPos.count * 3);
-      const cDry = new THREE.Color(0xedd19b);
-      const cWarm = new THREE.Color(0xdfb87c);
-      const cWet = new THREE.Color(0x9b784a);
-      const cShallow = new THREE.Color(0xc2a878);
+      const cDry = new THREE.Color(0xdccfbb);
+      const cWarm = new THREE.Color(0xcdbda4);
+      const cWet = new THREE.Color(0x9a8a74);
+      const cShallow = new THREE.Color(0xb3a382);
       const cDeep = new THREE.Color(0x0f3b47);
       const tmp = new THREE.Color();
 
@@ -2639,7 +2735,7 @@
 
         if (dSea < -110) tmp.copy(cDry);
         else if (dSea < -18) tmp.copy(cWarm).lerp(cDry, clamp((-dSea - 18) / 92, 0, 1));
-        else if (dSea < 18) tmp.copy(cWet);
+        else if (dSea < 18) tmp.copy(cWarm).lerp(cWet, ssF(-18, 2, dSea)).lerp(cShallow, ssF(2, 18, dSea));
         else tmp.copy(cShallow).lerp(cDeep, clamp((dSea - 18) / 880, 0, 1));
 
         if (dSea < -200) {
@@ -2938,77 +3034,8 @@
       // 3b. Beach detail: grass, shells, wrack, driftwood, rocks, crabs
       buildBeachDetails(envGroup);
 
-      // 4. 8 Animated 3D Beach Spectators near the Pier & Coast
-      const outfits = [0xf59e0b, 0x10b981, 0xf43f5e, 0xe4e4e7, 0xfb923c, 0x84cc16, 0xfbbf24, 0xf472b6];
-      const hairs = [0x18181b, 0x451a03, 0x713f12, 0x27272a, 0x92400e, 0x1c1917, 0x52525b, 0x78350f];
-      const zOffsets = [-340, -230, -145, 145, 240, 350, -470, 470];
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf3c69f, roughness: 0.65 });
-
-      for (let i = 0; i < 8; i++) {
-        const sz = PIER_Z + zOffsets[i];
-        const sx = shoreCurveX(sz) - 62 - (i % 3) * 28;
-        const sy = 12;
-
-        const towel = new THREE.Mesh(
-          new THREE.BoxGeometry(24, 0.8, 14),
-          new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x10b981 : 0xfb923c, roughness: 0.9 })
-        );
-        towel.position.set(sx - 22, sy - 1, sz + 12);
-        towel.receiveShadow = true;
-        envGroup.add(towel);
-
-        if (i % 2 === 1) {
-          const ug = new THREE.Group();
-          ug.position.set(sx - 26, sy, sz - 12);
-          const pole = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 30, 6), new THREE.MeshStandardMaterial({ color: 0xd4d4d8 }));
-          pole.position.y = 15;
-          ug.add(pole);
-          const canopy = new THREE.Mesh(
-            new THREE.ConeGeometry(22, 10, 8),
-            new THREE.MeshStandardMaterial({ color: i % 4 === 1 ? 0xf59e0b : 0xf43f5e, roughness: 0.75, flatShading: true })
-          );
-          canopy.position.y = 29;
-          canopy.castShadow = true;
-          ug.add(canopy);
-          envGroup.add(ug);
-        }
-
-        const person = new THREE.Group();
-        person.position.set(sx, sy, sz);
-        const shirtMat = new THREE.MeshStandardMaterial({ color: outfits[i], roughness: 0.7 });
-        const pantsMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.8 });
-
-        const legL = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 1.8, 11, 6), pantsMat);
-        legL.position.set(-2.2, 5.5, 0);
-        const legR = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 1.8, 11, 6), pantsMat);
-        legR.position.set(2.2, 5.5, 0);
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.0, 12, 8), shirtMat);
-        torso.position.y = 16; torso.castShadow = true;
-        const head = new THREE.Mesh(new THREE.SphereGeometry(4.2, 10, 10), skinMat);
-        head.position.y = 25.5; head.castShadow = true;
-        const hair = new THREE.Mesh(new THREE.SphereGeometry(4.35, 8, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshStandardMaterial({ color: hairs[i] }));
-        hair.position.y = 26;
-        const armL = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.3, 9, 6), skinMat);
-        armL.position.set(-6, 16, 2); armL.rotation.x = -0.5;
-        const armR = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.3, 9, 6), skinMat);
-        armR.position.set(6, 16, 2); armR.rotation.x = -0.5;
-
-        person.add(legL, legR, torso, head, hair, armL, armR);
-        envGroup.add(person);
-
-        const bubbleEl = document.createElement('div');
-        bubbleEl.className = 'speech-bubble';
-        bubbleEl.style.opacity = '0';
-        document.getElementById('overlayLayer').appendChild(bubbleEl);
-
-        spectators.push({
-          x: sx, y: sz,
-          bubble: i === 2 ? 'Look at that PETROTH skimmer in the dock!' : '',
-          bubbleTimer: i === 2 ? 4.8 : 0,
-          el: bubbleEl
-        });
-        spectatorMeshes.push(person);
-      }
+      // 4. Life on the beach, with the people who talk
+      buildShoreLife(envGroup, palmCoords);
       shoreProps = envGroup.children.filter(o => o !== seabed && o !== waterMesh);
     }
 
@@ -3986,11 +4013,12 @@
       return 'crude';
     }
 
-    // Ocean current: a slow, spatially varying vector field (units / second)
-    const _cur = { x: 0, z: 0 };
+    // Ocean current (units / second): it starts in mid-sea, runs to the shore and dies out in the shallows. Deep water has none
+    const _cur = { x: 0, z: 0 }, CUR_FROM = 2700, CUR_FULL = 2000;
     function currentAt(x, y, t) {
-      _cur.z = mapParams.currentZ * (0.80 + 0.35 * Math.sin(t * 0.045 + y * 0.0021 + x * 0.0007)) + 1.6 * Math.sin(t * 0.031 + x * 0.0016);
-      _cur.x = mapParams.currentX + 2.6 * Math.sin(t * 0.037 + y * 0.0030) + 1.5 * Math.cos(t * 0.023 + x * 0.0018 + 1.3);
+      const s = ssF(CUR_FROM, CUR_FULL, x) * ssF(30, 380, x - shoreCurveX(y));
+      _cur.x = -mapParams.current * s * (0.82 + 0.22 * Math.sin(t * 0.05 + y * 0.0026 + mapParams.phase1));
+      _cur.z = 1.5 * s * Math.sin(t * 0.034 + y * 0.0019 + mapParams.phase2);
       return _cur;
     }
 
@@ -3999,7 +4027,10 @@
       for (const p of oilPatches) {
         const tm = oilTypeOf(p);
         currentAt(p.x, p.y, t);
-        let vx = _cur.x * tm.drift, vz = _cur.z * tm.drift;
+        // every slick comes to rest at its own distance from the beach, so they spread over the shallows and do not line up
+        if (!p.rest) p.rest = 330 + Math.random() * 760;
+        const go = tm.drift * ssF(p.rest, p.rest + 240, p.x - shoreCurveX(p.y));
+        let vx = _cur.x * go, vz = _cur.z * go;
         // soft boundaries: keep slicks off the beach, inside the map and clear of the dock
         const minX = shoreCurveX(p.y) + 300;
         if (p.x < minX) vx += (minX - p.x) * 0.12;
@@ -4012,6 +4043,10 @@
           const R = kI === 2 ? STATION_SIZE * 0.5 + p.radius + 90 : 300;
           const dd = dist(p.x, p.y, kr.cx, kr.cz);
           if (dd < R) { const k = (R - dd) * 0.10 / (dd || 1); vx += (p.x - kr.cx) * k; vz += (p.y - kr.cz) * k; }
+        }
+        for (const q of oilPatches) {   // slicks that meet slide apart instead of stacking up
+          const dx = p.x - q.x, dz = p.y - q.y, lim = (p.radius + q.radius) * 0.9, d2 = dx * dx + dz * dz;
+          if (q !== p && d2 < lim * lim && d2 > 0.01) { const d = Math.sqrt(d2), k = (lim - d) * 0.08 / d; vx += dx * k; vz += dz * k; }
         }
         p.x += vx * dt;
         p.y = clamp(p.y + vz * dt, 100, WORLD_H - 100);
@@ -4060,8 +4095,7 @@
       mapParams.amp2 = 12 + Math.random() * 18;
       mapParams.freq2 = 0.005 + Math.random() * 0.003;
       mapParams.phase2 = Math.random() * Math.PI * 2;
-      mapParams.currentZ = (Math.random() < 0.5 ? 1 : -1) * (4.5 + Math.random() * 5.0);
-      mapParams.currentX = (Math.random() - 0.5) * 5.0;
+      mapParams.current = 5.5 + Math.random() * 4.5;
 
       mlHazards = [];
       syncMLVisuals();
@@ -5332,9 +5366,9 @@
       // Gentle Mid-Sea Ocean Current Drifting Debris & Oil
       for (const ob of obstacles) {
         if (!ob.drifts) continue;
-        ob.y += mapParams.currentZ * dt;
-        if (ob.y > WORLD_H - 120) ob.y = 130;
-        if (ob.y < 120) ob.y = WORLD_H - 130;
+        if (!ob.rest) ob.rest = 520 + Math.random() * 1000;
+        currentAt(ob.x, ob.y, state.time); const go = ssF(ob.rest, ob.rest + 240, ob.x - shoreCurveX(ob.y));
+        ob.x += _cur.x * go * dt; ob.y = clamp(ob.y + _cur.z * go * dt, 120, WORLD_H - 120);
         if (station) {   // drifting debris is shoved around the anchored station
           const dx = ob.x - station.x, dz = ob.y - station.y;
           const lim = (STATION_SIZE * 0.5 + ob.radius + 40) * 1.15;
@@ -5868,7 +5902,7 @@
       for (let i = 0; i < spectators.length; i++) {
         const sp = spectators[i];
         const pm = spectatorMeshes[i];
-        if (pm) pm.rotation.y = Math.atan2(craft.x - sp.x, craft.y - sp.y);
+        if (pm && !sp.still) { const d = Math.atan2(craft.x - sp.x, craft.y - sp.y) - pm.rotation.y; pm.rotation.y += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(1, dt * 2.5); pm.rotation.z = Math.sin(state.time * 1.1 + i * 1.7) * 0.018; }
         if (sp.bubbleTimer > 0) {
           sp.bubbleTimer -= dt;
           proj.set(sp.x, 42, sp.y).project(camera);
@@ -6026,7 +6060,7 @@
       const arrow = document.getElementById('currentArrow'), val = document.getElementById('currentVal');
       if (!arrow || !val) return;
       arrow.style.transform = `rotate(${Math.atan2(c.z, c.x)}rad)`;
-      val.textContent = `Current ${(Math.hypot(c.x, c.z) * 0.3).toFixed(1)} kn`;
+      const kn = Math.hypot(c.x, c.z) * 0.3; arrow.style.opacity = kn < 0.15 ? 0.25 : 1; val.textContent = kn < 0.15 ? 'No current' : `Current ${kn.toFixed(1)} kn`;
       const sb = document.getElementById('stationBtn');
       if (sb) {
         if (!save.upgrades.stationOwned) sb.style.display = 'none';
@@ -6137,15 +6171,18 @@
     // Slow graphics: lower the render resolution one step at a time, and undo it if it brings no real gain
     function tuneQuality(ms) {
       const Q = QUALITY;
-      if (Q.done || ms > 250) return;
+      if (ms > 250) return;
       if (Q.wait > 0) { Q.wait -= ms; return; }
-      Q.sum += ms; Q.n++;
-      if (Q.n < 90) return;
-      const avg = Q.sum / Q.n; Q.sum = 0; Q.n = 0;
+      Q.ms.push(ms);
+      if (Q.ms.length < 90) return;
+      const avg = Q.ms.sort((a, b) => a - b)[45]; Q.ms = [];   // the middle value, so a few slow frames do not count
       const set = (pr) => { renderer.setPixelRatio(pr); if (postFX) postFX.resize(); Q.wait = 400; };
       if (Q.prev && avg > Q.prev.avg * 0.92) { set(Q.prev.pr); Q.done = true; return; }   // not the graphics card's fault
-      if (avg <= 24) { Q.prev = null; return; }
-      const pr = renderer.getPixelRatio();
+      if (avg <= 24) Q.prev = null;
+      const pr = renderer.getPixelRatio(), top = Math.min(window.devicePixelRatio || 1, Q.max);
+      if (avg < 17.6 && pr < top - 0.01) { if (++Q.ok >= Q.need) { Q.ok = 0; Q.need = Math.min(Q.need * 2, 80); Q.prev = null; Q.done = false; set(Q.steps.slice().reverse().concat(top).find(v => v > pr + 0.01) || top); } return; }   // smooth again for a while: sharpen one step
+      Q.ok = 0;
+      if (Q.done || avg <= 24) return;
       const next = Q.steps.find(s => s < pr - 0.01);
       if (!next) { Q.done = true; return; }
       Q.prev = { avg, pr }; set(next);
