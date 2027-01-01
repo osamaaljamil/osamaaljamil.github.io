@@ -82,6 +82,7 @@ dl{margin:0 0 14px}dl div{padding:10px 0;border-top:1px solid rgba(255,255,255,.
 @media(pointer:coarse) and (max-height:480px){#look{right:auto;left:50%;transform:translateX(-50%);bottom:calc(26px + var(--sb))}}
 #more{display:none}@media(pointer:coarse),(max-width:559px){#more{display:flex;align-items:center;gap:10px;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);min-height:48px;padding:0 18px 0 22px;border-radius:24px;background:var(--gr);color:#17191b;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.45);transition:opacity .3s,visibility .3s}#more svg{animation:nudge 1.5s ease-in-out infinite}.stop #more{opacity:0;visibility:hidden}}@media(pointer:coarse) and (max-height:480px){#more{left:auto;right:calc(14px + var(--sr));bottom:calc(16px + var(--sb));transform:none}}@keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+#load.fail{place-content:safe center;background:radial-gradient(120% 90% at 50% 0,#20262b,#0b0d0f 62%,#050607);overflow:auto}#nolab{display:grid;gap:16px;justify-items:center;width:min(460px,100%)}#nolab .nm{font-weight:600;font-size:15px;color:var(--dim)}#nolab .why{font-weight:600;font-size:clamp(24px,5.6vw,32px);line-height:1.2;max-width:none;text-wrap:balance}#nolab .tip{color:var(--dim);margin:10px auto 0;max-width:40ch;text-wrap:pretty}#nolab .go{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px}#nolab .btn{min-height:50px;border-radius:25px;font-size:16px}#nolab .btn.main{grid-column:1/-1}#nolab .btn:nth-child(2):nth-last-child(3){grid-column:1/-1}#nolab .ml a{display:inline-block;padding:10px 0}.flat #load,.flat #ui,.flat #tut,.flat #gl{display:none}.flat #phone{background:#0c0c0c;pointer-events:auto}.flat #phonex{top:calc(62px + var(--st));right:calc(14px + var(--sr))}
 @media(scripting:none){#sea{display:none}#load noscript{display:grid;gap:14px;justify-items:center}}
 @media print{html,body{background:#fff;color:#000}body>*{display:none!important}body>.sr{display:block!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -90,7 +91,7 @@ dl{margin:0 0 14px}dl div{padding:10px 0;border-top:1px solid rgba(255,255,255,.
 <body>
 <header class="sr"><h1>S. M. Osama Al Jamil</h1><p>Industrial and Production Engineering, Ahsanullah University of Science and Technology (AUST), Dhaka</p><p>Final-year student with hands-on machining experience, looking for a production or manufacturing role in the automotive sector.</p><p><a href="mailto:osama.al.jamil.ipe@gmail.com" tabindex="-1">osama.al.jamil.ipe@gmail.com</a>, <a href="https://www.linkedin.com/in/osama-al-jamil-9243733ba" tabindex="-1">LinkedIn</a>, <a href="https://github.com/osamaaljamil" tabindex="-1">GitHub</a></p></header>
 <canvas id="gl" role="img" aria-label="Osama Al Jamil's lab in 3D. Use the list of stops to open each part."></canvas>
-<div id="load" role="progressbar" aria-label="Osama Al Jamil's lab is loading" aria-valuemin="0" aria-valuemax="100"><canvas id="sea"></canvas><p id="note" hidden>Visits are counted: country, device, time and places opened. No names.</p><noscript><b>Osama Al Jamil</b><p>Industrial and Production Engineering, Ahsanullah University of Science and Technology (AUST), Dhaka</p><p>The 3D lab needs JavaScript.</p><p><a href="mailto:osama.al.jamil.ipe@gmail.com">osama.al.jamil.ipe@gmail.com</a><br><a href="https://www.linkedin.com/in/osama-al-jamil-9243733ba">LinkedIn</a><br><a href="https://github.com/osamaaljamil">GitHub</a></p></noscript></div>
+<div id="load" role="progressbar" aria-label="Osama Al Jamil's lab is loading" aria-valuemin="0" aria-valuemax="100"><canvas id="sea"></canvas><p id="note" hidden>Visits are counted: country, device, time and places opened. No names.</p><noscript><b>Osama Al Jamil</b><p>Industrial and Production Engineering, Ahsanullah University of Science and Technology (AUST), Dhaka</p><p>The 3D lab needs JavaScript.</p><p><a href="Osama_Al_Jamil_CV.pdf" download="Osama_Al_Jamil_CV.pdf">Download CV</a><br><a href="mailto:osama.al.jamil.ipe@gmail.com">osama.al.jamil.ipe@gmail.com</a><br><a href="https://www.linkedin.com/in/osama-al-jamil-9243733ba">LinkedIn</a><br><a href="https://github.com/osamaaljamil">GitHub</a></p></noscript></div>
 <div id="fade"></div>
 <div id="ui">
   <div id="hots"></div><div id="ring"></div><div id="cross"></div><div id="joy"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M48 15l6-6 6 6M48 93l6 6 6-6M15 48l-6 6 6 6M93 48l6 6-6 6" stroke-width="2.5"/></svg><i></i><b>Walk</b></div><div id="look"><svg viewBox="0 0 58 36" aria-hidden="true"><path d="M12 8L3 18l9 10M46 8l9 10-9 10M3 18h52"/></svg>Drag here to look</div>
@@ -112,21 +113,21 @@ dl{margin:0 0 14px}dl div{padding:10px 0;border-top:1px solid rgba(255,255,255,.
 <p id="tutg"><canvas id="teasec" aria-hidden="true"></canvas><b class="sr">Oil on the loose.</b><span>It ran off into the lab, and it's scared of you. Follow the arcade music.</span></p>
 <div class="act"><button type="button" class="btn main" id="tutok">OK, enter the lab</button><button type="button" class="btn" id="tutt">Guided tour</button><button type="button" class="btn" id="tutp">Open phone</button><p class="pcx">Esc gives your mouse back. Click to look around again.</p></div></div></div></section>
 <section id="phone" role="dialog" hidden aria-label="Phone: summary portfolio"><div id="phones"></div><button type="button" class="btn glass" id="phonex" aria-label="Put the phone away"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></section>
-<section id="sheet" role="dialog" aria-modal="true" hidden aria-label="Viewer"><div id="sheeta"><img id="sheetimg" alt=""><video id="sheetvid" controls muted loop playsinline hidden></video></div><div id="sheetb"><div><h2 id="sheett"></h2><p id="sheetd"></p></div><nav><button type="button" class="btn sq" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" class="btn sq" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="btn" id="sheet3"></button><button type="button" class="btn" id="sheetn">Next</button><button type="button" class="btn main" id="sheetx">Close</button></nav></div></section>
+<section id="sheet" role="dialog" aria-modal="true" hidden aria-label="Viewer"><div id="sheeta"><video id="sheetvid" controls muted loop playsinline hidden></video></div><div id="sheetb"><div><h2 id="sheett"></h2><p id="sheetd"></p></div><nav><button type="button" class="btn sq" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" class="btn sq" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="btn" id="sheet3"></button><button type="button" class="btn" id="sheetn">Next</button><button type="button" class="btn main" id="sheetx">Close</button></nav></div></section>
 <section id="game" role="dialog" aria-modal="true" hidden aria-label="Mini game"><div id="gameb"><span>Shallow Shore Skimmer</span><button type="button" class="btn" id="gamex">Back to the lab</button></div></section>
-<script src="js/tab.js?v=6"></script><script src="js/data.js?v=9"></script><script src="js/tease.js?v=7"></script><script src="js/load.js?v=5"></script>
+<script src="js/tab.js?v=6"></script><script src="js/data.js?v=9"></script><script src="js/tease.js?v=7"></script><script src="js/load.js?v=6"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script>if(!window.THREE||!window.gsap)document.getElementById('load').innerHTML='<p>The 3D library could not load. Check the connection and reload the page.</p><p><a href="mailto:osama.al.jamil.ipe@gmail.com">osama.al.jamil.ipe@gmail.com</a></p>';</script>
+<script>if(!window.THREE||!window.gsap)LOADING.fail('The 3D library could not load.',{tip:'Check the connection and reload the page. The CV and the profiles work without it.',again:1})</script>
 <script src="js/petro.js?v=8"></script>
 <script src="js/room.js?v=14"></script>
-<script src="js/engine.js?v=21"></script>
+<script src="js/engine.js?v=22"></script>
 <script src="js/boards.js?v=14"></script>
 <script src="js/scene.js?v=15"></script>
 <script src="js/laptop.js?v=6"></script>
-<script src="js/phone.js?v=7"></script>
+<script src="js/phone.js?v=8"></script>
 <script src="js/sound.js?v=7"></script>
-<script src="js/lab.js?v=14"></script>
+<script src="js/lab.js?v=15"></script>
 </body>
 </html>

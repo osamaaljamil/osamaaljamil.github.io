@@ -53,8 +53,17 @@ const LOADING = (() => {
     const src = `const f=(${film})();f.over=()=>postMessage(1);const go=ms=>{f.step(ms);requestAnimationFrame(go)};onmessage=e=>{const[k,...a]=e.data;f[k](...a);if(k==='init'){f.step(performance.now());requestAnimationFrame(go)}}`, url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), w = new Worker(url);
     const o = cv.transferControlToOffscreen(); w.onmessage = over; w.postMessage(['init', o, ...dims()], [o]); post = (...a) => w.postMessage(a); kill = () => { w.terminate(); URL.revokeObjectURL(url); };
   } catch (_) { const f = film(); let run = 1; f.over = over; f.init(cv, ...dims()); const go = ms => { if (!run) return; f.step(ms); requestAnimationFrame(go); }; go(performance.now()); post = (k, ...a) => f[k](...a); kill = () => run = 0; }
+  /* The lab cannot be shown. The page says why and offers the rest of the portfolio: the 2D page, the CV and the profiles. It needs nothing but this file, so it also works when the 3D library is missing. */
+  let dead = false; const stop = () => { removeEventListener('resize', fit); kill(); cv.remove(); };
+  const fail = (why, o = {}) => {
+    dead = true; stop(); ['role', 'aria-label', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow'].forEach(a => el.removeAttribute(a)); el.classList.remove('gone'); el.classList.add('fail');
+    el.innerHTML = '<div id="nolab"><p class="nm">S. M. Osama Al Jamil</p><div role="alert"><p class="why"></p><p class="tip"></p></div><div class="go"></div><p class="ml"><a href="mailto:osama.al.jamil.ipe@gmail.com">osama.al.jamil.ipe@gmail.com</a></p></div>'; el.querySelector('.why').textContent = why; el.querySelector('.tip').textContent = o.tip || ''; el.querySelector('.tip').hidden = !o.tip;
+    const go = el.querySelector('.go'), add = (t, u, f) => { const b = document.createElement(u ? 'a' : 'button'); b.className = 'btn' + (go.children.length ? '' : ' main'); b.textContent = t; if (u) b.href = u; else { b.type = 'button'; b.onclick = () => f(b); } go.append(b); return b; };
+    if (o.again && !o.flat) add('Reload the page', '', () => location.reload()); if (o.flat) add('Open 2D portfolio', '', o.flat); if (o.again && o.flat) add('Reload the page', '', () => location.reload());
+    add('Download CV', 'Osama_Al_Jamil_CV.pdf').download = 'Osama_Al_Jamil_CV.pdf'; for (const [t, u] of [['LinkedIn', 'https://www.linkedin.com/in/osama-al-jamil-9243733ba'], ['GitHub', 'https://github.com/osamaaljamil']]) { const a = add(t, u); a.target = '_blank'; a.rel = 'noopener'; }
+  };
   const fit = () => post('size', ...dims()); addEventListener('resize', fit);
-  return { set: p => { post('goal', p); el.setAttribute('aria-valuenow', Math.round(p * 100)); },
+  return { fail, set: p => { if (dead) return; post('goal', p); el.setAttribute('aria-valuenow', Math.round(p * 100)); },
     // the last stretch: the skimmer runs to the far side, then the lab may show
     end: () => { post('end'); return Promise.race([done, new Promise(r => setTimeout(r, 1800))]); }, close: () => { removeEventListener('resize', fit); setTimeout(() => { kill(); cv.remove(); }, 700); } };
 })();

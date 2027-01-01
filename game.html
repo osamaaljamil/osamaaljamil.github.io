@@ -974,17 +974,8 @@
       h: 220
     };
 
-    // AUXILIARY RECTANGULAR SWARM DOCKING BAY BESIDE MAIN DOCK
-    const SWARM_DOCK = {
-      minX: 665,
-      maxX: 815,
-      minZ: 1545,
-      maxZ: 1685,
-      cx: 740,
-      cz: 1615,
-      w: 150,
-      h: 140
-    };
+    // THE SWARM STATION: same left and right edge as the main dock, joined to its lower arm
+    const SWARM_DOCK = { minX: 650, maxX: 838, minZ: 1474, maxZ: 1696, cx: 744, cz: 1585, w: 188, h: 222 };
 
     const GRID_CELL = 90;
     const GRID_COLS = Math.ceil(WORLD_W / GRID_CELL);
@@ -1437,7 +1428,7 @@
             costmap[idx] = 999;
           } else if (wx < PIER_END_X + 22 && Math.abs(wy - PIER_Z) < PIER_H * 0.5 + 22) {
             costmap[idx] = 999;
-          } else if (SOLID_BERTH.some(q => wx > q.minX - 30 && wx < q.maxX && Math.abs(wy - (q.minZ + q.maxZ) / 2) < 46)) costmap[idx] = 999;   // the floating arms of the dock
+          } else if (SOLID_BERTH.some(q => wx > q.minX - 30 && wx < q.maxX + (q.maxZ - q.minZ > 100 ? 40 : 0) && Math.abs(wy - (q.minZ + q.maxZ) / 2) < (q.maxZ - q.minZ) / 2 + 34)) costmap[idx] = 999;   // the floating arms of the dock
           else if (station && inRect(wx, wy, station.hull)) costmap[idx] = 700;
         }
       }
@@ -3102,8 +3093,8 @@
       [
         [DOCK_RECT.minX, DOCK_RECT.minZ],
         [DOCK_RECT.maxX, DOCK_RECT.minZ],
-        [DOCK_RECT.minX, DOCK_RECT.maxZ],
-        [DOCK_RECT.maxX, DOCK_RECT.maxZ]
+        [DOCK_RECT.minX, 1732],
+        [DOCK_RECT.maxX, 1732]
       ].forEach(([bx, bz]) => {
         const post = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 5.2, 18, 10), darkMetal);
         post.position.set(bx, 6, bz);
@@ -3118,22 +3109,7 @@
 
       buildShoreBerth();
 
-      // Auxiliary Rectangular Swarm Docking Bay (beside main dock)
-      const swMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45, depthWrite: false });
-      const swFrame = new THREE.LineLoop(
-        new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(SWARM_DOCK.minX, 1.2, SWARM_DOCK.minZ),
-          new THREE.Vector3(SWARM_DOCK.maxX, 1.2, SWARM_DOCK.minZ),
-          new THREE.Vector3(SWARM_DOCK.maxX, 1.2, SWARM_DOCK.maxZ),
-          new THREE.Vector3(SWARM_DOCK.minX, 1.2, SWARM_DOCK.maxZ)
-        ]),
-        new THREE.LineBasicMaterial({ color: 0xf59e0b })
-      );
-      scene.add(swFrame);
-      const swPad = new THREE.Mesh(new THREE.PlaneGeometry(SWARM_DOCK.w, SWARM_DOCK.h), swMat);
-      swPad.rotation.x = -Math.PI / 2;
-      swPad.position.set(SWARM_DOCK.cx, 0.8, SWARM_DOCK.cz);
-      scene.add(swPad);
+      buildSwarmBase();
     }
 
     // =========================================================================
@@ -3228,7 +3204,7 @@
         // Strip the placeholder hull/roller/props, keep LED, scanner cone and outrigger booms
         const keep = new Set([o.led, o.scanCone, o.outStarboard.group, o.outPort.group]);
         for (const ch of [...o.group.children]) if (!keep.has(ch)) o.group.remove(ch);
-        o.group.add(cad);
+        o.group.add(cad); makeDroneModel(cad.parent, new THREE.Vector3(-ROLLER_CX * CAD_SCALE, (ROLLER_CY - CAD_WATERLINE) * CAD_SCALE, 0), [rollerPivot], [o.led, o.scanCone, o.outStarboard.group, o.outPort.group]);
         o.led.position.set(-3, 21.5, 0);
         o.roller = rollerPivot;
         o.rollerSign = -1;   // CAD group is turned 180deg about Y, which flips the roller's spin axis
@@ -3241,7 +3217,7 @@
 
     function buildPetroth3D() {
       const o = buildPetroth3DLegacy();
-      upgradePetrothModel(o);
+      makeDroneModel(o.group, o.roller.position, [o.roller], [o.led, o.scanCone, o.outStarboard.group, o.outPort.group]); upgradePetrothModel(o);
       return o;
     }
 
@@ -3586,31 +3562,6 @@
       };
     }
 
-    function buildSwarm3D() {
-      const g = new THREE.Group();
-      const { geos, mats } = UnityAssets;
-      [-8.5, 8.5].forEach(zOff => {
-        const hull = new THREE.Mesh(geos.swarmHull, mats.swarmHull);
-        hull.position.set(0, 6.2, zOff); hull.castShadow = true; g.add(hull);
-        const shroud = new THREE.Mesh(geos.swarmShroud, mats.swarmAmber);
-        shroud.position.set(-14.5, 4.2, zOff); g.add(shroud);
-      });
-      const deck = new THREE.Mesh(geos.swarmDeck, mats.swarmTrim);
-      deck.position.set(-2, 6.8, 0); g.add(deck);
-      const glass = new THREE.Mesh(geos.swarmGlass, mats.swarmGlass);
-      glass.position.set(-2, 9.5, 0); g.add(glass);
-      const oilMesh = new THREE.Mesh(geos.swarmOil, mats.swarmOil);
-      oilMesh.position.set(-2, 7.2, 0); oilMesh.scale.set(1, 0.05, 1); g.add(oilMesh);
-      const roller = new THREE.Mesh(geos.swarmRoller, mats.swarmRoller);
-      roller.position.set(13, 4.5, 0); g.add(roller);
-      const dome = new THREE.Mesh(geos.swarmDome, mats.bridgeWhite);
-      dome.position.set(-7.5, 12.8, 0); g.add(dome);
-      const beacon = new THREE.Mesh(geos.swarmBeacon, mats.swarmBeacon);
-      beacon.position.set(-7.5, 14.5, 0); g.add(beacon);
-      scene.add(g);
-      return { group: g, oilMesh, roller, beacon };
-    }
-
     function buildObstacle3D(ob) {
       const g = new THREE.Group();
       g.position.set(ob.x, 0, ob.y);
@@ -3784,14 +3735,12 @@
       S.cyl(X0 + 8, Y, PIER_Z - 30, .8, .5, 46, C.steel, 6); P.at(X0 + 8, Y + 40, PIER_Z - 30, 0, .25, 0, () => P.box(9, 0, 0, 17, 10, .5, C.teal).box(9, 0, .4, 17, 2.4, .3, C.white)); P.box(X0 + 42, Y + 4.6, PIER_Z - 10.5, 22, 1, 6, C.wood).box(X0 + 42, Y + 8.4, PIER_Z - 14, 22, 4, .8, C.wood); for (const s of [-9, 9]) P.box(X0 + 42 + s, Y + 2, PIER_Z - 10.5, 1.2, 4.4, 5.4, C.dark);
       crewman(P, 560, Y, PIER_Z - 4, 1.2, 'stand', 0, .72); crewman(P, X1 - 20, Y, PIER_Z + 30, 1.5, 'wave', 1, .72); if (!LITE) crewman(P, X0 + 44, Y - 2.4, PIER_Z - 10, 0, 'sit', 2, .72);
       // tyres on the mooring posts
-      for (const x of [DOCK_RECT.minX, DOCK_RECT.maxX]) for (const z of [DOCK_RECT.minZ, DOCK_RECT.maxZ]) { ring(P, x, 3, z, 7, 2.4, C.black, 'y'); ring(P, x, 9, z, 5.1, .9, C.white, 'y'); }
-      // drone pads: five numbered floats in a row with a charging bar
-      const D = SWARM_DOCK; P.box(D.minX - 1, 3, D.cz, 9, 5, D.h - 22, C.dark).box(D.minX - 1, 5.8, D.cz, 9, .8, D.h - 22, C.deck); for (let i = 0; i < 5; i++) { const z = D.minZ + 22 + i * 24; P.box(D.minX - 1, 9, z, 4, 6, 5, C.white).box(D.minX + 1.4, 9, z, .6, 3.4, 3.4, C.teal); } for (const [x, z] of [[D.maxX, D.minZ], [D.maxX, D.maxZ], [D.minX, D.minZ], [D.minX, D.maxZ]]) P.cyl(x, -1, z, 5, 4, 7, C.orange, 11).cyl(x, 6, z, 3.4, .9, 5, C.white, 9);
+      for (const x of [DOCK_RECT.minX, DOCK_RECT.maxX]) for (const z of [DOCK_RECT.minZ, 1732]) { ring(P, x, 3, z, 7, 2.4, C.black, 'y'); ring(P, x, 9, z, 5.1, .9, C.white, 'y'); }
       for (const K of [P, S]) { const m = K.done(); if (m) pier.add(m); }
     }
 
     // ---- the guided berth: lights lead the boat in, two arms hold it, a hose takes the oil and a plug charges it ----
-    const BERTH = { minX: 662, maxX: 824, minZ: 1350, maxZ: 1450 }, SOLID_BERTH = [{ minX: 650, maxX: 838, minZ: 1326, maxZ: 1350 }, { minX: 650, maxX: 838, minZ: 1450, maxZ: 1474 }];
+    const BERTH = { minX: 662, maxX: 824, minZ: 1350, maxZ: 1450 }, SOLID_BERTH = [{ minX: 650, maxX: 838, minZ: 1326, maxZ: 1350 }, { minX: 650, maxX: 838, minZ: 1450, maxZ: 1474 }, { minX: 650, maxX: 838, minZ: 1474, maxZ: 1696 }];
     const BERTH_LIFT = true;   // the shore berth lifts a damaged boat out of the water
     let shoreBerth = null;
     // the floating arms of the dock and the hull of the mid-sea station: a boat slides along them and takes no damage
@@ -3874,6 +3823,153 @@
       // the board: how full, how charged, how healthy
       const r = [clamp(craft.oil / getMaxOilCap(), 0, 1), craft.battery / 100, craft.integrity / 100 * (craft.damagedParts.length ? .6 : 1)], txt = !held ? (inRect(craft.x, craft.y, BERTH) ? 'READY TO GO' : 'BERTH FREE') : oil ? 'UNLOADING' : fix ? 'REPAIRING' : 'CHARGING', key = txt + r.map(q => Math.round(q * 50)).join();
       if (key !== B.said) { B.said = key; const q = B.cv.getContext('2d'); q.fillStyle = '#0c2029'; q.fillRect(0, 0, 384, 230); q.strokeStyle = work ? '#ffb05d' : '#5dffc0'; q.lineWidth = 8; q.strokeRect(5, 5, 374, 220); q.textBaseline = 'middle'; q.font = '800 38px Inter, sans-serif'; q.fillStyle = work ? '#ffb05d' : '#5dffc0'; q.fillText(txt, 24, 42); q.font = '700 32px Inter, sans-serif'; [['OIL', '#ff9a5d'], ['POWER', '#5dffc0'], ['HULL', '#7fd4ff']].forEach(([a, c], i) => { const Y = 94 + i * 48; q.fillStyle = '#eafff9'; q.fillText(a, 24, Y); q.fillStyle = '#21404c'; q.fillRect(170, Y - 14, 188, 28); q.fillStyle = c; q.fillRect(170, Y - 14, 188 * r[i], 28); }); B.tex.needsUpdate = true; }
+    }
+
+    // ---- the swarm drone: a small PETROTH. Its model is made from the main boat's own model, so both always look the same ----
+    const DRONE_SIZE = 0.62, droneParts = { ready: false, users: [] };
+    // joins all parts of a boat into one light mesh: what lies under water is left out, and points closer together than one can see become one
+    function shrinkBoat(root, pick, at, gold) {
+      root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), M = new THREE.Matrix4(), N = new THREE.Matrix3(), v = new THREE.Vector3(), n = new THREE.Vector3(), cell = BEACH_LITE ? 0.8 : 0.44, pos = [], nor = [], col = [], cnt = [], ix = [], seen = new Map();
+      root.traverse(o => {
+        if (!o.isMesh || !pick(o) || o.material.transparent) return; M.multiplyMatrices(inv, o.matrixWorld); N.getNormalMatrix(M); const g = o.geometry, P = g.attributes.position, Q = g.attributes.normal, c = o.material.color, light = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b, paint = gold && light > 0.5 ? new THREE.Color(0xe9ab35) : c, id = [], L = g.index ? g.index.count : P.count;
+        for (let i = 0; i < P.count; i++) {
+          v.fromBufferAttribute(P, i).applyMatrix4(M).sub(at); n.fromBufferAttribute(Q, i).applyMatrix3(N).normalize(); const k = Math.round(v.x / cell) + ',' + Math.round(v.y / cell) + ',' + Math.round(v.z / cell) + ',' + Math.round(n.x * 1.1) + Math.round(n.y * 1.1) + Math.round(n.z * 1.1) + paint.getHex();
+          let j = seen.get(k); if (j === undefined) { j = cnt.length; seen.set(k, j); cnt.push(0); pos.push(0, 0, 0); nor.push(0, 0, 0); col.push(paint.r, paint.g, paint.b); } cnt[j]++; pos[j * 3] += v.x; pos[j * 3 + 1] += v.y; pos[j * 3 + 2] += v.z; nor[j * 3] += n.x; nor[j * 3 + 1] += n.y; nor[j * 3 + 2] += n.z; id.push(j);
+        }
+        for (let i = 0; i < L; i += 3) { const [a, b, d] = [0, 1, 2].map(k => id[g.index ? g.index.getX(i + k) : i + k]); if (a !== b && b !== d && a !== d) ix.push(a, b, d); }
+      });
+      for (let j = 0; j < cnt.length; j++) { for (let k = 0; k < 3; k++) pos[j * 3 + k] *= DRONE_SIZE / cnt[j]; const l = Math.hypot(nor[j * 3], nor[j * 3 + 1], nor[j * 3 + 2]) || 1; for (let k = 0; k < 3; k++) nor[j * 3 + k] /= l; }
+      const low = -at.y * DRONE_SIZE - 0.3, out = [], once = new Set(); for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]], key = t.slice().sort((a, b) => a - b).join(); if (once.has(key) || Math.max(...t.map(j => pos[j * 3 + 1])) < low) continue; once.add(key); out.push(...t); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(out); return g;
+    }
+    // called once with the simple boat, and again as soon as the real model is unpacked
+    function makeDroneModel(root, hub, rollers, skip) {
+      const inHub = o => { for (let p = o; p; p = p.parent) if (rollers.includes(p)) return true; return false; }, out = o => { for (let p = o; p; p = p.parent) if (skip.includes(p)) return true; return false; }, zero = new THREE.Vector3();
+      for (const gold of [false, true]) droneParts[gold] = { body: shrinkBoat(root, o => !inHub(o) && !out(o), zero, gold), roller: shrinkBoat(root, o => inHub(o), hub, false) };
+      const B = droneParts[false].body.attributes.position; droneParts.back = 0; for (let i = 0; i < B.count; i++) if (B.getX(i) < -9 && B.getX(i) > -12.8 && Math.abs(B.getZ(i)) < 6) droneParts.back = Math.max(droneParts.back, B.getY(i)); droneParts.hub = hub.clone().multiplyScalar(DRONE_SIZE); droneParts.ready = true; for (const u of droneParts.users) u();
+    }
+    let foamTex = null; const droneTags = {};
+    function droneTag(t, gold) { const k = t + gold; return droneTags[k] || (droneTags[k] = new THREE.MeshBasicMaterial({ map: signTex(128, 128, (q, w, h) => { q.fillStyle = '#14191d'; q.fillRect(0, 0, w, h); q.strokeStyle = gold ? '#fbbf24' : '#5dffc0'; q.lineWidth = 9; q.strokeRect(6, 6, w - 12, h - 12); q.fillStyle = '#f3f8f6'; q.font = `800 ${t.length > 1 ? 76 : 96}px Inter, sans-serif`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, w / 2, h / 2 + 6); }) })); }
+    function buildSwarm3D(num = 1, gold = false) {
+      const { mats } = UnityAssets, g = new THREE.Group(), none = new THREE.BufferGeometry(), body = new THREE.Mesh(none, paintMat), roller = new THREE.Mesh(none, paintMat), K = DRONE_SIZE;
+      for (const m of [body, roller]) { m.castShadow = m.receiveShadow = true; g.add(m); }
+      const tag = new THREE.Mesh(droneTags.geo || (droneTags.geo = new THREE.PlaneGeometry(4.4, 4.4)), droneTag(String(num), gold)); tag.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); g.add(tag);
+      const fit = () => { tag.position.set(-10.9, droneParts.back + 0.25, 0); body.geometry = droneParts[gold].body; roller.geometry = droneParts[gold].roller; roller.position.copy(droneParts.hub); }; if (droneParts.ready) fit(); if (droneParts.users.length < 60) droneParts.users.push(fit);
+      const beacon = new THREE.Mesh(droneTags.led || (droneTags.led = new THREE.SphereGeometry(1.3, 10, 8)), mats.swarmBeacon); beacon.position.set(-3 * K, 21.5 * K, 0); g.add(beacon);
+      if (!foamTex) foamTex = signTex(256, 160, (q, w, h) => { for (const s of [-1, 1]) for (let i = 0; i < 260; i++) { const t = Math.random(), x = w * (1 - t), y = h / 2 + s * (17 + t * 34) + (Math.random() - .5) * (8 + t * 26); q.fillStyle = `rgba(255,255,255,${(1 - t) * (1 - t) * .55})`; q.beginPath(); q.arc(x, y, 1.5 + Math.random() * (3 + t * 5), 0, 7); q.fill(); } });
+      const foam = new THREE.Mesh(droneTags.foam || (droneTags.foam = new THREE.PlaneGeometry(54, 32)), new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: 0, depthWrite: false })); foam.rotation.x = -Math.PI / 2; foam.position.set(-37, 1.4, 0); foam.renderOrder = 4; g.add(foam);
+      scene.add(g); return { group: g, roller, beacon, foam };
+    }
+
+    // ---- the swarm station: the next piece of the main dock. Five slips between its lower arm and a second one, each with a service arm ----
+    const SWARM_SLIPS = [0, 1, 2, 3, 4].map(i => ({ x: 704, y: 1497 + i * 38, a: Math.PI, k: 0, sw: null }));
+    // the super swarms tie up outside: one half below the swarm station, the other half above the main dock
+    const SUPER_SOUTH = [0, 1, 2, 3, 4].map(i => ({ x: 674 + i * 37, y: 1725, a: -Math.PI / 2, k: 0, sw: null })), SUPER_NORTH = [0, 1, 2, 3, 4].map(i => ({ x: 690 + i * 35, y: 1297, a: Math.PI / 2, k: 0, sw: null }));
+    const SWARM_GATE = { x: 950, y: 1648 }, SOUTH_GATE = { x: 760, y: 1880 }, NORTH_GATE = { x: 760, y: 1140 };
+    let swarmBase = null, berthTurn = 0;
+    const slipsOf = sw => !sw.super ? SWARM_SLIPS : sw.north ? SUPER_NORTH : SUPER_SOUTH, gateOf = sw => !sw.super ? SWARM_GATE : sw.north ? NORTH_GATE : SOUTH_GATE;
+    function takeSlip(sw) {
+      const l = slipsOf(sw); for (const q of l) if (q.sw && (!swarms.includes(q.sw) || q.sw.slip !== q)) q.sw = null;
+      const q = l.find(o => !o.sw); if (q) { q.sw = sw; sw.slip = q; } return q;
+    }
+    function moorSwarm(sw) { const q = takeSlip(sw); if (q) { sw.x = q.x; sw.y = q.y; sw.angle = q.a; sw.berth = 'held'; sw.wait = 0; } }
+    // in by the lower side of the mouth, out by the upper side. Who has to wait lines up outside, first come, first served
+    let queueNo = 0;
+    function queueSpot(sw, home) {
+      const g = gateOf(sw); if (!home || sw.berth || dist(sw.x, sw.y, g.x, g.y) > 330) { sw.qn = 0; return g; }
+      if (!sw.qn) sw.qn = ++queueNo; let n = 0; for (const o of swarms) if (o !== sw && gateOf(o) === g && (o.berth === 'in' ? dist(o.x, o.y, g.x, g.y) < 62 : !o.berth && o.qn && o.qn < sw.qn)) n++;
+      return { x: g.x + (sw.super ? n * 30 : n * 50), y: g.y + (sw.super ? (sw.north ? -38 : 38) * n : n * 20), n };
+    }
+    const wayLeft = sw => sw.trk ? sw.trk.len - sw.s : 999;
+    // a track on the water: a soft curve from one heading to another, with its length, so that a drone can follow it at any speed
+    function seaTrack(x0, y0, a0, x1, y1, a1, tail) {
+      const d = Math.hypot(x1 - x0, y1 - y0), k = clamp(d * .42, 12, 70), ax = x0 + Math.cos(a0) * k, ay = y0 + Math.sin(a0) * k, bx = x1 - Math.cos(a1) * k, by = y1 - Math.sin(a1) * k, p = [], L = [0];
+      for (let i = 0; i <= 26; i++) { const t = i / 26, u = 1 - t; p.push([u * u * u * x0 + 3 * u * u * t * ax + 3 * u * t * t * bx + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * ay + 3 * u * t * t * by + t * t * t * y1]); }
+      if (tail) p.push([tail.x, tail.y]); for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+      return { p, L, len: L[L.length - 1] };
+    }
+    function alongTrack(T, s, sw) { let i = 1; while (i < T.p.length - 1 && T.L[i] < s) i++; const a = T.p[i - 1], b = T.p[i], t = clamp((s - T.L[i - 1]) / (T.L[i] - T.L[i - 1] || 1), 0, 1); sw.x = a[0] + (b[0] - a[0]) * t; sw.y = a[1] + (b[1] - a[1]) * t; return Math.atan2(b[1] - a[1], b[0] - a[0]); }
+    // Brings a drone into its slip, holds it there and lets it out again. True while the dock has it.
+    // In: a curve to the front of the slip and straight in. Out: straight back, a turn on the spot, and off. Speeds always build up and fade.
+    const SLIP_RUN = 94;
+    function swarmBerth(sw, dt, home) {
+      if (!sw.berth) {
+        const g = queueSpot(sw, home), l = slipsOf(sw); if (!home || g.n || dist(sw.x, sw.y, g.x, g.y) > (sw.super ? 80 : 46) || l.some(o => o.sw && o.sw !== sw && (o.sw.berth === 'out' || (o.sw.berth === 'in' && dist(o.sw.x, o.sw.y, sw.x, sw.y) < 58))) || swarms.some(o => o !== sw && !o.berth && !o.qn && o.super === sw.super && dist(o.x, o.y, g.x - 20, g.y - (sw.super ? 0 : 50)) < 85) || !takeSlip(sw)) return false;   // those on their way out go first
+        const q = sw.slip; sw.berth = 'in'; sw.trk = null; sw.qn = 0; sw.s = 0; sw.v = Math.hypot(sw.vx, sw.vy); sw.turn = ++berthTurn;
+      }
+      const q = sw.slip, fx = q.x - Math.cos(q.a) * SLIP_RUN, fy = q.y - Math.sin(q.a) * SLIP_RUN;
+      if (sw.berth === 'held') {
+        sw.x += (q.x - sw.x) * Math.min(1, dt * 4); sw.y += (q.y - sw.y) * Math.min(1, dt * 4); sw.angle += angleDiff(sw.angle, q.a) * Math.min(1, dt * 4); sw.vx = sw.vy = 0; sw.v = 0;
+        sw.wait = home || q.k > .05 ? 0 : (sw.wait || 0) + dt;   // the arm has to be clear first, and nobody may be crossing behind it
+        if (sw.wait > .25 && !slipsOf(sw).some(o => o.sw && o.sw !== sw && o.sw.berth === 'in' && wayLeft(o.sw) > SLIP_RUN - 30)) { sw.berth = 'out'; sw.leg = 0; sw.s = 0; sw.turn = ++berthTurn; }
+        return true;
+      }
+      const go = (want, up, down) => { sw.v += clamp(want - sw.v, -down * dt, up * dt); return sw.v * dt; }, x0 = sw.x, y0 = sw.y;
+      // keeps its distance to the drone in front
+      let room = 999; for (const b of swarms) { if (b === sw || b.super !== sw.super || (b.berth ? b.berth !== sw.berth || b.turn > sw.turn : sw.berth === 'in')) continue; const dx = b.x - sw.x, dy = b.y - sw.y, d = Math.hypot(dx, dy); if (d < 90 && (dx * Math.cos(sw.angle) + dy * Math.sin(sw.angle)) > d * (d < 46 ? .12 : .55)) room = Math.min(room, Math.max(0, (d - 40) * 2.4)); }
+      const face = (a, top) => { sw.angle += clamp(angleDiff(sw.angle, a) * Math.min(1, dt * 9), -top * dt, top * dt); };
+      if (sw.berth === 'in' && !sw.trk) {   // turns its bow to the dock before it goes in
+        const a = Math.atan2(fy - sw.y, fx - sw.x), st = go(0, 0, 90); sw.x += Math.cos(sw.angle) * st; sw.y += Math.sin(sw.angle) * st; face(a, 2.4);
+        if (Math.abs(angleDiff(sw.angle, a)) < .5) sw.trk = seaTrack(sw.x, sw.y, sw.angle, fx, fy, q.a, q);
+      } else if (sw.berth === 'in') {
+        const r = sw.trk.len - sw.s; sw.s += go(Math.min(112, room, 3 + Math.sqrt(2 * 42 * Math.max(0, r - .5))), 70, 110); const a = alongTrack(sw.trk, Math.min(sw.s, sw.trk.len), sw); face(a, 3.2);
+        if (sw.trk.len - sw.s < .6) { sw.berth = 'held'; sw.wait = 0; }
+      } else if (sw.leg === 0) {   // straight back
+        const r = SLIP_RUN - sw.s; sw.s += go(Math.min(66, 3 + Math.sqrt(2 * 40 * Math.max(0, r - .5))), 46, 90); sw.x = q.x + (fx - q.x) * sw.s / SLIP_RUN; sw.y = q.y + (fy - q.y) * sw.s / SLIP_RUN; if (r < .8) { sw.leg = 1; sw.s = 0; sw.v = 0; sw.way = slipsOf(sw).indexOf(q) > 2 ? 1 : -1; }
+      } else if (sw.leg === 1) {   // the two thrusters turn it on the spot
+        sw.s = Math.min(1, sw.s + dt / 1.5); const e = sw.s * sw.s * (3 - 2 * sw.s); sw.angle = q.a + sw.way * Math.PI * e;
+        if (sw.s >= 1 && !slipsOf(sw).some(o => o.sw && o.sw !== sw && o.sw.berth === 'out' && o.sw.leg === 2 && o.sw.s < 75)) { sw.leg = 2; sw.s = 0; const g = gateOf(sw), out = q.a + Math.PI; sw.angle = Math.atan2(Math.sin(out), Math.cos(out)); sw.trk = sw.super ? seaTrack(fx, fy, out, fx, (fy + g.y) / 2, out) : seaTrack(fx, fy, out, 925, clamp(fy - 40, 1535, 1575), -.3); }
+      } else {
+        sw.s += go(Math.min(150, room), 75, 120); const a = alongTrack(sw.trk, Math.min(sw.s, sw.trk.len), sw); face(a, 3.2);
+        if (sw.s >= sw.trk.len) { sw.berth = null; if (q.sw === sw) q.sw = null; sw.slip = null; sw.path = []; sw.pathTimer = 0; sw.vx = Math.cos(a) * sw.v; sw.vy = Math.sin(a) * sw.v; return true; }
+      }
+      sw.vx = (sw.x - x0) / dt; sw.vy = (sw.y - y0) / dt; return true;
+    }
+
+    function buildSwarmBase() {
+      const P = propKit(paintMat), S = propKit(metalMat), C = SEAC, g = new THREE.Group(), D = SWARM_DOCK, zs = 1684;
+      const deck = (x0, x1, z0, z1, h = 0) => { const w = x1 - x0, d = z1 - z0, along = w > d, n = Math.round((along ? w : d) / 7); P.box((x0 + x1) / 2, 1.6 - h, (z0 + z1) / 2, w, 8, d, C.navy).box((x0 + x1) / 2, 4.6 - h, (z0 + z1) / 2, w + .8, 1.4, d + .8, C.orange); for (let i = 0; i < n; i++) { const t = (i + .5) / n, c = [0xa98a66, 0x9a7a58, 0xb59672][i % 3]; along ? P.box(x0 + w * t, 6.2 - h, (z0 + z1) / 2, w / n - .7, 1, d, c) : P.box((x0 + x1) / 2, 6.2 - h, z0 + d * t, w, 1, d / n - .7, c); } };
+      deck(650, 676, 1474.6, 1696); deck(676.6, 838, zs - 12, zs + 12); railing(P, [[690, zs + 10.6], [832, zs + 10.6]], 6.7, C.white, 8, 18); railing(P, [[651.4, 1510], [651.4, 1664]], 6.7, C.white, 8, 18);
+      // fingers between the slips, with a soft edge and a guide post at the end
+      for (let i = 0; i <= 5; i++) { const z = 1478 + i * 38; P.box(708, 2.4, z, 62, 5, i % 5 ? 5 : 8, C.navy).box(708, 5.3, z, 62.6, 1, i % 5 ? 5.6 : 8.6, 0xb59672); if (i && i < 5) { S.cyl(739, 0, z, 2.6, 2.6, 13, C.orange, 10).cyl(739, 13, z, 2.7, 1, 3, C.white, 10); } for (const s of [-1, 1]) if (!(i === 0 && s < 0) && !(i === 5 && s > 0)) P.box(703, 5.6, z + s * 3.3, 46, 2.2, 1.3, C.black); }
+      // service posts, the oil pipe along the deck to the main dock, the tank
+      SWARM_SLIPS.forEach((q, i) => { S.cyl(679, 4, q.y, 3.4, 3, 4, C.dark, 10).cyl(679, 8, q.y, 2, 1.8, 14, C.steel, 10); S.bar([656, 9, q.y], [679, 9, q.y], .8, C.green, 6); ring(P, 680.4, 4.2, q.y, 3.6, 1.5, C.black, 'x'); });
+      S.bar([656, 9, 1670], [656, 9, 1452], 1.5, C.green, 8); for (const z of [1516, 1592, 1660]) P.box(656, 7.6, z, 5, 2.4, 2.4, C.dark); valve(P, 656, 13, 1554);
+      S.cyl(662, 6.7, 1682, 9.6, 9.6, 15, 0xe9ece6, 20).cyl(662, 11.5, 1682, 9.8, 9.8, 2.2, C.orange, 20).cyl(662, 21.7, 1682, 9.6, 2.4, 2.6, C.teal, 20); ladder(S, 662, 1692.4, 6.7, 22, C.dark);
+      // the second arm: sun roof on the deck, a drone on the bench, stores, crew, the boom with its light
+      solarPanels(g, getSolarMat(), 716, 10.4, zs + 1, 52, 14, .22); P.box(716, 7.4, zs + 1, 48, 1.6, 9, C.dark);
+      P.box(773, 9, zs - 3, 30, 1.2, 15, C.wood); for (const a of [-12, 12]) for (const b of [-5, 5]) P.box(773 + a, 7.6, zs - 3 + b, 1.4, 2.6, 1.4, C.dark); { const spare = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), paintMat); m.castShadow = true; m.scale.setScalar(.74); g.add(m); return m; }), fit = () => { spare[0].geometry = droneParts[false].body; spare[0].position.set(773, 9.2, zs - 3); spare[1].geometry = droneParts[false].roller; spare[1].position.copy(droneParts.hub).multiplyScalar(.74).add(spare[0].position); }; if (droneParts.ready) fit(); droneParts.users.push(fit); }
+      P.box(798, 9.4, zs + 3, 8, 5.4, 8, C.teal).box(798, 12.4, zs + 3, 8.6, .8, 8.6, C.white); coil(P, 810, 6.7, zs - 4, 4); lifebuoy(P, 826, 13, zs + 11.6); crewman(P, 752, 6.7, zs - 2, 1.2, 'stand', 1, .72); if (!BEACH_LITE) crewman(P, 822, 6.7, zs - 3, -.4, 'wave', 2, .72);
+      for (const x of [690, 760, 820]) ring(P, x, 4, zs + 13, 4.4, 1.8, C.black); for (const x of [694, 744, 828]) S.cyl(x, 6.7, zs - 8, 1.5, 1.5, 3.6, C.dark, 8).cyl(x, 10.3, zs - 8, 2.4, 2.4, 1, C.dark, 8);
+      for (let i = 0; i < 4; i++) P.at(846 + i * 10.6, 3, zs - 7 + i * 8.6, 0, -.68, 0, () => P.at(0, 0, 0, 0, 0, Math.PI / 2, () => P.cyl(0, -6, 0, 4, 4, 12, i % 2 ? C.white : C.orange, 11))); P.cyl(888, -2, zs + 28, 6, 5, 9, C.orange, 12).cyl(888, 7, zs + 28, 4, 1.4, 6, C.white, 10);
+      for (const s of [-15, 15]) { P.cyl(624 + s, -4, 1590, 3, 3, 12, C.wood, 9); P.bar([624 + s, 6, 1590], [624 + s, 33, 1593], 1.3, C.dark, 6); } P.box(631, 6, 1590, 40, 1.4, 9, 0xb59672).at(624, 32, 1594.9, -.55, 0, 0, () => P.box(0, 0, 0, 49, 36, 1.4, C.dark));
+      for (const K of [P, S]) g.add(K.done());
+      // numbers on the deck
+      const nt = signTex(64, 760, (q, w) => { q.textAlign = 'center'; q.textBaseline = 'middle'; for (let i = 0; i < 5; i++) { q.fillStyle = '#123442'; q.beginPath(); q.arc(w / 2, i * 152 + 76, 30, 0, 7); q.fill(); q.fillStyle = '#eafff9'; q.font = '800 42px Inter, sans-serif'; q.fillText(i + 1, w / 2, i * 152 + 79); } }), nm = new THREE.Mesh(new THREE.PlaneGeometry(16, 190), new THREE.MeshBasicMaterial({ map: nt, transparent: true, depthWrite: false })); nm.rotation.x = -Math.PI / 2; nm.position.set(668, 7, 1573); g.add(nm);
+      // a line of light around every slip shows what happens there
+      const bars = [[680.9, 1.2, 24, 0], [710, 52, 1.5, -17.6], [710, 52, 1.5, 17.6]].map(([x, w, d, z]) => { const b = new THREE.BoxGeometry(w, 1.6, d); b.translate(x, 6.2, z); return b; }), led = new THREE.InstancedMesh(mergeGeos(bars), new THREE.MeshBasicMaterial(), 5), M = new THREE.Matrix4(); led.frustumCulled = false;
+      SWARM_SLIPS.forEach((q, i) => { led.setMatrixAt(i, M.makeTranslation(0, 0, q.y)); led.setColorAt(i, new THREE.Color(0x2f8f80)); }); g.add(led);
+      // the service arms
+      const A = propKit(paintMat); A.ball(0, 0, 0, 3, C.dark, 1, 9).bar([0, 0, 0], [25, 2, 0], 1.5, C.orange, 8).bar([0, -2.4, 1.4], [25, -.6, 1.4], .8, C.black, 6).ball(25, 2, 0, 2, C.dark, 1, 8).cyl(25, -5, 0, 1.4, 1.4, 7, C.black, 8).cyl(25, -6.6, 0, 2.8, 2, 3, C.red, 10); const am = A.done();
+      const arms = SWARM_SLIPS.map(q => { const a = new THREE.Mesh(am.geometry, am.material); a.castShadow = true; a.position.set(679, 23, q.y); a.rotation.set(0, -Math.PI / 2, .3); g.add(a); return a; });
+      const cv = document.createElement('canvas'); cv.width = 420; cv.height = 300; const tex = new THREE.CanvasTexture(cv), scr = new THREE.Mesh(new THREE.PlaneGeometry(46, 33), new THREE.MeshBasicMaterial({ map: tex })); scr.position.set(624, 32.6, 1595.9); scr.rotation.x = -.55; g.add(scr);
+      scene.add(g); shoreProps.push(g); swarmBase = { led, arms, cv, tex, said: '', col: new THREE.Color() };
+    }
+
+    function moveSwarmBase(dt) {
+      const B = swarmBase; if (!B) return; const cap = getSwarmMaxCap(), rows = [];
+      for (const l of [SUPER_SOUTH, SUPER_NORTH]) for (const q of l) q.k = q.sw && q.sw.berth === 'held' ? Math.min(1, q.k + dt * 2) : 0;
+      SWARM_SLIPS.forEach((q, i) => {
+        const s = q.sw && !q.sw.isSinking && swarms.includes(q.sw) ? q.sw : null, held = s && s.berth === 'held', oil = held && s.oil > .2, fix = held && !oil && s.hp < SW_MAX_HP - .5;
+        q.k = clamp(q.k + (oil || fix ? 1.15 : -1.3) * dt, 0, 1); const sw1 = clamp(q.k / .7, 0, 1), lo = clamp((q.k - .6) / .4, 0, 1); B.arms[i].rotation.y = -Math.PI / 2 * (1 - sw1 * sw1 * (3 - 2 * sw1)); B.arms[i].rotation.z = .3 - .43 * lo * lo * (3 - 2 * lo);
+        const t = state.time; B.col.setHex(oil ? 0xff9a4d : fix ? 0x6fb8ff : held ? 0x5dffc0 : s ? 0xbffcf0 : 0x1f6a60); if (oil || fix) B.col.multiplyScalar(.7 + .3 * Math.sin(t * 8)); else if (s && !held) B.col.multiplyScalar(.55 + .45 * Math.sin(t * 7)); B.led.setColorAt(i, B.col);
+        if (fix && q.k > .9 && Math.random() < .3) spawnParticle(s.x + (Math.random() - .5) * 12, 13, s.y + (Math.random() - .5) * 12, 0xbfe4ff, .7, 22);
+        rows.push([s ? (oil ? 'UNLOADING' : fix ? 'REPAIR' : held ? 'READY' : s.berth === 'in' ? 'DOCKING' : 'LEAVING') : 'FREE', s ? clamp(oil || !held ? s.oil / cap : s.hp / SW_MAX_HP, 0, 1) : 0, oil ? '#ff9a5d' : fix ? '#7fc4ff' : s ? '#5dffc0' : '#4f7480']);
+      });
+      B.led.instanceColor.needsUpdate = true;
+      const key = rows.map(r => r[0] + Math.round(r[1] * 25)).join(); if (key === B.said) return; B.said = key;
+      const q = B.cv.getContext('2d'); q.fillStyle = '#0c2029'; q.fillRect(0, 0, 420, 300); q.strokeStyle = '#5dffc0'; q.lineWidth = 8; q.strokeRect(5, 5, 410, 290); q.textBaseline = 'middle'; q.font = '800 36px Inter, sans-serif'; q.fillStyle = '#5dffc0'; q.fillText('SWARM STATION', 24, 42);
+      rows.forEach((r, i) => { const y = 92 + i * 43; q.font = '800 30px Inter, sans-serif'; q.fillStyle = '#eafff9'; q.fillText(i + 1, 26, y); q.font = '700 28px Inter, sans-serif'; q.fillStyle = r[2]; q.fillText(r[0], 60, y); q.fillStyle = '#21404c'; q.fillRect(250, y - 11, 146, 22); q.fillStyle = r[2]; q.fillRect(250, y - 11, 146 * r[1], 22); }); B.tex.needsUpdate = true;
     }
 
     // ---- a broken oil tanker: two halves, each one painted mesh and one metal mesh, with oil running out of the gap ----
@@ -4182,7 +4278,7 @@
       for (let i = 0; i < 12; i++) {
         const ox = 860 + Math.random() * 580;
         const oy = 140 + Math.random() * (WORLD_H - 280);
-        if (dist(ox, oy, DOCK_RECT.cx, DOCK_RECT.cz) < 280 || nearCraft(ox, oy)) continue;
+        if (dist(ox, oy, DOCK_RECT.cx, DOCK_RECT.cz) < 280 || dist(ox, oy, SWARM_DOCK.cx, SWARM_DOCK.cz) < 280 || nearCraft(ox, oy)) continue;
         const ob = { id: Math.random().toString(36).slice(2), x: ox, y: oy, radius: 24 + Math.random() * 14, kind: 'rock', rot: Math.random() * Math.PI * 2, drifts: false };
         obstacles.push(ob);
         obstacleMeshMap.set(ob.id, buildObstacle3D(ob));
@@ -4521,20 +4617,18 @@
     }
 
     // =========================================================================
-    function buildSuperSwarm3D() {
-      const m = buildSwarm3D(); m.group.scale.setScalar(1.25);
-      const gold = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.7 });
-      const cyan = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.8 });
-      m.group.traverse(o => { if (o.isMesh) { if (o.material === UnityAssets.mats.swarmTrim) o.material = gold; else if (o.material === UnityAssets.mats.swarmBeacon) o.material = cyan; } });
+    let superLight = null;
+    function buildSuperSwarm3D(n) {
+      const m = buildSwarm3D(n, true); m.group.scale.setScalar(1.25); m.beacon.material = superLight || (superLight = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.8 }));
       return m;
     }
     function spawnSuperSwarms(n) {
       for (let i = 0; i < n; i++) {
         const id = `SUPER-${String(state.nextSwarmId++).padStart(2, '0')}`;
-        swarms.push({ id, super: true, x: SWARM_DOCK.minX + 26 + (i % 5) * 28, y: SWARM_DOCK.minZ + 34 + Math.floor(i / 5) * 62 + (i % 2) * 10,
+        swarms.push({ id, super: true, north: i % 2 === 1, x: SWARM_DOCK.minX + 26 + (i % 5) * 28, y: SWARM_DOCK.minZ + 34 + Math.floor(i / 5) * 62 + (i % 2) * 10,
           vx: 0, vy: 0, angle: 0, radius: 17, oil: 0, oilVal: 0, hp: SW_MAX_HP, returning: false, offloadAcc: 0,
           hitCooldown: 0, isSinking: false, sinkDepth: 0, path: [], pathTimer: 0 });
-        swarmMeshMap.set(id, buildSuperSwarm3D());
+        moorSwarm(swarms[swarms.length - 1]); swarmMeshMap.set(id, buildSuperSwarm3D(i + 1));
       }
       showToast(`${n} SUPER SWARMS ONLINE — 100L · FAST · HIGH-SENSE`, 3, 'emerald');
     }
@@ -4560,8 +4654,8 @@
         hitCooldown: 0, isSinking: false, sinkDepth: 0,
         path: [], pathTimer: 0
       };
-      swarms.push(sw);
-      swarmMeshMap.set(sw.id, buildSwarm3D());
+      swarms.push(sw); moorSwarm(sw);
+      swarmMeshMap.set(sw.id, buildSwarm3D(SWARM_SLIPS.indexOf(sw.slip) + 1 || swarms.length));
       const activeCount = getActiveSwarmCount();
       showToast(`SWARM ONLINE (${activeCount}/5)`, 2.6, 'emerald');
     }
@@ -4812,10 +4906,8 @@
           sw.returning = true;
           sw.svcStation = false; // swarm drones always return to shore
         }
-        const slotIdx = activeSwarms.indexOf(sw);
-        const svcRect = SWARM_DOCK;
-        let gx = svcRect.cx;
-        let gy = clamp(svcRect.cz + (slotIdx - (activeCount - 1) * 0.5) * Math.min(28, 88 / Math.max(1, activeCount - 1)), svcRect.minZ + 26, svcRect.maxZ - 26);
+        const gate = queueSpot(sw, sw.returning || !oilPatches.some(p => sw.super || p.x <= SWARM_MAX_X));
+        let gx = gate.x, gy = gate.y;
         let targetPatch = null;
 
         if (!sw.returning) {
@@ -4845,6 +4937,7 @@
           }   // no oil left for it: it waits at the drone dock
         }
 
+        if (!swarmBerth(sw, dt, sw.returning || !targetPatch)) {
         let av = swarmSense(sw, dt);
         if (av && sw.super && targetPatch && dist(sw.x, sw.y, targetPatch.x, targetPatch.y) < targetPatch.radius + 70 && av.urgency < 0.6) av = null;   // proximity sensor: nearest detected obstacle -> steering vector
         const swRollerX = sw.x + Math.cos(sw.angle) * 14;
@@ -4874,6 +4967,7 @@
             if (dist(sw.x, sw.y, wp.x, wp.y) < 42 && sw.path.length > 1) sw.path.shift();
             steerX = wp.x; steerY = wp.y;
           }
+          if (sw.x < 905 && sw.y > 1300 && sw.y < 1765) { steerX = 960; steerY = sw.y > 1670 ? 1820 : sw.y; if (av) av = { x: av.x, y: av.y, urgency: av.urgency * 0.35 }; }   // beside a dock: out to open water first
 
           let desiredSpd = 158 * spdK;
           if (!sw.returning && (sw.super ? dCraft > flexibleAreaRadius + 80 : targetPatch)) desiredSpd = (sw.super ? 210 : 185) * spdK;
@@ -4885,8 +4979,8 @@
             const dl = Math.hypot(dirX, dirY) || 1;
             dirX /= dl; dirY /= dl;
             if (av) { const k = (0.4 + 2.6 * av.urgency * av.urgency) * (sw.super ? 1.6 : 1); dirX += av.x * k; dirY += av.y * k; }
-            const desired = Math.atan2(dirY, dirX);
-            sw.angle += angleDiff(sw.angle, desired) * Math.min(1, dt * 4.8);
+            const desired = sw.qn && !sw.super && dGoal < 20 ? -2.9 : Math.atan2(dirY, dirX);   // in the waiting line the bow looks at the dock
+            sw.angle += clamp(angleDiff(sw.angle, desired) * Math.min(1, dt * 4.8), -4.5 * dt, 4.5 * dt);
             sw.vx += (Math.cos(sw.angle) * desiredSpd - sw.vx) * Math.min(1, dt * 3.8);
             sw.vy += (Math.sin(sw.angle) * desiredSpd - sw.vy) * Math.min(1, dt * 3.8);
           }
@@ -4900,7 +4994,7 @@
           sw.vy += ((sw.y - craft.y) / dMain) * push * dt;
         }
         for (const other of activeSwarms) {
-          if (other === sw) continue;
+          if (other === sw || other.berth === 'held') continue;
           const dOther = dist(sw.x, sw.y, other.x, other.y);
           if (dOther > 0.1 && dOther < 46) {
             const push = (46 - dOther) * 2.6;
@@ -4913,6 +5007,7 @@
           const push = av.urgency * av.urgency * 260 * (sw.super ? 1.8 : 1);
           sw.vx += av.x * push * dt; sw.vy += av.y * push * dt;
         }
+        for (const o of activeSwarms) if (o !== sw && o.berth !== 'held') { const dx = sw.x - o.x, dy = sw.y - o.y, d = Math.hypot(dx, dy) || 1; if (d < 37) { const k = (37 - d) * Math.min(o.berth ? 1 : 0.5, dt * (o.berth ? 11 : 5)) / d; sw.x += dx * k; sw.y += dy * k; } }
         sw.x = clamp(sw.x + sw.vx * dt, shoreCurveX(sw.y) + 24, sw.super ? WORLD_W - 50 : SWARM_MAX_X + 60);
         sw.y = clamp(sw.y + sw.vy * dt, 50, WORLD_H - 50);
         keepClear(sw, 13, dt);
@@ -4939,13 +5034,16 @@
           }
         }
 
-        // SERVICE at the shore swarm pad only: dump the oil first, then repair the hull, then resume
-        const atSwarmPad = inRect(sw.x, sw.y, SWARM_DOCK);
+        }
+
+        // SERVICE in a slip of the swarm station only: dump the oil first, then repair the hull, then resume
+        const atSwarmPad = sw.berth === 'held';
         if (atSwarmPad) {
           const pay = 1;
           const padRect = SWARM_DOCK;
           if (!sw.returning && (sw.oil > 0.35 || sw.hp < SW_MAX_HP - 0.5)) { sw.returning = true; sw.svcStation = false; }
-          if (sw.oil > 0.2) {
+          if (sw.slip.k < 0.9 && (sw.oil > 0.2 || sw.hp < SW_MAX_HP - 0.5)) { /* the service arm is still coming down */ }
+          else if (sw.oil > 0.2) {
             const offloadRate = (28 + (save.upgrades.swarmStorageLv - 1) * 8) * (sw.super ? 2.2 : 1);
             const off = Math.min(sw.oil, offloadRate * dt);
             const avgVal = (sw.oilVal > 0) ? clamp(sw.oilVal / sw.oil, 0.3, 3) : 1;
@@ -4968,7 +5066,7 @@
         }
 
         // Soft formation bumper with PETROTH (no hull damage on friendly escort brush)
-        if (dist(sw.x, sw.y, craft.x, craft.y) < sw.radius + craft.radius && !craft.isSinking && !state.tow.active) {
+        if (!sw.berth && dist(sw.x, sw.y, craft.x, craft.y) < sw.radius + craft.radius && !craft.isSinking && !state.tow.active) {
           const a = Math.atan2(sw.y - craft.y, sw.x - craft.x);
           sw.vx = Math.cos(a) * 115; sw.vy = Math.sin(a) * 115;
         }
@@ -4998,11 +5096,12 @@
         }
 
         if (m3) {
-          rideSea(m3.group, sw.x, sw.y, sw.angle, 2.2);
-          m3.roller.rotation.z -= dt * 8;
-          const fill = clamp(sw.oil / cap, 0.05, 1);
-          m3.oilMesh.scale.y = fill;
-          m3.oilMesh.position.y = 7.2 + fill * 2.5;
+          // it leans into a turn, lifts its bow with speed, lies quiet in its slip and leaves foam behind
+          const sp = Math.hypot(sw.vx, sw.vy), fw = sw.vx * Math.cos(sw.angle) + sw.vy * Math.sin(sw.angle), k1 = Math.min(1, dt * 5), yaw = clamp(angleDiff(sw.pa === undefined ? sw.angle : sw.pa, sw.angle) / Math.max(dt, .001), -3, 3); sw.pa = sw.angle;
+          sw.lean = (sw.lean || 0) + (clamp(yaw * sp * .0011, -.16, .16) - (sw.lean || 0)) * k1; sw.nose = (sw.nose || 0) + (clamp(fw * .0005, -.03, .08) - (sw.nose || 0)) * k1; sw.calm = (sw.calm || 0) + ((sw.berth === 'held' ? 1 : 0) - (sw.calm || 0)) * Math.min(1, dt * 2);
+          rideSea(m3.group, sw.x, sw.y, sw.angle, 2.2 - 1.6 * sw.calm, 0, sw.nose, sw.lean);
+          m3.foam.material.opacity = clamp((fw - 18) / 150, 0, 1) * .85; m3.foam.visible = m3.foam.material.opacity > .01;
+          m3.roller.rotation.z -= dt * (sw.berth ? 0 : 7);
         }
       }
     }
@@ -5342,7 +5441,7 @@
         return Math.abs(dx) < half ? { x: station.x + side * (half + 40), y: craft.y, k: 0.7 } : { x: craft.x, y: h.maxZ + 60, k: 0.7 };
       }
       const cx = DOCK_RECT.cx, cz = DOCK_RECT.cz, dy = craft.y - cz, ady = Math.abs(dy);
-      if (Math.hypot(craft.x - cx, dy) > 235) return null;
+      if (Math.hypot(craft.x - cx, dy) > 235 || (dy > 60 && craft.x < 850)) return null;
       if (craft.x < 850 && ady < 46) return { x: cx, y: cz, k: clamp(Math.abs(craft.x - cx) / 130, 0.3, 0.75) };
       if (craft.x < 965 && ady < 46) { const off = dy + craft.vy * 0.55; return { x: craft.x + (Math.abs(off) > 20 && craft.x < 900 ? 12 : -45), y: craft.y - off * 1.6, k: 0.45 }; }   // along the middle line, without swinging past it
       if (craft.x < 872 && ady > 46) return { x: 915, y: Math.abs(craft.y - cz) < 100 && craft.x < 850 ? cz + Math.sign(dy) * 112 : craft.y, k: 0.7 };   // beside an arm: out along it first
@@ -5738,7 +5837,7 @@
         spawnOilWave();
       }
 
-      moveBerth(shoreBerth, !!craft.held && craft.held.B === shoreBerth, dt); if (station) moveBerth(station.group.userData.berth, !!craft.held && craft.held.B === station.group.userData.berth, dt);
+      moveSwarmBase(dt); moveBerth(shoreBerth, !!craft.held && craft.held.B === shoreBerth, dt); if (station) moveBerth(station.group.userData.berth, !!craft.held && craft.held.B === station.group.userData.berth, dt);
       updateSwarms(dt);
       updateContinuousAudio();
     }
@@ -6005,8 +6104,8 @@
       ctx.lineWidth = 1.5;
       ctx.strokeRect(DOCK_RECT.minX * sx, DOCK_RECT.minZ * sy, DOCK_RECT.w * sx, DOCK_RECT.h * sy);
 
-      // Swarm service pad (yellow) + mid-sea station (orange)
-      ctx.strokeStyle = '#facc15';
+      // swarm station + mid-sea station
+      ctx.strokeStyle = '#5dffc0';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(SWARM_DOCK.minX * sx, SWARM_DOCK.minZ * sy, SWARM_DOCK.w * sx, SWARM_DOCK.h * sy);
       if (station) {
