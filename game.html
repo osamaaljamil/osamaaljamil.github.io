@@ -1015,7 +1015,7 @@
       amp2: 20,
       freq2: 0.0062,
       phase2: 1.7,
-      current: 11
+      current: 7
     };
 
     function shoreCurveX(z) {
@@ -3980,9 +3980,9 @@
         currentAt(p.x, p.y, t);
         // the waves push it forward under each crest and a little back in each trough, and the current carries it to the shore. There it gathers in the shallows, swinging in and out just short of the beach. It heaps up nowhere else
         if (!p.rest) { p.rest = p.radius + 75 + Math.random() * 210; p.ph = Math.random() * 6.28; }
-        const g = p.x - shoreCurveX(p.y) - p.rest - 35 * Math.sin(t * 0.06 + p.ph), go = tm.drift * ssF(0, 160, g), sea = seaAt(p.x, p.y, t), push = 9 + 5 * tm.drift;
-        let vx = _cur.x * go + sea.mx * push + (g < 0 ? Math.min(7, -g * 0.05) : 0) + 3 * Math.sin(t * 0.031 + p.ph * 3);
-        let vz = _cur.z * go + sea.mz * push + 7 * tm.drift * Math.sin(t * 0.037 + p.ph * 5);
+        const g = p.x - shoreCurveX(p.y) - p.rest - 35 * Math.sin(t * 0.06 + p.ph), go = tm.drift * ssF(0, 160, g), sea = seaAt(p.x, p.y, t), push = 6 + 3.3 * tm.drift;
+        let vx = _cur.x * go + sea.mx * push + (g < 0 ? Math.min(7, -g * 0.05) : 0) + 2 * Math.sin(t * 0.031 + p.ph * 3);
+        let vz = _cur.z * go + sea.mz * push + 4.6 * tm.drift * Math.sin(t * 0.037 + p.ph * 5);
         // soft boundaries: keep slicks off the beach, inside the map and clear of the dock
         const minX = shoreCurveX(p.y) + p.radius + 35;
         if (p.x < minX) vx += (minX - p.x) * 0.5;
@@ -4047,7 +4047,7 @@
       mapParams.amp2 = 12 + Math.random() * 18;
       mapParams.freq2 = 0.005 + Math.random() * 0.003;
       mapParams.phase2 = Math.random() * Math.PI * 2;
-      mapParams.current = 8 + Math.random() * 4;
+      mapParams.current = 5.5 + Math.random() * 2.5;
 
       mlHazards = [];
       syncMLVisuals();
