@@ -106,7 +106,7 @@ const MEDIA = [
   { id: 'drill', video: 1, short: '3-axis drilling', title: 'Drilling in 3 axes', text: 'A 3-axis CNC machine drilling a steel part, with coolant on the tool.' },
   { id: 'gear', video: 1, short: 'Gear cutting', title: 'Gear cutting machine', text: 'Teeth being cut on a gear blank.' },
   { id: 'press', video: 1, short: '250 ton press', title: 'Horizontal press, 250 ton', text: 'Bars with glowing hot ends wait on the stand beside the press.' },
-  { id: 'boltmaker', video: 1, short: 'Bolt making', title: 'Bolt making machine', text: 'Rows of punches shape the bolts step by step under jets of oil.' },
+  { id: 'boltmaker', video: 1, short: 'Bolt former', title: 'Multi-station bolt former', text: 'A cold heading machine. A row of punches shapes the bolts step by step under jets of oil.' },
   { id: 'bolts', video: 1, short: 'Making bolts', title: 'Making bolts', text: 'One die slides past the other and small bolts drop down the chute.' }];
 const mediaImg = {}, mediaURL = id => asset('v-' + id); let wallVid;
 const cover = (g, im, x, y, w, h, fy = .5) => { const iw = im.videoWidth || im.width, ih = im.videoHeight || im.height, k = Math.max(w / iw, h / ih), sw = w / k, sh = h / k; g.drawImage(im, (iw - sw) / 2, (ih - sh) * fy, sw, sh, x, y, w, h); };
