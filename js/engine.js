@@ -4,7 +4,7 @@ const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = s => document.querySelector(s), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const T = THREE;
 /* media lives in assets/ next to this page; 'd-photo' means assets/photo.webp */
-const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp'); };
+const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp') + (/^(lm0|lm1|probes|[pv]-heat)$/.test(id) ? '?v=2' : ''); };
 /* the ?v= of this script, passed on to the phone page files so a new release never mixes with cached old ones */
 const REL = (document.currentScript.src.match(/\?.*/) || [''])[0];
 /* every file is asked for once and shared, so boot can start the downloads long before a stage needs them. One retry if a request fails. */
@@ -42,8 +42,8 @@ async function loadLight() {
 function buildEnv() {
   const s = new T.Scene(), add = (x, y, z, w, h, d, c, k = 1) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: new T.Color(c).convertSRGBToLinear().multiplyScalar(k), side: 2 })); m.position.set(x, y - 1.6, z); s.add(m); };
   add(0, -.05, 0, 12, .1, 9, 0x4a4a46); add(0, 3.45, 0, 12, .1, 9, 0x3a3c3e); add(0, 1.7, -4.55, 12, 3.4, .1, 0x8b8b84, .8); add(0, 1.7, 4.55, 12, 3.4, .1, 0x74746e, .7); add(6.05, 1.7, 0, .1, 3.4, 9, 0x83837c, .8); add(-6.05, 1.7, 0, .1, 3.4, 9, 0x83807a, .8);
-  add(-.8, 2.7, -1.95, 2.8, .05, .2, 0xe8f1ff, 9); add(1.7, 2.7, .55, 2.4, .05, .2, 0xe8f1ff, 9); add(-2.72, 2.7, .72, 2.4, .05, .2, 0xf4f3ea, 8); add(3, 1.72, 4.4, 1.92, 1.08, .05, 0xaebccc, 1.1); add(-1.2, 1.66, .85, .66, .24, .05, 0xffb52e, 3); add(-1.2, 1.2, .7, .5, .4, .05, 0x2f9aa0, .5); add(4.1, 2.7, -.75, .2, .05, 2.2, 0xe8f1ff, 6); add(4.6, 2.7, 3, .2, .05, 1.6, 0xfff0dc, 5);
-  add(5.9, 1.62, -.75, .05, 1.56, 3.2, 0xffffff, 1.1); add(-5.9, 1.66, 1.75, .05, 1.7, 3, 0xe9dcc2, 1); add(-.8, 1, -3.7, 3, 2, 1.5, 0xb0b5a8, .5); add(-.97, 1.36, -2.9, 1.4, .9, .1, 0xf0f6ff, 1.5); add(-5.6, 1.21, -2.1, .05, .56, 1, 0x4f86ff, 1.6); add(-2.72, .3, .72, 2, .1, 1.5, 0x1f5f5a, .35);
+  add(-.8, 2.7, -1.95, 2.8, .05, .2, 0xe8f1ff, 9); add(P.bar, 2.7, .55, 2.4, .05, .2, 0xe8f1ff, 9); add(P.bar2, 2.7, .72, 2.4, .05, .2, 0xf4f3ea, 8); add(3, 1.72, 4.4, 1.92, 1.08, .05, 0xaebccc, 1.1); add(P.arcade[0] + .2, 1.66, P.arcade[2] - .1, .1, .24, .6, 0xffb52e, 3); add(-1.2, 1.2, .7, .5, .4, .05, 0x2f9aa0, .5); add(4.1, 2.7, -.75, .2, .05, 2.2, 0xe8f1ff, 6); add(4.6, 2.7, 3, .2, .05, 1.6, 0xfff0dc, 5);
+  add(5.9, 1.62, -.75, .05, 1.56, 3.2, 0xffffff, 1.1); add(-5.9, 1.66, 1.75, .05, 1.7, 3, 0xe9dcc2, 1); add(-.8, 1, -3.7, 3, 2, 1.5, 0xb0b5a8, .5); add(-.97, 1.36, -2.9, 1.4, .9, .1, 0xf0f6ff, 1.5); add(-5.6, 1.21, -2.1, .05, .56, 1, 0x4f86ff, 1.6); add(P.tank[0], .3, P.tank[2], 2, .1, 1.5, 0x1f5f5a, .35);
   const g = new T.PMREMGenerator(R); ENV = g.fromScene(s, .012, .05, 30).texture; g.dispose(); s.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
 }
 const GL_LIGHT = `

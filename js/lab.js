@@ -1,5 +1,5 @@
 /* ---------- Walking, looking, stops, panels, start-up ---------- */
-const me = { x: 1.1, z: 3.4, yaw: .36, pitch: -.05, vx: 0, vz: 0, bob: 0, auto: null }, EYE = 1.62, keys = {}, joy = { x: 0, y: 0, id: null };
+const me = { x: .6, z: 3.9, yaw: 0, pitch: -.06, vx: 0, vz: 0, bob: 0, auto: null }, EYE = 1.62, keys = {}, joy = { x: 0, y: 0, id: null };
 const view = { on: null, sub: null, busy: true, sx: 0, sy: 0, model: false, ready: false }; let W = 1, H = 1, hands = [], hv = { up: 0, reach: 0, ph: 0 };
 const qA = new T.Quaternion(), qB = new T.Quaternion(), vA = new T.Vector3(), vB = new T.Vector3(), eul = new T.Euler(0, 0, 0, 'YXZ');
 
@@ -155,7 +155,7 @@ async function boot() {
 }
 function intro(hand, fail) {
   // the lab waits in half light behind the board that explains it. OK lifts the board, and the same click gives the mouse to the lab
-  if (H > W) me.yaw = .55; const A = uni.uAcc, M = uni.uMain, b = $('#tut'); eul.set(me.pitch, me.yaw, 0); cam.position.set(me.x, EYE, me.z); cam.quaternion.setFromEuler(eul); A.value = 1; M.value = .34; $('#load').classList.add('gone'); LOADING.close(); b.hidden = false; b.focus({ preventScroll: true }); const calm = TEASE($('#teasec'));
+  if (H > W) me.yaw = .16; const A = uni.uAcc, M = uni.uMain, b = $('#tut'); eul.set(me.pitch, me.yaw, 0); cam.position.set(me.x, EYE, me.z); cam.quaternion.setFromEuler(eul); A.value = 1; M.value = .34; $('#load').classList.add('gone'); LOADING.close(); b.hidden = false; b.focus({ preventScroll: true }); const calm = TEASE($('#teasec'));
   let gone = false; const lit = e => { const k = b.querySelector(`[data-k="${e.code}"]`); k && k.classList.toggle('dn', e.type === 'keydown'); };
   const enter = then => { if (gone) return; gone = true; removeEventListener('keydown', key, true); removeEventListener('keyup', lit, true); if (mouse.can) then ? mouse.want = true : mouse.lock(); b.classList.add('out'); gsap.to(M, { value: 1, duration: CALM ? .01 : .8 }); setTimeout(() => { b.hidden = true; calm(); }, 650);
     hand.then(() => { intro.go = view.ready = true; view.busy = false; hv.goal = 1; $('#ui').classList.add('live'); if (then) then(); }, fail); };
