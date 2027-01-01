@@ -1,10 +1,12 @@
 /* ---------- Renderer, baked light, materials, model decoding ---------- */
 const PHONE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 560;
+/* If the browser closed the lab on this phone while it was in use, the next visits run in a lighter mode. The mark is taken off when the page is left in the normal way. */
+const SAFE = PHONE && (() => { try { const s = localStorage, k = 'lab-open', on = v => s.setItem(k, v); if (s.getItem(k) === '1') s.setItem('lab-safe', Date.now() + 12096e5); addEventListener('pagehide', () => on('0')); addEventListener('pageshow', () => on('1')); document.addEventListener('visibilitychange', () => on(document.hidden ? '0' : '1')); on(document.hidden ? '0' : '1'); return +s.getItem('lab-safe') > Date.now(); } catch (_) { return false; } })();
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = s => document.querySelector(s), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const T = THREE;
 /* media lives in assets/ next to this page; 'd-photo' means assets/photo.webp */
-const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp') + (/^(lm0|lm1|probes)$/.test(id) ? '?v=3' : /^[pv]-heat$/.test(id) ? '?v=2' : ''); };
+const asset = id => { id = id.replace(/^d-/, ''); return 'assets/' + id + (id.startsWith('v-') ? '.mp4' : /^plex/.test(id) ? '.woff2' : /^(petroth|probes|hand)$/.test(id) ? '.bin' : '.webp') + (/^(lm0|lm1|probes)$/.test(id) ? '?v=4' : /^[pv]-heat$/.test(id) ? '?v=2' : ''); };
 /* the ?v= of this script, passed on to the phone page files so a new release never mixes with cached old ones */
 const REL = (document.currentScript.src.match(/\?.*/) || [''])[0];
 /* every file is asked for once and shared, so boot can start the downloads long before a stage needs them. One retry if a request fails. */
@@ -21,7 +23,7 @@ let R, scene, cam, U, ENV;
 const uni = { uMain: { value: 0 }, uAcc: { value: 0 }, uTime: { value: 0 }, uLm0: { value: null }, uLm1: { value: null }, uP0: { value: null }, uP1: { value: null }, uP2: { value: null }, uP3: { value: null } };
 
 function initRenderer(canvas) {
-  R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  R = new T.WebGLRenderer({ canvas, antialias: !SAFE, powerPreference: 'high-performance' });
   if (!R.capabilities.isWebGL2) throw new Error('webgl2');
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.2; R.autoClear = false; R.info.autoReset = false;
   scene = new T.Scene(); scene.background = new T.Color(0x050607); cam = new T.PerspectiveCamera(62, 1, .03, 30); cam.rotation.order = 'YXZ'; scene.add(cam);
@@ -99,7 +101,9 @@ float occ=clamp(dot(bk,vec3(.3,.59,.11))*1.5+.04,0.,1.1); radiance*=occ*mix(vec3
   m.customProgramCacheKey = () => JSON.stringify([x.key || '', !!shell, x.data !== false]); return m;
 }
 /* flat screens and boards: a canvas or image on a plane */
-const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); t.g = g; return t; };
+/* a phone draws still pictures in normal memory: a second copy of each on the graphics chip is what it can least afford. video: the picture changes with a clip, so it stays on the chip */
+const ctx2 = (c, video) => c.getContext('2d', PHONE && !video ? { willReadFrequently: true } : undefined);
+const canvasTex = (w, h, draw, video) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = ctx2(c, video); draw(g, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); t.g = g; return t; };
 const plane = (w, h, mat) => new T.Mesh(new T.PlaneGeometry(w, h), mat);
 const boardMat = (map, o = {}) => labMat({ map, roughness: o.r === undefined ? .7 : o.r, vertexColors: false }, { noVC: 1, data: false, key: 'board' + (o.gain || ''), gain: o.gain });
 const glowMat = (map, k = 1, layer = 'uAcc') => { const m = new T.MeshBasicMaterial({ map }); m.onBeforeCompile = s => { s.uniforms.uK = uni[layer]; s.fragmentShader = s.fragmentShader.replace('uniform vec3 diffuse;', 'uniform vec3 diffuse;uniform float uK;').replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb*=uK*${k.toFixed(2)};`); }; m.customProgramCacheKey = () => layer + k; return m; };
