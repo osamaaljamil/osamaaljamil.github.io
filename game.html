@@ -65,11 +65,14 @@
       background: rgba(13, 15, 19, 0.94);
       border: 1px solid rgba(127, 224, 210, 0.8);
       color: var(--text-main);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 10px;
-      white-space: nowrap;
+      width: max-content;
+      max-width: min(330px, 62vw);
+      text-align: center;
+      line-height: 1.3;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
       transition: opacity 0.22s ease;
     }
@@ -77,7 +80,7 @@
     .speech-bubble::after {
       content: '';
       position: absolute;
-      left: 50%;
+      left: calc(50% + var(--t, 0px));
       bottom: -5px;
       transform: translateX(-50%) rotate(45deg);
       width: 8px;
@@ -2111,7 +2114,7 @@
     }
 
     // =========================================================================
-    // BEACH QUALITY: dunes, detailed sand shader, swash foam, grass, shells, rocks, crabs, better palms
+    // BEACH QUALITY: dunes, detailed sand shader, swash foam, shells, rocks, crabs, better palms
     // =========================================================================
     const beachTimeUniform = { value: 0 };
     let beachCrabs = [];
@@ -2171,18 +2174,6 @@
     let beachAssets = null;
     function getBeachAssets() {
       if (beachAssets) return beachAssets;
-      // Grass tuft: fan of thin tapered blades
-      const blades = [];
-      for (let i = 0; i < 9; i++) {
-        const h = 7 + Math.random() * 6;
-        const g = new THREE.ConeGeometry(0.9, h, 3);
-        g.translate(0, h / 2, 0);
-        g.rotateZ(0.12 + Math.random() * 0.5);
-        g.rotateY((i / 9) * Math.PI * 2 + Math.random() * 0.5);
-        blades.push(g);
-      }
-      const tuftGeo = mergeGeos(blades);
-
       // Palm frond: tapered, folded, drooping leaf with dark-base-to-light-tip gradient
       const seg = 28, L = 42, W = 11;
       const fg = new THREE.PlaneGeometry(1, 1, seg, 2);
@@ -2210,10 +2201,8 @@
       fg.computeVertexNormals();
 
       beachAssets = {
-        tuftGeo,
         frondGeo: fg,
         frondMat: new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.68, metalness: 0.0 }),
-        grassMat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide }),
         coconutGeo: new THREE.SphereGeometry(2.7, 8, 6),
         coconutMat: new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 0.8 }),
         shellGeo: (() => { const g = new THREE.SphereGeometry(1.5, 7, 5); g.scale(1, 0.45, 1.25); return g; })(),
@@ -2241,37 +2230,6 @@
       const col = new THREE.Color();
       const nearPier = (z, dSea) => Math.abs(z - PIER_Z) < 160 && dSea > -340;
       const place = (x, z) => ({ x, z, y: beachElevation(x, z) });
-
-      // --- dune grass clumps ---
-      const tufts = [];
-      for (let c = 0; c < 70; c++) {
-        const z = rnd(80, WORLD_H - 80);
-        const dSea = -rnd(200, 600);
-        if (nearPier(z, dSea)) continue;
-        const cx = shoreCurveX(z) + dSea;
-        if (cx < 40) continue;
-        const n = 7 + Math.floor(rnd(0, 9));
-        for (let k = 0; k < n; k++) {
-          const a = Math.random() * Math.PI * 2, r = Math.random() * 28;
-          tufts.push({ x: cx + Math.cos(a) * r, z: z + Math.sin(a) * r, s: rnd(0.8, 1.5) });
-        }
-      }
-      if (tufts.length) {
-        const inst = new THREE.InstancedMesh(A.tuftGeo, A.grassMat, tufts.length);
-        tufts.forEach((t, i) => {
-          dummy.position.set(t.x, beachElevation(t.x, t.z) - 0.4, t.z);
-          dummy.rotation.set(0, Math.random() * 6.28, 0);
-          dummy.scale.setScalar(t.s);
-          dummy.updateMatrix();
-          inst.setMatrixAt(i, dummy.matrix);
-          col.setHSL(rnd(0.15, 0.25), rnd(0.35, 0.55), rnd(0.30, 0.46));
-          inst.setColorAt(i, col);
-        });
-        inst.instanceMatrix.needsUpdate = true;
-        if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-        inst.castShadow = false; inst.receiveShadow = true;
-        group.add(inst);
-      }
 
       // --- shells along the high-water mark ---
       const shells = [];
@@ -2550,7 +2508,7 @@
       }
     }
 
-    // ---- life on the beach: shades and loungers, fishing boats with their nets, a lifeguard tower, huts, a boardwalk, footprints, creeping vines and people. All fixed things share one mesh ----
+    // ---- life on the beach: shades and loungers, fishing boats with their nets, a lifeguard tower, huts, a boardwalk, footprints and people. All fixed things share one mesh ----
     const BEACH_LITE = matchMedia('(pointer: coarse)').matches;
     function propKit() {
       const list = [], M = new THREE.Matrix4(), st = [], c = new THREE.Color(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
@@ -2624,13 +2582,6 @@
       // --- nets spread out to dry: a fine mesh on the sand ---
       if (nets.length) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.strokeStyle = '#2f6168'; x.lineWidth = 3; for (const [a, b, d, e] of [[0, 0, 64, 64], [64, 0, 0, 64]]) { x.beginPath(); x.moveTo(a, b); x.lineTo(d, e); x.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 7); t.anisotropy = 4; const nm = new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 1, side: THREE.DoubleSide }); for (const n of nets) { const g = new THREE.PlaneGeometry(42, 30, 12, 9); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = n.x + p.getX(i), Z = n.z + p.getZ(i); p.setXYZ(i, X + Math.sin(Z * .21) * 2.4, beachElevation(X, Z) + .8 + Math.max(0, noiseJS(X * .13, Z * .13) - .45) * 7, Z + Math.sin(X * .17) * 2.4); } g.computeVertexNormals(); group.add(new THREE.Mesh(g, nm)); } }
 
-      // --- creeping beach vines: round leaves close to the sand with a few pink flowers, thicker to the back ---
-      const leaves = [], flowers = []; for (let c = 0; c < (LITE ? 26 : 60); c++) { const z = rnd(60, WORLD_H - 60), d = rnd(190, 430), x0 = shoreCurveX(z) - d; if (x0 < 15 || Math.abs(z - PIER_Z) < 44 || taken.some(q => q.r > 20 && Math.hypot(q.x - x0, q.z - z) < q.r + 20)) continue; for (let r = 0; r < 6; r++) { let a = rnd(0, 6.28), x = x0, Z = z; for (let k = 0; k < 11; k++) { a += rnd(-.5, .5); x += Math.cos(a) * 4.2; Z += Math.sin(a) * 4.2; if (x < 5 || Math.abs(Z - PIER_Z) < 17) break; leaves.push([x + rnd(-2, 2), Z + rnd(-2, 2), rnd(1.9, 3.3)]); if (Math.random() < .07) flowers.push([x, Z]); } } }
-      const scatter = (pts, geo, mat, f) => { if (!pts.length) return; const m = new THREE.InstancedMesh(geo, mat, pts.length), D = new THREE.Object3D(), c = new THREE.Color(); pts.forEach((q, i) => { f(D, c, q); D.updateMatrix(); m.setMatrixAt(i, D.matrix); m.setColorAt(i, c); }); m.receiveShadow = true; group.add(m); };
-      const leaf = new THREE.CircleGeometry(1, 6); leaf.rotateX(-Math.PI / 2); const gm = new THREE.MeshStandardMaterial({ roughness: .7, side: THREE.DoubleSide });
-      scatter(leaves, leaf, gm, (D, c, [x, z, s]) => { D.position.set(x, beachElevation(x, z) + rnd(.8, 2.6), z); D.rotation.set(rnd(-.5, .5), rnd(0, 6), rnd(-.5, .5)); D.scale.set(s, 1, s * rnd(.75, 1)); c.setHSL(rnd(.26, .33), rnd(.34, .5), rnd(.2, .34)); });
-      const fl = new THREE.ConeGeometry(1.5, 1.4, 6, 1, true); fl.rotateX(Math.PI); scatter(flowers, fl, gm, (D, c, [x, z]) => { D.position.set(x, beachElevation(x, z) + 3.4, z); D.rotation.set(rnd(-.3, .3), 0, rnd(-.3, .3)); D.scale.setScalar(rnd(.9, 1.3)); c.setHSL(.87, .5, rnd(.62, .74)); });
-
       // --- people. The list is also used for the speech bubbles and the small movements ---
       const skins = [0xb98560, 0x9c6a45, 0x85573a, 0xd9a57c], shirts = [0xd9523f, 0x2b7f8c, 0xf0ebe0, 0x3f8f6b, 0xe58f7c, 0x2f4b7c, 0xc9c3b4, 0x8a5a7d], pants = [0x24324a, 0x4b4438, 0x7c6a50, 0x2c5f66, 0x35363b], who = [-340, -230, -145, 145, 240, 350, -470, 470].concat(LITE ? [] : [-700, 660, -960, 930]);
       who.forEach((dz, i) => {
@@ -2638,7 +2589,7 @@
         if (pose === 'sit') P.box(0, .5, 3, 13, .7, 24, pick([0x2b7f8c, 0xd37a66, 0xf0ebe0])).box(0, .95, -6, 13, .3, 3, WHITE).box(0, .95, 12, 13, .3, 3, WHITE); buildPerson(P, { pose, skin: skins[i % 4], shirt: shirts[i % 8], pants: pants[i % 5], hair: [0x1c1512, 0x2b1c14, 0x3a2a20][i % 3], long: i % 2, hat: i % 3 === 1 ? 0xd9c79c : 0 });
         const person = new THREE.Group(); person.position.set(q.x, q.y, q.z); const m = P.done(); person.rotation.y = Math.PI / 2 + rnd(-.5, .5); person.add(m); group.add(person);
         const el = document.createElement('div'); el.className = 'speech-bubble'; el.style.opacity = '0'; document.getElementById('overlayLayer').appendChild(el);
-        spectators.push({ x: q.x, y: q.z, still: pose === 'sit', bubble: i === 2 ? 'Look at that PETROTH skimmer in the dock!' : '', bubbleTimer: i === 2 ? 4.8 : 0, el }); spectatorMeshes.push(person);
+        spectators.push({ x: q.x, y: q.z, still: pose === 'sit', bubble: '', bubbleTimer: 0, el }); spectatorMeshes.push(person);
       });
     }
 
@@ -3031,7 +2982,7 @@
         envGroup.add(trunkInst);
       }
 
-      // 3b. Beach detail: grass, shells, wrack, driftwood, rocks, crabs
+      // 3b. Beach detail: shells, wrack, driftwood, rocks, crabs
       buildBeachDetails(envGroup);
 
       // 4. Life on the beach, with the people who talk
@@ -4243,23 +4194,81 @@
       state.damageBannerTimer = dur;
     }
 
-    const SPECTATOR_LINES = {
-      skim: ['Look at that front roller go!', 'Pulling crude right off the surf!', 'Go PETROTH!'],
-      dock: ['Docked cleanly in the slipway!', 'Solar charging & offloading!', 'Smooth pit stop!'],
-      hit: ['Whoa! That sounded like a hard hit!', 'Watch out for those reefs!'],
-      lowBat: ['Battery is running low out there!', 'Head back to the rectangular dock!'],
-      tanker: ['A broken tanker surfaced in the deep channel!', 'Major oil leak offshore!'],
-      swarmDrown: ['Oh no! A swarm drone just sank!', 'Drone down at sea!'],
-      tow: ['The pier winch is reeling PETROTH back!', 'Hang in there!'],
-      wave: ['The coast looks crystal clear!', 'Wave cleared! Amazing work!']
+    // What the people on the beach say. Each line belongs to something that is really happening, a pause follows every comment, and a line comes back only after all the others of its kind
+    const TALK = {
+      hello: ['Go, PETROTH! The whole sea is cheering for you.', 'There it is, the little boat that eats oil!', 'Everyone, come and see! PETROTH is going out.'],
+      solar: ['Oh my god, solar panels! It runs on sunshine!', 'Charging from the sun? That is so clever.', 'No fuel, no smoke. My kind of boat.', 'Sun in, oil out. I love this machine.'],
+      offload: ['All that oil, out of the sea for good!', 'Look at those tanks filling up. Well done!', 'Every litre in that tank is a happy fish.', 'Full tank, clean sea. What a trade!'],
+      skim: ['That roller drinks oil like a milkshake!', 'The black water goes in, blue water stays behind!', 'It is licking the sea clean!', 'Slurp! There goes another slick.'],
+      shore: ['That slick is close to our beach. You can get it!', 'The turtles nest right here. Thank you for coming!', 'Oil near the sand! PETROTH, you are our hero!'],
+      auto: ['Wait, nobody is steering it? Wow!', 'It plans its own way around the rocks!', 'The boat is thinking! Look at it go.'],
+      drones: ['Aww, it has little helpers!', 'A whole family of cleaning robots!', 'Look, the small ones follow the big one!'],
+      boost: ['Whoosh! Somebody is in a hurry to help!', 'Look at that wake! Go, go, go!'],
+      rest: ['Take a breath, captain. We have coconuts!', 'Even heroes need a break.', 'No rush. The beach believes in you.'],
+      half: ['Half the oil is gone already! Keep going!', 'I can see blue water again!', 'Did you see that? The fish are coming back!'],
+      nearly: ['So close! Just a few slicks left!', 'Almost there! I am getting my swimsuit.'],
+      wave: ['The sea is sparkling! You did it!', 'Three cheers for PETROTH!', 'Clean water! Last one in buys the ice cream!', 'I am telling my grandchildren about this.'],
+      streak: ['Wave {w} already? This boat never gives up!', 'It is on a roll! Get it? The roller?', 'Wave after wave, and still smiling!'],
+      record: ['A new best score! We saw it first!', 'Nobody has ever cleaned this much. Bravo!'],
+      upgrade: ['Ooh, new parts! Looking sharp!', 'Did it just get stronger? I love it.'],
+      station: ['A dock out at sea! Now it can go even further.', 'A floating station! What will they build next?'],
+      hit: ['Ouch! Are you all right out there?', 'Rocks happen. Shake it off, little boat!', 'It is only a scratch. You are still the best!'],
+      lowBat: ['It looks sleepy. Come home and get some sun!', 'Battery is low! The dock is waiting for you.', 'Come back, little one. Snack time!'],
+      tow: ['We will pull you home! Everybody, heave!', 'No shame in a tow. You were amazing out there.', 'Hold on, PETROTH, we have got you!'],
+      tanker: ['That tanker is leaking! We believe in you!', 'Oh no, a broken tanker. PETROTH can handle it!'],
+      swarmDrown: ['Goodbye, brave little drone.', 'We lost a small one. It worked so hard.']
     };
-
-    function triggerSpectatorBubble(cat) {
-      const lines = SPECTATOR_LINES[cat];
-      if (!lines || spectators.length === 0) return;
-      const sp = spectators[Math.floor(Math.random() * spectators.length)];
-      sp.bubble = lines[Math.floor(Math.random() * lines.length)];
-      sp.bubbleTimer = 4.2;
+    const TALK_URGENT = { wave: 1, hit: 1, tow: 1, tanker: 1, record: 1, swarmDrown: 1, station: 1, upgrade: 1, auto: 1, drones: 1 }, TALK_NOW = { wave: 1, record: 1, tow: 1, upgrade: 1, station: 1 }, TALK_SAD = { hit: 1, swarmDrown: 1, tanker: 1, lowBat: 1, tow: 1 };
+    const talk = { gap: 4, last: -1, bag: {}, next: {}, was: null, still: 0, tick: 0, want: null };
+    // a line of this kind, each one once before any of them returns
+    function talkLine(kind) { let b = talk.bag[kind]; if (!b || !b.length) { b = talk.bag[kind] = TALK[kind].slice().sort(() => Math.random() - 0.5); if (b.length > 1 && b[b.length - 1] === talk.lastLine) b.reverse(); } return b.pop(); }
+    const _tp = new THREE.Vector3();
+    function talkPlace(sp) { _tp.set(sp.x, 42, sp.y).project(camera); return { x: (_tp.x * 0.5 + 0.5) * innerWidth, y: (-_tp.y * 0.5 + 0.5) * innerHeight, ok: _tp.z < 1 }; }
+    // where a bubble this wide would be free of the panels and inside the picture. Null when that person can not be seen
+    function talkFits(sp, w, h) {
+      const p = talkPlace(sp); if (!p.ok || p.x < (innerWidth < 700 ? -innerWidth * 0.6 : 4) || p.x > innerWidth - 4 || p.y < h + 8 || p.y > innerHeight - 8) return null;
+      const x = clamp(p.x, w / 2 + 8, innerWidth - w / 2 - 8), l = x - w / 2 - 6, r = x + w / 2 + 6, t = p.y - h - 12, b = p.y + 4;
+      for (const id of ['topLeftHud', 'topRightHud', 'bottomControls', 'minimapWrap']) { const e = document.getElementById(id), q = e && e.getBoundingClientRect(); if (q && q.width && l < q.right && r > q.left && t < q.bottom && b > q.top) return null; }
+      return { x, y: p.y, tail: p.x - x };
+    }
+    function triggerSpectatorBubble(kind, again) {
+      if (!TALK[kind] || !spectators.length || state.gameOver || state.time < (talk.next[kind] || 0)) return false;
+      if (talk.gap > 0) { if (TALK_NOW[kind]) { talk.gap = Math.min(talk.gap, Math.max(0.5, (talk.end || 0) + 3 - state.time)); talk.want = null; } if (TALK_URGENT[kind] && !talk.want) talk.want = { kind, until: state.time + 9 }; return false; }
+      const raw = talkLine(kind), line = raw.replace('{w}', state.wave), list = spectators.map((sp, i) => ({ sp, i })).filter(o => o.i !== talk.last).sort(() => Math.random() - 0.5);
+      for (const { sp, i } of list) {
+        sp.el.textContent = line; const fit = talkFits(sp, sp.el.offsetWidth, sp.el.offsetHeight); if (!fit) continue;
+        sp.bubble = line; sp.bubbleTimer = 2.6 + line.length * 0.055; sp.w = sp.el.offsetWidth; sp.glad = TALK_SAD[kind] ? 0 : 1.5; talk.end = state.time + sp.bubbleTimer; talk.last = i; talk.lastLine = raw;
+        talk.gap = sp.bubbleTimer + 24 + Math.random() * 26; talk.next[kind] = state.time + 90 + Math.random() * 80; return true;
+      }
+      talk.bag[kind].push(raw); if (TALK_URGENT[kind] && !again) talk.want = { kind, until: state.time + 9 };   // nobody in sight, so the line is kept for later
+      return false;
+    }
+    // once a second: what is new, and is it worth a comment?
+    function updateTalk(dt) {
+      talk.gap -= dt; if ((talk.tick -= dt) > 0) return; talk.tick = 1;
+      if (talk.want && talk.gap <= 0) { const w = talk.want; talk.want = null; if (state.time < w.until && triggerSpectatorBubble(w.kind, 1)) return; } else if (talk.want && talk.want.until < state.time) talk.want = null;
+      if (talk.key !== saveKey()) { talk.key = saveKey(); talk.was = null; talk.best = undefined; talk.told = false; }   // another player's saved game
+      const left = state.remainingWaveOil / Math.max(1, state.totalWaveOil), u = save.upgrades, speed = Math.hypot(craft.vx, craft.vy);
+      const now = { wave: state.wave, left, up: u.storageLv + u.skimLv + u.swarmStorageLv + u.chargeLv, station: !!station, auto: state.autopilot, drones: swarms.filter(s => !s.isSinking).length, best: save.bestScore }, was = talk.was || now; talk.was = now;
+      talk.still = speed < 4 && !craft.isCharging ? talk.still + 1 : 0;
+      if (now.up > was.up) return void triggerSpectatorBubble('upgrade');
+      if (now.station && !was.station) return void triggerSpectatorBubble('station');
+      if (talk.best === undefined) talk.best = save.bestScore;
+      if (talk.best > 500 && !talk.told && state.score > talk.best) { talk.told = true; return void triggerSpectatorBubble('record'); }
+      if (now.auto && !was.auto) return void triggerSpectatorBubble('auto');
+      if (now.drones > was.drones) return void triggerSpectatorBubble('drones');
+      if (talk.gap > 0 || state.tow.active) return;
+      if (now.auto && Math.random() < 0.04) { if (triggerSpectatorBubble('auto')) return; }
+      if (now.drones && Math.random() < 0.03) { if (triggerSpectatorBubble('drones')) return; }
+      if (state.time < 25 && state.wave === 1 && !talk.hi) { talk.hi = triggerSpectatorBubble('hello'); return; }
+      if (craft.battery < 24) { if (triggerSpectatorBubble('lowBat')) return; }
+      if (craft.isCharging && craft.oil < 1 && (craft.battery < 99 || state.time > 25) && dist(craft.x, craft.y, DOCK_RECT.cx, DOCK_RECT.cz) < 200) { if (triggerSpectatorBubble('solar')) return; }
+      if (left < 0.34) { if (triggerSpectatorBubble('nearly')) return; }
+      else if (left < 0.5) { if (triggerSpectatorBubble('half')) return; }
+      if (state.streak > 2 && Math.random() < 0.05) { if (triggerSpectatorBubble('streak')) return; }
+      if (craft.isBoosting && speed > 60 && Math.random() < 0.3) { if (triggerSpectatorBubble('boost')) return; }
+      if (talk.still > 22) { if (triggerSpectatorBubble('rest')) return; }
+      if (Math.random() < 0.06 && oilPatches.some(p => p.amount > 1 && p.x - shoreCurveX(p.y) < 480 && dist(p.x, p.y, craft.x, craft.y) < 520)) triggerSpectatorBubble('shore');
     }
 
     // =========================================================================
@@ -5649,7 +5658,7 @@
           addScore(off * 4 * state.streak * avgVal * svcPay);
           if (atDock) recordFuelOffload(off, avgVal * svcPay);
           else recordFuelOffload(off, avgVal * svcPay, station.rect.cx, station.rect.cz);
-          if (atDock && Math.random() < 0.02) triggerSpectatorBubble('dock');
+          if (atDock && Math.random() < 0.02) triggerSpectatorBubble('offload');
         }
         const chargeRate = 25 + (save.upgrades.chargeLv - 1) * 7;
         craft.battery = Math.min(100, craft.battery + chargeRate * dt);
@@ -5675,7 +5684,6 @@
         const drainRate = (0.48 + (spd / 200) * 1.05 + (craft.isBoosting ? 1.4 : 0)) * loadMult * upgradeEff * leakMult;
         craft.battery = Math.max(0, craft.battery - drainRate * dt);
 
-        if (craft.battery < 22 && Math.random() < 0.008) triggerSpectatorBubble('lowBat');
         if (craft.battery <= 0) openGameOver('Power Lost at Sea', 'PETROTH depleted its Li-Ion battery offshore. Buy an emergency battery pack below for a second life, or tow back to start over.', true);
       }
 
@@ -5898,6 +5906,7 @@
       }
 
       // Project Spectators' Bubbles & World Popups
+      updateTalk(dt);
       const proj = new THREE.Vector3();
       for (let i = 0; i < spectators.length; i++) {
         const sp = spectators[i];
@@ -5905,12 +5914,10 @@
         if (pm && !sp.still) { const d = Math.atan2(craft.x - sp.x, craft.y - sp.y) - pm.rotation.y; pm.rotation.y += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(1, dt * 2.5); pm.rotation.z = Math.sin(state.time * 1.1 + i * 1.7) * 0.018; }
         if (sp.bubbleTimer > 0) {
           sp.bubbleTimer -= dt;
-          proj.set(sp.x, 42, sp.y).project(camera);
-          const inView = proj.x >= -1.1 && proj.x <= 1.1 && proj.y >= -1.1 && proj.y <= 1.1;
-          sp.el.textContent = sp.bubble;
-          sp.el.style.left = `${(proj.x * 0.5 + 0.5) * window.innerWidth}px`;
-          sp.el.style.top = `${(-proj.y * 0.5 + 0.5) * window.innerHeight}px`;
-          sp.el.style.opacity = (sp.bubbleTimer > 0.3 && inView) ? '1' : '0';
+          const q = talkPlace(sp), w = sp.w || 0, x = clamp(q.x, w / 2 + 8, innerWidth - w / 2 - 8), near = q.x > (innerWidth < 700 ? -innerWidth * 0.6 : 0) && q.x < innerWidth && q.y > 0 && q.y < innerHeight;
+          sp.el.style.left = `${x}px`; sp.el.style.top = `${q.y}px`; sp.el.style.setProperty('--t', `${clamp(q.x - x, 16 - w / 2, w / 2 - 16)}px`);
+          sp.el.style.opacity = (sp.bubbleTimer > 0.3 && q.ok && near && !state.gameOver) ? '1' : '0';
+          if (pm && !sp.still) { sp.y0 = sp.y0 === undefined ? pm.position.y : sp.y0; sp.glad = Math.max(0, (sp.glad || 0) - dt); pm.position.y = sp.y0 + Math.abs(Math.sin(sp.glad * 8.4)) * 4 * (sp.glad > 0); }   // a small jump for joy
         } else {
           sp.el.style.opacity = '0';
         }
