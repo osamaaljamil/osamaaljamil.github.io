@@ -843,7 +843,7 @@
         <p>PETROTH is a small boat that lifts spilled oil off shallow water with a roller on its nose. You steer it, fill the tank, bring the oil back to the dock and use the money to improve the boat.</p>
         <ol><li>Drive the front roller into an oil patch and stay there while the tank fills.</li><li>Go back to the dock on the beach. It empties the tank, charges the battery and repairs damage.</li><li>Every 50 litres you deliver pays $10. Spend it in Upgrades.</li><li>Clean 80% of the oil to finish the wave. Each cleared wave raises your streak, and the streak multiplies your score.</li></ol>
         <h3>Three kinds of oil</h3><dl><div><dt>Sheen</dt><dd>Thin and quick to collect, but pays less.</dd></div><div><dt>Crude</dt><dd>The normal oil at the normal price.</dd></div><div><dt>Tar</dt><dd>Heavy and slow to collect, but pays double. Broken tankers in deep water leak it.</dd></div></dl>
-        <h3>What can go wrong</h3><ul><li>The battery drains faster when you go fast, boost or carry a full tank. At zero you stop at sea. You can buy an emergency battery or get towed back and start over.</li><li>Rocks, debris and tankers damage the roller, propellers, battery and hull. A jammed roller floods if you push it into oil.</li><li>The current runs from mid-sea to the shore and carries oil and debris with it. Deep water has no current. The arrow under the radar shows where it pushes you.</li></ul></section>
+        <h3>What can go wrong</h3><ul><li>The battery drains faster when you go fast, boost or carry a full tank. At zero you stop at sea. You can buy an emergency battery or get towed back and start over.</li><li>Rocks, debris and tankers damage the roller, propellers, battery and hull. A jammed roller floods if you push it into oil.</li><li>The current runs from mid-sea to the shore and carries oil and debris with it. Deep water has no current, but the waves still rock the oil there. Oil that is not collected gathers in the shallows along the shore. It stops short of the beach. The arrow under the radar shows where it pushes you.</li></ul></section>
       <section data-s="top"><h2>Leaderboard</h2><p id="topNote" role="status"></p><ol id="topList" class="ranks"></ol></section>
       <section data-s="keys"><h2>Every button</h2><dl><div><dt>Steer</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. With a mouse or a finger, hold and drag on the water, or press a spot on the radar.</dd></div><div><dt>Boost</dt><dd>Hold <kbd>Space</kbd> or <kbd>Shift</kbd>. Faster, but it uses more battery.</dd></div><div><dt>Autopilot</dt><dd><kbd>P</kbd> PETROTH drives itself: it finds oil, avoids obstacles and goes back to the dock when it needs to.</dd></div><div><dt>Upgrades</dt><dd><kbd>U</kbd> Opens the upgrade bay. The game waits while it is open.</dd></div><div><dt>AI/ML</dt><dd><kbd>V</kbd> Shows what the boat has learned: the risky spots and the path it plans.</dd></div><div><dt>Follow</dt><dd><kbd>C</kbd> Switches between following the boat and seeing the whole coast.</dd></div><div><dt>New Map</dt><dd>Makes a new coastline, new oil and new obstacles. The learned risky spots are cleared too.</dd></div><div><dt>Sound</dt><dd><kbd>M</kbd> Sound on or off.</dd></div><div><dt>Scores</dt><dd>Your best score, best streak, total oil recovered and recent runs. You can also erase the save there.</dd></div><div><dt>+ and &minus;</dt><dd>Zoom in and out. The mouse wheel does the same.</dd></div><div><dt>Station</dt><dd><kbd>B</kbd> Moves your mid-sea station to where the boat is, once you own one.</dd></div><div><dt>Graphics</dt><dd><kbd>G</kbd> Turns the extra light effects on or off.</dd></div><div><dt>Menu</dt><dd><kbd>Esc</kbd> Pauses the game and opens this menu.</dd></div></dl></section>
       <section data-s="up"><h2>What each upgrade does</h2><dl><div><dt>Extra Storage</dt><dd>Carry more oil on each trip, from 50 litres up to 150. From level 2 the boat tows a tank behind it. <b>6 levels, $20 to $140</b></dd></div><div><dt>Better Skimming</dt><dd>The front roller collects faster. Levels 4 and 5 add a side boom on each side, which can break in a crash and is repaired at the dock. <b>5 levels, $25 to $180</b></dd></div><div><dt>Swarm Drone</dt><dd>A small helper that collects oil near you and brings it to the dock for cash. More drones search a wider area, from 10 metres to 55. <b>Up to 5 drones, $20 to $320</b></dd></div><div><dt>Swarm Storage</dt><dd>Each drone carries more, from 20 litres up to 50. <b>4 levels, $25 to $95</b></dd></div><div><dt>Solar Charge and Battery</dt><dd>Charges faster at the dock and uses less battery at sea. <b>5 levels, $25 to $120</b></dd></div><div><dt>Mid-Sea Station</dt><dd>A floating platform far from the beach where PETROTH can unload, charge and repair. It pays 60% of the dock price, but saves the long trip. <b>$200, once</b></dd></div></dl></section>
@@ -1015,7 +1015,7 @@
       amp2: 20,
       freq2: 0.0062,
       phase2: 1.7,
-      current: 7
+      current: 11
     };
 
     function shoreCurveX(z) {
@@ -2397,21 +2397,21 @@
           }`;
 
     // Same maths on the CPU: height and slope of the sea at a world position
-    const _sea = { h: 0, sx: 0, sz: 0 };
+    const _sea = { h: 0, sx: 0, sz: 0, mx: 0, mz: 0 };
     function seaAt(x, z, t) {
       const near = 1 - ssF(80, 1300, x - shoreCurveX(z));
       let px = x - (waterFlowVec ? waterFlowVec.x : 0), pz = z - (waterFlowVec ? waterFlowVec.y : 0);
       const wx = 24 * Math.sin(pz * 0.0061 + t * 0.05), wz = 24 * Math.sin(px * 0.0053 - t * 0.04);
       px += wx; pz += wz;
       const grp = (0.72 + 0.28 * Math.sin(px * 0.0031 + pz * 0.0043 + t * 0.13)) * 1.6;
-      let h = 0, sx = 0, sz = 0;
+      let h = 0, sx = 0, sz = 0, mx = 0, mz = 0;
       for (const w of SEA_WAVES) {
         const ph = (w[0] * px + w[1] * pz) * w[2] + t * w[3];
         const s = Math.exp(Math.sin(ph) - 1), a = (w[4] + (w[5] - w[4]) * near) * grp;
         const d = w[2] * Math.cos(ph) * s * a;
-        h += a * (s - 0.466); sx += w[0] * d; sz += w[1] * d;
+        h += a * (s - 0.466); sx += w[0] * d; sz += w[1] * d; mx -= w[0] * a * (s - 0.466); mz -= w[1] * a * (s - 0.466);
       }
-      _sea.h = h; _sea.sx = sx; _sea.sz = sz;
+      _sea.h = h; _sea.sx = sx; _sea.sz = sz; _sea.mx = mx; _sea.mz = mz;   // m: the water itself moves forward under a crest and back in a trough
       return _sea;
     }
 
@@ -3967,7 +3967,7 @@
     // Ocean current (units / second): it starts in mid-sea, runs to the shore and dies out in the shallows. Deep water has none
     const _cur = { x: 0, z: 0 }, CUR_FROM = 2700, CUR_FULL = 2000;
     function currentAt(x, y, t) {
-      const s = ssF(CUR_FROM, CUR_FULL, x) * ssF(30, 380, x - shoreCurveX(y));
+      const s = ssF(CUR_FROM, CUR_FULL, x) * ssF(20, 300, x - shoreCurveX(y));
       _cur.x = -mapParams.current * s * (0.82 + 0.22 * Math.sin(t * 0.05 + y * 0.0026 + mapParams.phase1));
       _cur.z = 1.5 * s * Math.sin(t * 0.034 + y * 0.0019 + mapParams.phase2);
       return _cur;
@@ -3978,13 +3978,14 @@
       for (const p of oilPatches) {
         const tm = oilTypeOf(p);
         currentAt(p.x, p.y, t);
-        // every slick comes to rest at its own distance from the beach, so they spread over the shallows and do not line up
-        if (!p.rest) p.rest = 330 + Math.random() * 760;
-        const go = tm.drift * ssF(p.rest, p.rest + 240, p.x - shoreCurveX(p.y));
-        let vx = _cur.x * go, vz = _cur.z * go;
+        // the waves push it forward under each crest and a little back in each trough, and the current carries it to the shore. There it gathers in the shallows, swinging in and out just short of the beach. It heaps up nowhere else
+        if (!p.rest) { p.rest = p.radius + 75 + Math.random() * 210; p.ph = Math.random() * 6.28; }
+        const g = p.x - shoreCurveX(p.y) - p.rest - 35 * Math.sin(t * 0.06 + p.ph), go = tm.drift * ssF(0, 160, g), sea = seaAt(p.x, p.y, t), push = 9 + 5 * tm.drift;
+        let vx = _cur.x * go + sea.mx * push + (g < 0 ? Math.min(7, -g * 0.05) : 0) + 3 * Math.sin(t * 0.031 + p.ph * 3);
+        let vz = _cur.z * go + sea.mz * push + 7 * tm.drift * Math.sin(t * 0.037 + p.ph * 5);
         // soft boundaries: keep slicks off the beach, inside the map and clear of the dock
-        const minX = shoreCurveX(p.y) + 300;
-        if (p.x < minX) vx += (minX - p.x) * 0.12;
+        const minX = shoreCurveX(p.y) + p.radius + 35;
+        if (p.x < minX) vx += (minX - p.x) * 0.5;
         if (p.x > WORLD_W - 140) vx -= (p.x - (WORLD_W - 140)) * 0.12;
         if (p.y < 160) vz += (160 - p.y) * 0.12;
         if (p.y > WORLD_H - 160) vz -= (p.y - (WORLD_H - 160)) * 0.12;
@@ -3996,7 +3997,7 @@
           if (dd < R) { const k = (R - dd) * 0.10 / (dd || 1); vx += (p.x - kr.cx) * k; vz += (p.y - kr.cz) * k; }
         }
         for (const q of oilPatches) {   // slicks that meet slide apart instead of stacking up
-          const dx = p.x - q.x, dz = p.y - q.y, lim = (p.radius + q.radius) * 0.9, d2 = dx * dx + dz * dz;
+          const dx = p.x - q.x, dz = p.y - q.y, lim = (p.radius + q.radius) * (g < 220 ? 0.66 : 0.9), d2 = dx * dx + dz * dz;
           if (q !== p && d2 < lim * lim && d2 > 0.01) { const d = Math.sqrt(d2), k = (lim - d) * 0.08 / d; vx += dx * k; vz += dz * k; }
         }
         p.x += vx * dt;
@@ -4046,7 +4047,7 @@
       mapParams.amp2 = 12 + Math.random() * 18;
       mapParams.freq2 = 0.005 + Math.random() * 0.003;
       mapParams.phase2 = Math.random() * Math.PI * 2;
-      mapParams.current = 5.5 + Math.random() * 4.5;
+      mapParams.current = 8 + Math.random() * 4;
 
       mlHazards = [];
       syncMLVisuals();
